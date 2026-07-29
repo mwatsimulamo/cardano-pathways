@@ -1,130 +1,216 @@
 # Cardano Pathways
 
-> **Navigate the Cardano ecosystem with confidence.**
+> **Find your path through the Cardano ecosystem.**
 
-Cardano Pathways is an open-source onboarding and navigation platform that helps people discover the right resources, follow structured learning pathways, and confidently participate in the Cardano ecosystem.
+Cardano Pathways is an open-source navigation platform that helps people turn their goals into clear, actionable journeys across the Cardano ecosystem.
 
-Whether you're a newcomer, developer, SPO, DRep, entrepreneur, educator, or community contributor, Cardano Pathways helps you understand where to begin, what to learn next, and which resources best match your goals.
+Cardano already has extensive documentation, developer tools, governance platforms, communities, educational resources, funding programs, and open-source projects. Cardano Pathways does not aim to replace them. It helps people understand which ones matter to them, when to use them, and what to do next.
+
+Whether someone is discovering Cardano for the first time, building an application, operating infrastructure, participating in governance, starting a project, contributing to open source, or growing a community, Cardano Pathways helps them find a meaningful way forward.
 
 ## Vision
 
-To become the open gateway that helps anyone discover, understand, and confidently navigate the Cardano ecosystem.
+To make the Cardano ecosystem easier to enter, navigate, and participate in, regardless of a person's background or starting point.
 
 ## Mission
 
-Cardano Pathways exists to help every person find their next step in the Cardano ecosystem through structured learning pathways, trusted resources, and practical guidance.
+Cardano Pathways helps people move from intention to action by connecting their goals with relevant steps, trusted resources, tools, communities, and opportunities across the Cardano ecosystem.
 
 # The Problem
 
-Cardano offers one of the richest ecosystems in the blockchain industry. Official documentation, developer tools, governance platforms, educational initiatives, and community projects provide everything needed to learn, build, and contribute.
+Cardano is a broad and constantly evolving ecosystem.
 
-The difficulty is not the availability of information but the experience of navigating it. Newcomers are often introduced to dozens of websites, wallets, tools, repositories, and community resources without knowing which ones are relevant to their objectives or where they should begin.
+There are official documentation platforms, developer tools, wallets, governance systems, funding programs, educational initiatives, community projects, open-source repositories, events, and many other ways to participate.
 
-A developer, a stake pool operator, a governance participant, and someone who simply wants to stake ADA all follow different journeys. Yet these journeys are rarely presented in a structured and connected way.
+The challenge is often not finding information. It is understanding how that information relates to what someone actually wants to accomplish.
 
-Cardano Pathways was created to bridge that gap. Rather than replacing existing documentation, it connects people to the right official and trusted community resources through clear, goal-oriented learning experiences.
+A person may know that they want to build on Cardano without knowing which technologies to explore first. Someone may want to participate in governance without understanding where to begin. A community organizer may want to contribute to the ecosystem but may not know which programs, organizations, or resources are relevant.
+
+These people do not necessarily need another documentation website or another directory of links.
+
+They need direction.
+
+They need to understand where they are, where they want to go, and what their next meaningful step should be.
+
+Cardano Pathways exists to provide that navigation layer.
 
 # The Solution
 
-Cardano Pathways is not another documentation website. It is a navigation platform designed around a simple idea: people should start with their goals, not with a list of websites.
+Cardano Pathways starts with the user, not the documentation.
 
-Instead of asking users to search across multiple sources and decide where to begin, the platform asks a single question:
+The experience begins with a simple question:
 
 > **What do you want to achieve?**
 
-Based on the answer, Cardano Pathways builds a personalized learning journey composed of reusable knowledge nodes, practical exercises, quizzes, and carefully selected resources.
+The platform uses the user's goal and context to identify a relevant pathway through the Cardano ecosystem.
 
-Someone exploring Cardano for the first time may begin by understanding the fundamentals, creating a wallet, securing a recovery phrase, receiving ADA, and discovering staking. A developer may instead be guided through the Developer Portal, smart contract development, testing environments, and open-source projects. Someone interested in governance can follow a completely different pathway focused on DReps, constitutional governance, voting, and community participation.
+A pathway is not a course and it is not a collection of links. It is an actionable journey connecting the steps, resources, tools, communities, and opportunities that can help someone move toward a specific objective.
 
-Every pathway prioritizes official documentation while also recommending trusted community resources that provide additional explanations, practical examples, and real-world context.
+Someone who wants to become a Cardano developer may be guided from foundational concepts to the Developer Portal, development frameworks, test environments, open-source repositories, developer communities, and opportunities to build.
 
-Cardano Pathways does not replace the ecosystem. It helps people navigate it with confidence.
+Someone interested in governance may follow a different journey through governance fundamentals, DReps, voting tools, governance actions, community discussions, and participation opportunities.
+
+Someone who wants to contribute to Cardano without knowing where they fit may explore possible paths based on their skills, interests, and experience.
+
+Cardano Pathways acts as a bridge between user intent and the wider ecosystem.
+
+It does not compete with existing Cardano resources.
+
+It helps people reach the right ones.
 
 # How It Works
 
-The platform is built around three complementary concepts.
+Cardano Pathways is built around four connected ideas.
 
-## Guided Pathways
+## Goals
 
-Every journey begins with the user's objective. Instead of browsing documentation, users choose what they want to accomplish, and the platform generates a structured pathway with clear learning steps. Each pathway combines short explanations, practical exercises, quizzes, progress tracking, and recommended next steps so that learning feels gradual and actionable.
+Every journey begins with an objective.
 
-## Resource Hub
+Instead of asking users to understand the structure of the Cardano ecosystem before they can navigate it, Cardano Pathways allows them to begin with what they already know: what they want to accomplish.
 
-Every pathway is connected to a curated library of trusted resources. These include official documentation, developer tools, wallets, governance platforms, educational content, GitHub repositories, videos, articles, and community projects. Resources are organized, categorized, and linked to the pathways where they provide the greatest value.
+A goal might be to build an application, stake ADA, participate in governance, operate infrastructure, find funding, contribute to open source, join a community, or simply understand where to begin.
 
-## Knowledge Nodes
+## Pathways
 
-The foundation of the platform is a collection of reusable knowledge nodes. A node represents a single concept or task, such as creating a wallet, securing a recovery phrase, understanding staking, or deploying a smart contract. Because the same node can appear in multiple pathways, knowledge is maintained in one place while remaining consistent throughout the platform.
+Pathways transform goals into actionable journeys.
+
+Each pathway connects a sequence of meaningful steps while allowing different users to enter at different points depending on their existing knowledge and experience.
+
+A pathway should always make two things clear:
+
+**Where am I now?**
+
+**What should I do next?**
+
+## Trusted Resources
+
+Cardano Pathways relies on the ecosystem rather than attempting to recreate it.
+
+Official Cardano documentation and resources are prioritized whenever appropriate. Trusted community resources can complement them when they provide useful context, practical examples, specialized knowledge, or access to communities and opportunities.
+
+Resources exist to support pathways, not to become the product themselves.
+
+## Intelligent Guidance
+
+Cardano Pathways is designed to progressively support personalized navigation.
+
+Users should be able to describe what they want to accomplish in their own words and receive guidance based on their goals, experience, and context.
+
+Artificial intelligence can assist with understanding user intent, discovering relevant pathways, explaining options, and recommending next steps.
+
+AI does not replace curated pathways or trusted sources. It helps users navigate them.
+
+# What Cardano Pathways Is Not
+
+Cardano Pathways is not a replacement for Cardano documentation.
+
+It is not another Developer Portal.
+
+It is not a general directory of Cardano websites and tools.
+
+It is not an online course platform.
+
+It is not an AI chatbot trained to answer everything about Cardano.
+
+Cardano Pathways is the navigation layer between a person's goal and the ecosystem that can help them achieve it.
 
 # Core Principles
 
-Every decision made in Cardano Pathways is guided by a small set of principles.
+## Start with intent
+
+Navigation begins with what the user wants to accomplish, not with the structure of the ecosystem.
+
+## One meaningful next step
+
+Users should never be overwhelmed with dozens of possible directions when one relevant next action can move them forward.
+
+## Ecosystem first
+
+Cardano Pathways should strengthen discoverability of existing Cardano resources rather than duplicate them.
 
 ## Official resources first
 
-Whenever an official Cardano resource exists, it should be the primary reference. Community resources are intended to complement official documentation, not replace it.
+When authoritative official resources exist, they should normally be the primary reference.
 
-## Goal-oriented learning
+Trusted community resources can complement them with practical experience, specialized knowledge, local context, and additional perspectives.
 
-People join the Cardano ecosystem for different reasons. Every pathway is designed around what users want to accomplish rather than around products, organizations, or documentation websites.
+## Action over information
 
-## Learn by doing
+The platform should help people move forward, not simply consume more information.
 
-Learning should always encourage action. Users make progress by completing practical tasks instead of simply reading documentation.
+## Context matters
 
-## One next step
+Two people with the same goal may need different paths depending on their knowledge, skills, interests, language, or previous experience.
 
-Every screen should clearly answer a single question: **What should I do next?**
+## Trust and transparency
 
-## Reusable knowledge
-
-Knowledge is organized into reusable nodes that can be shared across multiple pathways, reducing duplication while keeping information consistent.
+Recommendations should make it clear where information comes from and why a resource or step is relevant.
 
 ## Open by design
 
-Cardano Pathways is an open-source project built with and for the Cardano community. Contributions of every kind are welcome.
-
-## Community-driven
-
-The platform grows through collaboration while maintaining high standards for quality, transparency, and accuracy.
+Cardano Pathways is open source. Its pathways, resource selection, product development, and governance should benefit from community participation and review.
 
 ## Simplicity over complexity
 
-Every feature should make the ecosystem easier to understand and navigate. If a feature adds complexity without improving the learning experience, it does not belong in Cardano Pathways.
+Every feature should improve navigation. Features that make the platform larger without making the user's next step clearer should be reconsidered.
 
 # Roadmap
 
-## Phase 1 — Foundation
+## Phase 1: Foundation
 
-* Define the product vision and architecture.
-* Design the learning model.
-* Establish the content structure.
+Define the navigation model, user goals, pathway structure, resource criteria, product architecture, and contribution standards.
 
-## Phase 2 — MVP
+## Phase 2: MVP
 
-* Build the onboarding experience.
-* Create the first learning pathways.
-* Launch the Resource Hub.
-* Implement search and navigation.
+Build the onboarding experience and goal selection.
 
-## Phase 3 — Community
+Launch the first curated pathways.
 
-* Open community contributions.
-* Support translations.
-* Review and expand learning resources.
+Connect pathway steps to trusted ecosystem resources.
 
-## Phase 4 — Platform
+Provide clear next-step navigation.
 
-* Introduce progress tracking.
-* Add achievements and learning history.
-* Build personalized recommendations.
-* Integrate an AI learning assistant.
+Introduce discovery and search where they support user journeys.
+
+## Phase 3: Personalization
+
+Allow users to provide additional context about their experience, interests, and objectives.
+
+Adapt pathways based on user context.
+
+Support saved journeys and pathway history.
+
+Expand pathways across more areas of the Cardano ecosystem.
+
+## Phase 4: Intelligent Navigation
+
+Introduce AI-assisted intent discovery.
+
+Generate personalized journey recommendations from curated pathway components.
+
+Provide contextual guidance and explanations.
+
+Recommend relevant resources and next actions using trusted sources.
+
+## Phase 5: Community
+
+Expand community contributions to pathways and resources.
+
+Support translations and regional context.
+
+Introduce transparent review processes for community resources.
+
+Build mechanisms for keeping pathways accurate as the ecosystem evolves.
 
 # Contributing
 
-Cardano Pathways is built by the community. Developers, designers, translators, educators, technical writers, governance participants, and community members are all invited to contribute. Whether you improve the codebase, create new learning pathways, review educational resources, or help translate content, every contribution helps make the Cardano ecosystem more accessible.
+Cardano Pathways is an open-source project built for the Cardano ecosystem.
 
-Please read the **CONTRIBUTING.md** guide before opening an issue or submitting a pull request.
+Developers, designers, educators, SPOs, governance participants, community builders, researchers, translators, technical writers, and other contributors are welcome to help improve the platform.
+
+Contributions may include code, pathway design, resource review, translations, accessibility improvements, documentation, research, or new ideas for helping people navigate Cardano more effectively.
+
+Please read `CONTRIBUTING.md` before opening an issue or submitting a pull request.
 
 # License
 
