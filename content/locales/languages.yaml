@@ -1,0 +1,6 @@
+source: en
+languages:
+  - code: en
+    nativeLabel: English
+  - code: fr
+    nativeLabel: Français

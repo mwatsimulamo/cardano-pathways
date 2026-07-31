@@ -1,0 +1,7 @@
+goals:
+  - id: explore-cardano
+    slug: explore-cardano
+    icon: Compass
+    pathwayIds:
+      - explore-cardano
+    status: published

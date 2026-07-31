@@ -1,0 +1,15 @@
+contributeRole:
+  development:
+    roleId: developer
+  content:
+    roleId: content-creator
+  education:
+    roleId: educator
+  translation:
+    roleId: translator
+  community:
+    roleId: community-organizer
+  governance:
+    roleId: governance-participant
+  open-source:
+    roleId: open-source-contributor

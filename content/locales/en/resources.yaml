@@ -1,0 +1,112 @@
+resources:
+  - id: cardano-org-what-is
+    title: What is Cardano?
+    description: Start here for a clear overview of Cardano's purpose and design principles before you create or explain content.
+
+  - id: docs-cardano-intro
+    title: Cardano Documentation
+    description: Official documentation hub when you need authoritative technical reference while building or learning.
+
+  - id: docs-cardano-explainer
+    title: Cardano Introduction
+    description: Deeper official introduction to architecture and concepts—useful when your content must stay accurate.
+
+  - id: cardano-org-ouroboros
+    title: Ouroboros Consensus
+    description: Explanation of Cardano's proof-of-stake consensus protocol.
+
+  - id: cardano-org-wallets
+    title: Cardano Wallets
+    description: Start here to choose a wallet before you use or stake ADA.
+
+  - id: docs-cardano-staking
+    title: Staking Introduction
+    description: Understand how staking works after you have a wallet and want to participate as a delegator.
+
+  - id: cardano-org-developers
+    title: Build on Cardano (cardano.org)
+    description: Start here to see how the developer ecosystem is organized and where official builder resources live.
+
+  - id: devportal-curriculum
+    title: Developer Portal Curriculum
+    description: Structured path from fundamentals to production—best when you are learning how Cardano development fits together.
+
+  - id: devportal-get-started
+    title: Get Started Building
+    description: Hands-on guides and tools when you are ready to write transactions and explore the chain.
+
+  - id: devportal-smart-contracts-overview
+    description: Understand Cardano smart contracts as validators on the eUTXO model before you dive into on-chain code.
+    title: Smart Contracts Overview
+
+  - id: cardano-stackexchange
+    title: Cardano Stack Exchange
+    description: Ask and answer technical questions with other developers when you are blocked or validating an approach.
+
+  - id: github-cips
+    title: Cardano CIPs Repository
+    description: Explore improvement proposals and open standards—the entry point for protocol and ecosystem contributions.
+
+  - id: devportal-portal-contribute
+    title: Contribute to the Developer Portal
+    description: How to suggest fixes, docs, and tools listings on the official developer portal.
+
+  - id: devportal-governance-model
+    title: Cardano Governance Model
+    description: Understand how on-chain governance works and how ada holders can participate—without advocacy for any outcome.
+
+  - id: github-cip-1694
+    title: CIP-1694 Specification
+    description: Read the primary governance framework text when you need precise definitions of roles and actions.
+
+  - id: gov-tools
+    title: GovTool
+    description: Explore live governance actions and participation options (delegate, register as a DRep, or vote directly).
+
+  - id: docs-govtool-using
+    title: Using GovTool
+    description: Step-by-step documentation for GovTool features when you are ready to interact on-chain.
+
+  - id: forum-governance
+    title: Cardano Forum — Governance
+    description: Follow community governance discussion and workshop notes alongside official documentation.
+
+  - id: cardano-org-communities
+    title: Online Communities
+    description: Official index of forums and channels so you can choose spaces that match your interests.
+
+  - id: forum-cardano
+    title: Cardano Forum
+    description: Main community forum for announcements, support, and topic-based discussion.
+
+  - id: forum-english
+    title: Cardano Forum — English Hub
+    description: English categories including education guides and community support when creating or sharing content.
+
+  - id: cardano-org-spo-operation
+    title: Stake Pool Operation
+    description: Understand operator responsibilities and prerequisites before running pool infrastructure.
+
+  - id: docs-spo-operating
+    title: Operating a Stake Pool (Docs)
+    description: Official concepts and links for stake pool operators from the documentation team.
+
+  - id: devportal-operators
+    title: Operate a Stake Pool (Developer Portal)
+    description: Technical curriculum for installing, securing, and operating block producer infrastructure.
+
+  - id: cardano-org-get-involved
+    title: Get Involved
+    description: Overview of contribution paths across the ecosystem when your role is not yet narrowed down.
+
+  - id: docs-cardano-contributions
+    title: Contribute to Cardano Docs
+    description: How to propose documentation changes through the official docs repository.
+
+  - id: cardano-org-translations
+    title: Cardano Translations
+    description: Start here to understand the cardano.org translation program and how to join.
+
+  - id: crowdin-cardano-org
+    title: cardano.org on Crowdin
+    description: Translate strings in the Crowdin editor when you are ready to contribute localization work.

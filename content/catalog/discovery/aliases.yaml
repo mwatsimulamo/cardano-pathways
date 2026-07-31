@@ -1,0 +1,91 @@
+aliases:
+  understand:
+    en:
+      - understand cardano
+      - learn cardano
+      - new to cardano
+      - cardano basics
+      - what is cardano
+      - i want to understand cardano
+      - explore cardano
+    fr:
+      - comprendre cardano
+      - apprendre cardano
+      - nouveau sur cardano
+      - decouvrir cardano
+      - qu est ce que cardano
+      - je veux comprendre cardano
+  wallets:
+    en:
+      - wallet
+      - wallets
+      - store ada
+      - hold ada
+    fr:
+      - portefeuille
+      - portefeuilles
+      - garder ada
+  staking:
+    en:
+      - stake ada
+      - staking
+      - delegate ada
+      - delegate my ada
+      - i want to stake
+    fr:
+      - staker ada
+      - staking
+      - deleguer ada
+      - je veux staker
+  build:
+    en:
+      - build on cardano
+      - developer
+      - develop dapp
+      - smart contract
+      - i want to build
+    fr:
+      - developper sur cardano
+      - developpeur
+      - dapp
+      - contrat intelligent
+      - je veux developper
+  governance:
+    en:
+      - governance
+      - vote
+      - drep
+      - participate in governance
+    fr:
+      - gouvernance
+      - voter
+      - drep
+      - participer a la gouvernance
+  infrastructure:
+    en:
+      - run a node
+      - stake pool operator
+      - infrastructure
+      - operate a pool
+    fr:
+      - noeud cardano
+      - pool stake
+      - infrastructure
+  contribute:
+    en:
+      - contribute
+      - open source
+      - help the community
+    fr:
+      - contribuer
+      - open source
+      - aider la communaute
+  unsure:
+    en:
+      - not sure
+      - help me choose
+      - where do i start
+    fr:
+      - pas sur
+      - aide moi
+      - par ou commencer

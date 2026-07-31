@@ -1,0 +1,17 @@
+intents:
+  understand:
+    label: Understand Cardano
+  wallets:
+    label: Use wallets and ADA
+  staking:
+    label: Stake ADA
+  build:
+    label: Build on Cardano
+  governance:
+    label: Participate in governance
+  infrastructure:
+    label: Run infrastructure
+  contribute:
+    label: Contribute to the ecosystem
+  unsure:
+    label: I am not sure yet

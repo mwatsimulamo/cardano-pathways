@@ -1,0 +1,52 @@
+directions:
+  learn:
+    title: Apprendre
+    shortDescription: Continuer à comprendre Cardano et des sujets précis de l'écosystème.
+  use:
+    title: Utiliser
+    shortDescription: Utiliser l'ADA, les portefeuilles, le staking et les applications Cardano.
+  build:
+    title: Développer
+    shortDescription: Développer des applications, intégrations, de l'infrastructure ou des logiciels open source.
+  govern:
+    title: Gouverner
+    shortDescription: Participer à la gouvernance, à la délégation et aux décisions de l'écosystème.
+  create:
+    title: Créer
+    shortDescription: Créer du contenu éducatif, technique ou communautaire autour de Cardano.
+  run:
+    title: Exploiter
+    shortDescription: Exploiter de l'infrastructure comme des stake pools ou des services techniques.
+  contribute:
+    title: Contribuer
+    shortDescription: Contribuer via l'open source, la traduction, la documentation ou la communauté.
+  connect:
+    title: Se connecter
+    shortDescription: Rejoindre des communautés, des discussions et les canaux officiels de l'écosystème.
+
+roles:
+  contributeRole:
+    development: Développement
+    content: Contenu
+    education: Éducation
+    translation: Traduction
+    community: Communauté
+    governance: Gouvernance
+    open-source: Open source
+
+reasons:
+  direction_route_learn: Vous avez choisi de continuer à apprendre. Ces ressources vérifiées sont une bonne prochaine étape.
+  direction_route_use: Vous avez choisi d'utiliser Cardano. Commencez par ces ressources portefeuille et staking.
+  direction_route_build: Vous avez choisi de développer. Ces ressources officielles vous aident à explorer l'écosystème développeur.
+  direction_route_govern: Vous avez choisi la gouvernance. Ces ressources neutres expliquent options et outils—sans recommander un vote.
+  direction_route_create: Vous avez choisi de créer. Commencez par des sources fiables et des espaces communautaires adaptés.
+  direction_route_connect: Vous avez choisi de vous connecter. Ces points d'entrée mènent à l'activité communautaire Cardano.
+  direction_route_run: Vous avez choisi l'infrastructure. Lisez les responsabilités et la documentation opérateur avant de vous lancer.
+  direction_route_contribute: Vous avez choisi de contribuer. Ces destinations correspondent à des formes courantes de participation.
+  direction_pending: Nous n'avons pas encore de parcours dédié ni assez de ressources vérifiées pour cette direction. D'autres routes seront ajoutées après revue.
+  direction_pathway_available: Un parcours publié correspond à votre direction.
+
+foundation:
+  foundationsKnown: Vous avez les bases
+  whereNext: Où voulez-vous aller ensuite ?
+  chooseHint: Choisissez la direction qui correspond le mieux à ce que vous voulez faire dans Cardano.

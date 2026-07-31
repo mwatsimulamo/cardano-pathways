@@ -1,0 +1,17 @@
+familiarity:
+  question: How familiar are you with Cardano?
+  options:
+    new: New to Cardano
+    basic: I know the basics
+    user: I already use Cardano
+    contributor: I build or contribute to Cardano
+achievement:
+  question: What would you like to achieve?
+contextual:
+  devExperience:
+    question: What best describes your development experience?
+    options:
+      beginner: New to development
+      web2: Web2 developer
+      blockchain: Blockchain developer
+      cardano: Cardano developer

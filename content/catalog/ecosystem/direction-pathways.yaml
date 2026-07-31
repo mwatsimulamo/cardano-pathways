@@ -1,0 +1,17 @@
+mappings:
+  - directionId: learn
+    pathwayIds: []
+  - directionId: use
+    pathwayIds: []
+  - directionId: build
+    pathwayIds: []
+  - directionId: govern
+    pathwayIds: []
+  - directionId: create
+    pathwayIds: []
+  - directionId: run
+    pathwayIds: []
+  - directionId: contribute
+    pathwayIds: []
+  - directionId: connect
+    pathwayIds: []

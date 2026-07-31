@@ -1,0 +1,280 @@
+resources:
+  - id: cardano-org-what-is
+    url: https://cardano.org/what-is-cardano/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Cardano.org introduction page"
+    type: documentation
+
+  - id: docs-cardano-intro
+    url: https://docs.cardano.org/
+    publisher: Input Output Global
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Official Cardano documentation hub"
+    type: documentation
+
+  - id: docs-cardano-explainer
+    url: https://docs.cardano.org/about-cardano/introduction/
+    publisher: Input Output Global
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Cardano introduction in official docs"
+    type: documentation
+
+  - id: cardano-org-ouroboros
+    url: https://cardano.org/ouroboros/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-01"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Ouroboros consensus protocol overview"
+    type: documentation
+
+  - id: cardano-org-wallets
+    url: https://cardano.org/wallets/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Official wallet directory"
+    type: wallet
+
+  - id: docs-cardano-staking
+    url: https://docs.cardano.org/about-cardano/introduction/staking/
+    publisher: Input Output Global
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Staking introduction in official docs"
+    type: documentation
+
+  - id: cardano-org-developers
+    url: https://cardano.org/developers/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Cardano.org developer landing and ecosystem overview"
+    type: documentation
+
+  - id: devportal-curriculum
+    url: https://developers.cardano.org/docs/developers/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Developer portal curriculum from fundamentals to production"
+    type: documentation
+
+  - id: devportal-get-started
+    url: https://developers.cardano.org/docs/get-started/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Hands-on getting started guides on the developer portal"
+    type: documentation
+
+  - id: devportal-smart-contracts-overview
+    url: https://developers.cardano.org/docs/build/smart-contracts/overview/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Smart contract concepts on Cardano (eUTXO validators)"
+    type: documentation
+
+  - id: cardano-stackexchange
+    url: https://cardano.stackexchange.com/
+    publisher: Stack Exchange
+    publisherType: community-initiative
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Q&A community for Cardano developers"
+    type: community
+
+  - id: github-cips
+    url: https://github.com/cardano-foundation/CIPs
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Cardano Improvement Proposals repository"
+    type: repository
+
+  - id: devportal-portal-contribute
+    url: https://developers.cardano.org/docs/contribute/portal-contribute/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "How to contribute to the developer portal"
+    type: documentation
+
+  - id: devportal-governance-model
+    url: https://developers.cardano.org/docs/governance/cardano-governance/governance-model/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Protocol governance overview (CIP-1694 framework)"
+    type: governance
+
+  - id: github-cip-1694
+    url: https://github.com/cardano-foundation/CIPs/blob/master/CIP-1694/README.md
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Primary CIP-1694 specification text"
+    type: documentation
+
+  - id: gov-tools
+    url: https://gov.tools/
+    publisher: Cardano governance community
+    publisherType: ecosystem-project
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "On-chain governance participation application"
+    type: tool
+
+  - id: docs-govtool-using
+    url: https://docs.gov.tools/cardano-govtool/using-govtool
+    publisher: Cardano governance community
+    publisherType: ecosystem-project
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Documentation for using GovTool (DReps, voting, proposals)"
+    type: documentation
+
+  - id: forum-governance
+    url: https://forum.cardano.org/c/governance/140
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Forum category for governance discussion"
+    type: community
+
+  - id: cardano-org-communities
+    url: https://cardano.org/docs/communities/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Official list of Cardano community channels"
+    type: documentation
+
+  - id: forum-cardano
+    url: https://forum.cardano.org/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Primary Cardano community forum"
+    type: community
+
+  - id: forum-english
+    url: https://forum.cardano.org/c/english/133
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "English-language forum hub (education, announcements, support)"
+    type: community
+
+  - id: cardano-org-spo-operation
+    url: https://cardano.org/stake-pool-operation/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Stake pool operator role, requirements, and responsibilities"
+    type: documentation
+
+  - id: docs-spo-operating
+    url: https://docs.cardano.org/stake-pool-operators/operating-a-stake-pool
+    publisher: Input Output Global
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Official stake pool operations documentation hub"
+    type: documentation
+
+  - id: devportal-operators
+    url: https://developers.cardano.org/docs/operators/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Developer portal SPO lifecycle guides"
+    type: documentation
+
+  - id: cardano-org-get-involved
+    url: https://cardano.org/docs/get-involved/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Ways to contribute to cardano.org and the ecosystem"
+    type: documentation
+
+  - id: docs-cardano-contributions
+    url: https://docs.cardano.org/about-cardano/contributions
+    publisher: Input Output Global
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Contributing to Cardano Docs via GitHub"
+    type: documentation
+
+  - id: cardano-org-translations
+    url: https://cardano.org/translations/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Translation program overview for cardano.org"
+    type: documentation
+
+  - id: crowdin-cardano-org
+    url: https://crowdin.com/project/cardano-org
+    publisher: Crowdin / Cardano Foundation
+    publisherType: ecosystem-project
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-07-31"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Crowdin project for cardano.org translations"
+    type: tool

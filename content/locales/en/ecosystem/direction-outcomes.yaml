@@ -1,0 +1,52 @@
+directions:
+  learn:
+    title: Learn
+    shortDescription: Continue understanding Cardano and specific ecosystem topics.
+  use:
+    title: Use Cardano
+    shortDescription: Use ADA, wallets, staking, and Cardano applications.
+  build:
+    title: Build
+    shortDescription: Develop applications, integrations, infrastructure, or open-source software.
+  govern:
+    title: Govern
+    shortDescription: Participate in governance, delegation, and ecosystem decisions.
+  create:
+    title: Create
+    shortDescription: Create educational, technical, or community content about Cardano.
+  run:
+    title: Run
+    shortDescription: Operate infrastructure such as stake pools or technical services.
+  contribute:
+    title: Contribute
+    shortDescription: Contribute through open source, translation, documentation, or community initiatives.
+  connect:
+    title: Connect
+    shortDescription: Join communities, discussions, and official ecosystem channels.
+
+roles:
+  contributeRole:
+    development: Development
+    content: Content
+    education: Education
+    translation: Translation
+    community: Community
+    governance: Governance
+    open-source: Open source
+
+reasons:
+  direction_route_learn: You chose to keep learning. These verified resources are a strong next step.
+  direction_route_use: You chose to use Cardano. Start with these trusted wallet and staking resources.
+  direction_route_build: You chose to build. These official resources help you explore the developer landscape.
+  direction_route_govern: You chose to participate in governance. These neutral, verified resources explain options and tools—without telling you how to vote.
+  direction_route_create: You chose to create. Start with reliable information and community spaces where accurate content matters.
+  direction_route_connect: You chose to connect. These entry points are where Cardano community activity is easy to find.
+  direction_route_run: You chose to run infrastructure. Review responsibilities and official operator documentation before committing to setup.
+  direction_route_contribute: You chose to contribute. These destinations match common contribution paths in the ecosystem.
+  direction_pending: We do not yet have a dedicated pathway or enough verified resources for this direction. More ecosystem routes will be added as they are reviewed.
+  direction_pathway_available: A published pathway matches your direction.
+
+foundation:
+  foundationsKnown: You know the foundations
+  whereNext: Where do you want to go next?
+  chooseHint: Choose the direction that best matches what you want to do in Cardano.
