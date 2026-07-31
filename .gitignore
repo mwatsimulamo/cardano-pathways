@@ -37,3 +37,4 @@ content/_meta/translation-status.yaml
 
 # TypeScript
 *.tsbuildinfo
+.vercel
