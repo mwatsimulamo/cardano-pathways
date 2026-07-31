@@ -1,0 +1,17 @@
+mappings:
+  - intentId: understand
+    directionId: learn
+  - intentId: wallets
+    directionId: use
+  - intentId: staking
+    directionId: use
+  - intentId: build
+    directionId: build
+  - intentId: governance
+    directionId: govern
+  - intentId: infrastructure
+    directionId: run
+  - intentId: contribute
+    directionId: contribute
+  - intentId: unsure
+    directionId: null

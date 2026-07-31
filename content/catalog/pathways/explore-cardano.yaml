@@ -1,0 +1,18 @@
+id: explore-cardano
+slug: explore-cardano
+goalIds:
+  - explore-cardano
+stepOrder:
+  - what-is-cardano
+  - how-cardano-works
+  - ecosystem-overview
+  - wallets-and-ada
+  - next-steps
+entryPoints:
+  - id: default
+    stepId: what-is-cardano
+    labelKey: entry.default
+prerequisites: []
+status: published
+kind: foundation
+lastReviewedAt: "2026-07-01"

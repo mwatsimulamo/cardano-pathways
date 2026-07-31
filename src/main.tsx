@@ -1,0 +1,14 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "@/app/i18n";
+import { initTheme } from "@/app/theme";
+import { AppRouter } from "@/app/router";
+import "@/index.css";
+
+initTheme();
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <AppRouter />
+  </StrictMode>,
+);

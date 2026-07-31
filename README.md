@@ -4,6 +4,8 @@
 
 Cardano Pathways is an open-source navigation platform that helps people turn their goals into clear, actionable journeys across the Cardano ecosystem.
 
+This project is an independent community initiative. It is not an official Cardano Foundation product.
+
 Cardano already has extensive documentation, developer tools, governance platforms, communities, educational resources, funding programs, and open-source projects. Cardano Pathways does not aim to replace them. It helps people understand which ones matter to them, when to use them, and what to do next.
 
 Whether someone is discovering Cardano for the first time, building an application, operating infrastructure, participating in governance, starting a project, contributing to open source, or growing a community, Cardano Pathways helps them find a meaningful way forward.
@@ -202,6 +204,26 @@ Introduce transparent review processes for community resources.
 
 Build mechanisms for keeping pathways accurate as the ecosystem evolves.
 
+## Quick start
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173).
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run test` | Unit and integration tests |
+| `npm run test:e2e` | Playwright end-to-end tests |
+| `npm run lint` | ESLint |
+| `npm run i18n:status` | Generate translation status report |
+
 # Contributing
 
 Cardano Pathways is an open-source project built for the Cardano ecosystem.
@@ -210,8 +232,8 @@ Developers, designers, educators, SPOs, governance participants, community build
 
 Contributions may include code, pathway design, resource review, translations, accessibility improvements, documentation, research, or new ideas for helping people navigate Cardano more effectively.
 
-Please read `CONTRIBUTING.md` before opening an issue or submitting a pull request.
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or submitting a pull request.
 
 # License
 
-This project is released under the MIT License.
+This project is released under the [MIT License](LICENSE).

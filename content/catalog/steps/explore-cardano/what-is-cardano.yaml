@@ -1,0 +1,6 @@
+id: what-is-cardano
+pathwayId: explore-cardano
+resourceIds:
+  - cardano-org-what-is
+  - docs-cardano-intro
+nextStepId: how-cardano-works

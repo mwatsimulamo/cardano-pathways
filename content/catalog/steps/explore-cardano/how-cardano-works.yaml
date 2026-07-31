@@ -1,0 +1,6 @@
+id: how-cardano-works
+pathwayId: explore-cardano
+resourceIds:
+  - docs-cardano-explainer
+  - cardano-org-ouroboros
+nextStepId: ecosystem-overview

@@ -1,0 +1,11 @@
+reasons:
+  understand_default: Recommended because you want to understand Cardano and build a foundation.
+  understand_new: Recommended because you are new to Cardano and want a guided introduction.
+  wallets_unavailable: We understand you want to learn about wallets, but a dedicated pathway for this goal is not available yet.
+  staking_unavailable: We understand you want to learn about staking, but a dedicated pathway for this goal is not available yet.
+  build_unavailable: We understand you want to build on Cardano, but a dedicated pathway for this goal is not available yet.
+  governance_unavailable: We understand you want to learn about governance, but a dedicated pathway for this goal is not available yet.
+  infrastructure_unavailable: We understand you want to learn about infrastructure, but a dedicated pathway for this goal is not available yet.
+  contribute_unavailable: We understand you want to contribute, but a dedicated pathway for this goal is not available yet.
+  unsure_explore: A guided introduction can help you choose your next step in the ecosystem.
+fallbackHint: You can start with Explore Cardano to build the foundations first.

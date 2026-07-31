@@ -1,0 +1,18 @@
+contextual:
+  devExperience:
+    question: What best describes your development experience?
+    options:
+      beginner: New to development
+      web2: Web2 developer
+      blockchain: Blockchain developer
+      cardano: Cardano developer
+  contributeRole:
+    question: How would you like to contribute?
+    options:
+      development: Development
+      content: Content
+      education: Education
+      translation: Translation
+      community: Community
+      governance: Governance
+      open-source: Open source

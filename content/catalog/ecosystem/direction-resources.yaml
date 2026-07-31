@@ -1,0 +1,125 @@
+# Direction ecosystem routes (Sprint 4)
+# resourceIds[] order is intentional: START HERE → UNDERSTAND → EXPLORE → CONNECT → ACT
+# Route resolution (most specific first): direction + roleId + devExperience → direction + roleId
+#   → direction + devExperience → general direction (no roleId, no devExperience)
+
+routes:
+  - directionId: learn
+    resourceIds:
+      - cardano-org-what-is
+      - docs-cardano-explainer
+
+  - directionId: use
+    resourceIds:
+      - cardano-org-wallets
+      - docs-cardano-staking
+
+  - directionId: build
+    resourceIds:
+      - cardano-org-developers
+      - devportal-curriculum
+      - docs-cardano-intro
+      - devportal-smart-contracts-overview
+      - cardano-stackexchange
+
+  - directionId: build
+    devExperience: beginner
+    resourceIds:
+      - cardano-org-developers
+      - devportal-curriculum
+      - docs-cardano-intro
+      - devportal-get-started
+
+  - directionId: build
+    devExperience: web2
+    resourceIds:
+      - cardano-org-developers
+      - devportal-get-started
+      - docs-cardano-intro
+      - devportal-smart-contracts-overview
+      - cardano-stackexchange
+
+  - directionId: build
+    devExperience: blockchain
+    resourceIds:
+      - devportal-curriculum
+      - devportal-smart-contracts-overview
+      - docs-cardano-intro
+      - github-cips
+
+  - directionId: build
+    devExperience: cardano
+    resourceIds:
+      - devportal-smart-contracts-overview
+      - github-cips
+      - devportal-portal-contribute
+      - cardano-stackexchange
+
+  - directionId: govern
+    resourceIds:
+      - devportal-governance-model
+      - github-cip-1694
+      - gov-tools
+      - docs-govtool-using
+      - forum-governance
+
+  - directionId: create
+    resourceIds:
+      - cardano-org-what-is
+      - docs-cardano-explainer
+      - cardano-org-communities
+      - forum-english
+
+  - directionId: connect
+    resourceIds:
+      - cardano-org-communities
+      - forum-cardano
+
+  - directionId: run
+    resourceIds:
+      - cardano-org-spo-operation
+      - docs-spo-operating
+      - devportal-operators
+      - forum-cardano
+
+  - directionId: contribute
+    resourceIds:
+      - cardano-org-get-involved
+      - docs-cardano-contributions
+
+  - directionId: contribute
+    roleId: developer
+    resourceIds:
+      - devportal-curriculum
+      - docs-cardano-contributions
+      - github-cips
+
+  - directionId: contribute
+    roleId: open-source-contributor
+    resourceIds:
+      - docs-cardano-contributions
+      - devportal-portal-contribute
+      - github-cips
+
+  - directionId: contribute
+    roleId: content-creator
+    resourceIds:
+      - cardano-org-what-is
+      - docs-cardano-explainer
+      - cardano-org-communities
+      - forum-english
+
+  - directionId: contribute
+    roleId: translator
+    resourceIds:
+      - cardano-org-translations
+      - crowdin-cardano-org
+
+  - directionId: contribute
+    roleId: governance-participant
+    resourceIds:
+      - devportal-governance-model
+      - github-cip-1694
+      - gov-tools
+      - docs-govtool-using
+      - forum-governance

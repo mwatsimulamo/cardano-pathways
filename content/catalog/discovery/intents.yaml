@@ -1,0 +1,9 @@
+intents:
+  - id: understand
+  - id: wallets
+  - id: staking
+  - id: build
+  - id: governance
+  - id: infrastructure
+  - id: contribute
+  - id: unsure

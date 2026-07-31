@@ -1,0 +1,57 @@
+steps:
+  - id: familiarity
+    optionIds:
+      - new
+      - basic
+      - user
+      - contributor
+  - id: achievement
+    optionIds:
+      - understand
+      - wallets
+      - staking
+      - build
+      - governance
+      - infrastructure
+      - contribute
+      - unsure
+  - id: contextual
+    when:
+      achievement: build
+    questionId: devExperience
+    optionIds:
+      - beginner
+      - web2
+      - blockchain
+      - cardano
+  - id: contextual
+    when:
+      achievement: contribute
+    questionId: contributeRole
+    optionIds:
+      - development
+      - content
+      - education
+      - translation
+      - community
+      - governance
+      - open-source
+
+reasonKeys:
+  understand:
+    default: understand_default
+    new: understand_new
+  wallets:
+    default: wallets_unavailable
+  staking:
+    default: staking_unavailable
+  build:
+    default: build_unavailable
+  governance:
+    default: governance_unavailable
+  infrastructure:
+    default: infrastructure_unavailable
+  contribute:
+    default: contribute_unavailable
+  unsure:
+    default: unsure_explore

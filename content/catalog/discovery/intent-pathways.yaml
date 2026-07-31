@@ -1,0 +1,25 @@
+mappings:
+  - intentId: understand
+    pathwayIds:
+      - explore-cardano
+  - intentId: wallets
+    pathwayIds: []
+    fallbackPathwayId: explore-cardano
+  - intentId: staking
+    pathwayIds: []
+    fallbackPathwayId: explore-cardano
+  - intentId: build
+    pathwayIds: []
+    fallbackPathwayId: explore-cardano
+  - intentId: governance
+    pathwayIds: []
+    fallbackPathwayId: explore-cardano
+  - intentId: infrastructure
+    pathwayIds: []
+    fallbackPathwayId: explore-cardano
+  - intentId: contribute
+    pathwayIds: []
+    fallbackPathwayId: explore-cardano
+  - intentId: unsure
+    pathwayIds:
+      - explore-cardano
