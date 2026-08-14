@@ -1,6 +1,10 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import type { PathwayRecommendation, ResolvedPathway, ResolvedResource } from "../../../content/schemas/content";
+import type {
+  PathwayRecommendation,
+  ResolvedPathway,
+  ResolvedResource,
+} from "../../../content/schemas/content";
 import { contentRepository } from "@/integrations/git-content/loader";
 import { StepResourceCard } from "@/shared/ui/StepResourceCard";
 
@@ -46,19 +50,31 @@ export function RecommendationPanel({
         aria-live="polite"
         aria-labelledby="discovery-rec-title"
       >
-        <h3 id="discovery-rec-title" className="type-body font-bold text-[var(--color-text-primary)]">
+        <h3
+          id="discovery-rec-title"
+          className="type-body font-bold text-[var(--color-text-primary)]"
+        >
           {t("discovery.panelSuggestedTitle")}
         </h3>
         {interpretationSummary ? (
-          <p className="type-body mt-2 text-[var(--color-text-secondary)]">{interpretationSummary}</p>
+          <p className="type-body mt-2 text-[var(--color-text-secondary)]">
+            {interpretationSummary}
+          </p>
         ) : null}
-        <p className="type-body mt-2 text-[var(--color-text-secondary)]">{reasonText}</p>
-        <p className="type-body mt-3 font-semibold text-[var(--color-text-primary)]">{pathway.title}</p>
+        <p className="type-body mt-2 text-[var(--color-text-secondary)]">
+          {reasonText}
+        </p>
+        <p className="type-body mt-3 font-semibold text-[var(--color-text-primary)]">
+          {pathway.title}
+        </p>
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Link to={href} className="btn-primary inline-flex">
             {t("discovery.startPathway")}
           </Link>
-          <Link to="/pathways" className="type-body font-semibold text-[var(--color-brand)] underline-offset-2 hover:underline">
+          <Link
+            to="/pathways"
+            className="type-body font-semibold text-[var(--color-brand)] underline-offset-2 hover:underline"
+          >
             {t("pathwayLibrary.seeAllPathways")}
           </Link>
         </div>
@@ -74,13 +90,20 @@ export function RecommendationPanel({
         aria-live="polite"
         aria-labelledby="discovery-rec-direction-title"
       >
-        <h3 id="discovery-rec-direction-title" className="type-body font-bold text-[var(--color-text-primary)]">
+        <h3
+          id="discovery-rec-direction-title"
+          className="type-body font-bold text-[var(--color-text-primary)]"
+        >
           {t("direction.panelRouteTitle")}
         </h3>
         {interpretationSummary ? (
-          <p className="type-body mt-2 text-[var(--color-text-secondary)]">{interpretationSummary}</p>
+          <p className="type-body mt-2 text-[var(--color-text-secondary)]">
+            {interpretationSummary}
+          </p>
         ) : null}
-        <p className="type-body mt-2 text-[var(--color-text-secondary)]">{reasonText}</p>
+        <p className="type-body mt-2 text-[var(--color-text-secondary)]">
+          {reasonText}
+        </p>
         <ul className="mt-5 grid gap-4 p-0 list-none sm:grid-cols-2">
           {ecosystemResources.map((resource) => (
             <li key={resource.id} className="min-h-full">
@@ -100,10 +123,15 @@ export function RecommendationPanel({
         aria-live="polite"
         aria-labelledby="discovery-rec-pending-title"
       >
-        <h3 id="discovery-rec-pending-title" className="type-body font-bold text-[var(--color-text-primary)]">
+        <h3
+          id="discovery-rec-pending-title"
+          className="type-body font-bold text-[var(--color-text-primary)]"
+        >
           {t("direction.panelPendingTitle")}
         </h3>
-        <p className="type-body mt-2 text-[var(--color-text-secondary)]">{reasonText}</p>
+        <p className="type-body mt-2 text-[var(--color-text-secondary)]">
+          {reasonText}
+        </p>
         <div className="mt-6">
           <button type="button" className="btn-secondary" onClick={onTryAgain}>
             {t("discovery.tryAnotherGoal")}
@@ -121,14 +149,22 @@ export function RecommendationPanel({
         aria-live="polite"
         aria-labelledby="discovery-rec-intent-title"
       >
-        <h3 id="discovery-rec-intent-title" className="type-body font-bold text-[var(--color-text-primary)]">
+        <h3
+          id="discovery-rec-intent-title"
+          className="type-body font-bold text-[var(--color-text-primary)]"
+        >
           {t("discovery.panelIntentOnlyTitle")}
         </h3>
-        <p className="type-body mt-2 text-[var(--color-text-secondary)]">{reasonText}</p>
+        <p className="type-body mt-2 text-[var(--color-text-secondary)]">
+          {reasonText}
+        </p>
         {fallbackPathway && (
           <p className="type-support mt-4 text-[var(--color-text-muted)]">
             {fallbackHint}{" "}
-            <Link to={`/pathways/${fallbackPathway.slug}`} className="font-semibold text-[var(--color-brand)]">
+            <Link
+              to={`/pathways/${fallbackPathway.slug}`}
+              className="font-semibold text-[var(--color-brand)]"
+            >
               {fallbackPathway.title}
             </Link>
           </p>
@@ -138,7 +174,10 @@ export function RecommendationPanel({
             {t("discovery.tryAnotherGoal")}
           </button>
           {fallbackPathway && (
-            <Link to={`/pathways/${fallbackPathway.slug}`} className="btn-primary inline-flex">
+            <Link
+              to={`/pathways/${fallbackPathway.slug}`}
+              className="btn-primary inline-flex"
+            >
               {t("discovery.startFallbackPathway")}
             </Link>
           )}
@@ -154,10 +193,15 @@ export function RecommendationPanel({
       aria-live="polite"
       aria-labelledby="discovery-rec-unknown-title"
     >
-      <h3 id="discovery-rec-unknown-title" className="type-body font-bold text-[var(--color-text-primary)]">
+      <h3
+        id="discovery-rec-unknown-title"
+        className="type-body font-bold text-[var(--color-text-primary)]"
+      >
         {t("discovery.panelUnknownTitle")}
       </h3>
-      <p className="type-body mt-2 text-[var(--color-text-secondary)]">{t("discovery.panelUnknownBody")}</p>
+      <p className="type-body mt-2 text-[var(--color-text-secondary)]">
+        {t("discovery.panelUnknownBody")}
+      </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <button type="button" className="btn-primary" onClick={onOpenGuided}>
           {t("discovery.openGuided")}

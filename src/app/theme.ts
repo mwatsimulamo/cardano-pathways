@@ -40,6 +40,7 @@ export function initTheme(): "light" | "dark" {
 }
 
 export function toggleTheme(): "light" | "dark" {
-  const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  const current =
+    document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
   return setThemePreference(current === "dark" ? "light" : "dark");
 }

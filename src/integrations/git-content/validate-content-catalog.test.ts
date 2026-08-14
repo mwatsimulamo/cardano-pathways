@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { validateContentCatalog } from "./validate-content-catalog";
 import type { CatalogSnapshot } from "./catalog-snapshot";
-import type { CatalogPathway, CatalogResource, CatalogStep } from "../../../content/schemas/content";
+import type {
+  CatalogPathway,
+  CatalogResource,
+  CatalogStep,
+} from "../../../content/schemas/content";
 
 const resource: CatalogResource = {
   id: "docs-sample",
@@ -92,6 +96,8 @@ describe("validateContentCatalog", () => {
       steps: [{ ...step, resourceIds: ["missing-resource"] }],
     });
 
-    expect(() => validateContentCatalog(catalog)).toThrow(/Unknown resource ID "missing-resource"/);
+    expect(() => validateContentCatalog(catalog)).toThrow(
+      /Unknown resource ID "missing-resource"/,
+    );
   });
 });

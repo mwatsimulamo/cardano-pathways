@@ -1,6 +1,11 @@
 import type { InterpretationResult } from "../../content/schemas/interpretation";
 
-const INTENT_TO_DIRECTION: Partial<Record<NonNullable<InterpretationResult["intentId"]>, InterpretationResult["directionId"]>> = {
+const INTENT_TO_DIRECTION: Partial<
+  Record<
+    NonNullable<InterpretationResult["intentId"]>,
+    InterpretationResult["directionId"]
+  >
+> = {
   understand: "learn",
   wallets: "use",
   staking: "use",
@@ -10,13 +15,17 @@ const INTENT_TO_DIRECTION: Partial<Record<NonNullable<InterpretationResult["inte
   contribute: "contribute",
 };
 
-function resolveDirectionId(result: Pick<InterpretationResult, "intentId" | "directionId">): string | null {
+function resolveDirectionId(
+  result: Pick<InterpretationResult, "intentId" | "directionId">,
+): string | null {
   if (result.directionId) return result.directionId;
   if (result.intentId) return INTENT_TO_DIRECTION[result.intentId] ?? null;
   return null;
 }
 
-export function detectClarificationNeeded(result: InterpretationResult): InterpretationResult {
+export function detectClarificationNeeded(
+  result: InterpretationResult,
+): InterpretationResult {
   if (result.nonCardano || result.ambiguous || result.needsClarification) {
     return result;
   }

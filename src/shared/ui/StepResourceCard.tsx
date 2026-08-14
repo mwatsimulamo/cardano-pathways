@@ -30,12 +30,17 @@ function StepResourceCardContent({ resource }: { resource: ResolvedResource }) {
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
       <div className="min-w-0 flex-1">
-        <h3 className="type-body font-bold text-[var(--color-text-primary)]">{resource.title}</h3>
+        <h3 className="type-body font-bold text-[var(--color-text-primary)]">
+          {resource.title}
+        </h3>
         <p className="text-reading type-support mt-2 text-[var(--color-text-secondary)]">
           {resource.description}
         </p>
         <div className="mt-3">
-          <PublisherLine publisher={resource.publisher} publisherType={resource.publisherType} />
+          <PublisherLine
+            publisher={resource.publisher}
+            publisherType={resource.publisherType}
+          />
         </div>
       </div>
       <a

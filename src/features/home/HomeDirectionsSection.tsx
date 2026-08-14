@@ -49,7 +49,8 @@ export function HomeDirectionsSection({ locale }: HomeDirectionsSectionProps) {
                     description={label.shortDescription}
                     pathwayCount={pathwayCountByDirection.get(direction.id) ?? 0}
                     hasEcosystemRoute={
-                      contentRepository.resolveDirectionResourceIds(direction.id).length > 0
+                      contentRepository.resolveDirectionResourceIds(direction.id)
+                        .length > 0
                     }
                   />
                 </li>

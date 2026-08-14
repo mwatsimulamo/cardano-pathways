@@ -12,17 +12,17 @@ Do not add resources merely because they are Cardano-related.
 
 Add entries in [`content/catalog/resources.yaml`](../../content/catalog/resources.yaml):
 
-| Field | Purpose |
-|-------|---------|
-| `id` | Stable kebab-case identifier (never rename after publish) |
-| `url` | HTTPS destination only |
-| `publisher` | Human-readable source name |
-| `publisherType` | Descriptive, not promotional — see below |
-| `type` | e.g. `documentation`, `tool`, `repository`, `governance` |
-| `reviewStatus` | Review lifecycle state |
-| `lastReviewedAt` | ISO date when URL and purpose were verified |
-| `reviewedBy` | GitHub handle or reviewer identifier |
-| `sourceNotes` | Optional maintainer notes |
+| Field            | Purpose                                                   |
+| ---------------- | --------------------------------------------------------- |
+| `id`             | Stable kebab-case identifier (never rename after publish) |
+| `url`            | HTTPS destination only                                    |
+| `publisher`      | Human-readable source name                                |
+| `publisherType`  | Descriptive, not promotional — see below                  |
+| `type`           | e.g. `documentation`, `tool`, `repository`, `governance`  |
+| `reviewStatus`   | Review lifecycle state                                    |
+| `lastReviewedAt` | ISO date when URL and purpose were verified               |
+| `reviewedBy`     | GitHub handle or reviewer identifier                      |
+| `sourceNotes`    | Optional maintainer notes                                 |
 
 Localized **title** and **description** (why this link appears) go in:
 
@@ -69,11 +69,11 @@ Valid `publisherType` values: `cardano-organization`, `ecosystem-project`, `comm
 
 ## Review lifecycle
 
-| `reviewStatus` | Meaning |
-|----------------|---------|
-| `verified-by-maintainers` | URL and purpose reviewed; safe to recommend |
-| `pending-review` | Proposed but not yet verified by maintainers |
-| `archived` | No longer recommended; kept for history |
+| `reviewStatus`            | Meaning                                      |
+| ------------------------- | -------------------------------------------- |
+| `verified-by-maintainers` | URL and purpose reviewed; safe to recommend  |
+| `pending-review`          | Proposed but not yet verified by maintainers |
+| `archived`                | No longer recommended; kept for history      |
 
 When re-checking a link, update `lastReviewedAt`. Use `archived` if the resource should no longer appear.
 
@@ -87,10 +87,10 @@ When re-checking a link, update `lastReviewedAt`. Use `archived` if the resource
 
 ## Validation vs link checking
 
-| Check | Command | CI |
-|-------|---------|-----|
-| Structure, HTTPS, IDs, references | `npm run content:validate` | Yes |
-| External HTTP availability | `npm run content:check-links` | No (network-dependent) |
+| Check                             | Command                       | CI                     |
+| --------------------------------- | ----------------------------- | ---------------------- |
+| Structure, HTTPS, IDs, references | `npm run content:validate`    | Yes                    |
+| External HTTP availability        | `npm run content:check-links` | No (network-dependent) |
 
 Temporary outages or rate limits must not block merges.
 

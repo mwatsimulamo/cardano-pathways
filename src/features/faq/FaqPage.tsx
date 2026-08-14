@@ -48,7 +48,9 @@ export function FaqPage() {
       <div className="faq-list">
         {FAQ_ITEM_IDS.map((id) => (
           <details key={id} className="faq-item">
-            <summary className="faq-item__question type-item-title">{t(`faq.items.${id}.question`)}</summary>
+            <summary className="faq-item__question type-item-title">
+              {t(`faq.items.${id}.question`)}
+            </summary>
             <div className="faq-item__answer type-support">
               <FaqAnswer id={id} />
             </div>

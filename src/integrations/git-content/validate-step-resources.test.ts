@@ -24,7 +24,9 @@ describe("validateStepResourceReferences", () => {
   });
 
   it("accepts steps with zero resources", () => {
-    const steps: CatalogStep[] = [{ id: "s1", pathwayId: "p1", resourceIds: [], nextStepId: null }];
+    const steps: CatalogStep[] = [
+      { id: "s1", pathwayId: "p1", resourceIds: [], nextStepId: null },
+    ];
     expect(() => validateStepResourceReferences(steps, catalogResources)).not.toThrow();
   });
 
@@ -32,13 +34,17 @@ describe("validateStepResourceReferences", () => {
     const steps: CatalogStep[] = [
       { id: "s1", pathwayId: "p1", resourceIds: ["missing-id"], nextStepId: null },
     ];
-    expect(() => validateStepResourceReferences(steps, catalogResources)).toThrow(/Unknown resource ID/);
+    expect(() => validateStepResourceReferences(steps, catalogResources)).toThrow(
+      /Unknown resource ID/,
+    );
   });
 
   it("rejects duplicate IDs on the same step", () => {
     const steps: CatalogStep[] = [
       { id: "s1", pathwayId: "p1", resourceIds: ["res-a", "res-a"], nextStepId: null },
     ];
-    expect(() => validateStepResourceReferences(steps, catalogResources)).toThrow(/Duplicate resource ID/);
+    expect(() => validateStepResourceReferences(steps, catalogResources)).toThrow(
+      /Duplicate resource ID/,
+    );
   });
 });

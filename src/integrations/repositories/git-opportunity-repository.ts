@@ -1,4 +1,7 @@
-import type { Opportunity, OpportunityRepository } from "../../../content/schemas/content";
+import type {
+  Opportunity,
+  OpportunityRepository,
+} from "../../../content/schemas/content";
 
 export class GitOpportunityRepository implements OpportunityRepository {
   async getActive(): Promise<Opportunity[]> {
@@ -10,4 +13,5 @@ export class GitOpportunityRepository implements OpportunityRepository {
   }
 }
 
-export const opportunityRepository: OpportunityRepository = new GitOpportunityRepository();
+export const opportunityRepository: OpportunityRepository =
+  new GitOpportunityRepository();

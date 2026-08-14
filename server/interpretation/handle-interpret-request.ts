@@ -21,9 +21,13 @@ export interface InterpretHandlerFailure {
   body: InterpretApiErrorBody;
 }
 
-export type InterpretHandlerResponse = InterpretHandlerSuccess | InterpretHandlerFailure;
+export type InterpretHandlerResponse =
+  InterpretHandlerSuccess | InterpretHandlerFailure;
 
-function failure(status: InterpretHandlerFailure["status"], error: InterpretApiErrorCode): InterpretHandlerFailure {
+function failure(
+  status: InterpretHandlerFailure["status"],
+  error: InterpretApiErrorCode,
+): InterpretHandlerFailure {
   return { status, body: { error } };
 }
 

@@ -4,7 +4,10 @@ import type {
   ClarificationQuestionId,
   InterpretationResult,
 } from "../../../content/schemas/interpretation";
-import type { PathwayRecommendation, SupportedLocale } from "../../../content/schemas/content";
+import type {
+  PathwayRecommendation,
+  SupportedLocale,
+} from "../../../content/schemas/content";
 import { contentRepository } from "@/integrations/git-content/loader";
 import {
   pathwayMatcher,
@@ -16,7 +19,10 @@ import {
 import { normalizeInterpretation } from "@/domain/navigation/normalize-interpretation";
 import { mergeClarificationAnswer } from "@/domain/navigation/merge-clarification-answer";
 import { getInterpretationSummaryKey } from "@/domain/navigation/get-interpretation-summary-key";
-import { getClarificationPrompt, type ClarificationPrompt } from "@/domain/navigation/clarification-prompt";
+import {
+  getClarificationPrompt,
+  type ClarificationPrompt,
+} from "@/domain/navigation/clarification-prompt";
 import { productionIntentInterpreter as intentInterpreter } from "@/integrations/ai-providers/production-intent-interpreter";
 import { NATURAL_LANGUAGE_INPUT_MAX_LENGTH } from "../../../content/schemas/interpretation";
 
@@ -54,7 +60,10 @@ function applyInterpretation(
     return {
       recommendation: null,
       interpretationSummary: null,
-      clarification: getClarificationPrompt(result.needsClarification.questionId, locale),
+      clarification: getClarificationPrompt(
+        result.needsClarification.questionId,
+        locale,
+      ),
       pendingInterpretation: result,
       providerUnavailable: false,
     };
@@ -63,7 +72,11 @@ function applyInterpretation(
   const { matchedIntent, userContext } = normalizeInterpretation(result);
   const mergedContext = mergeUserContext(userContext);
   saveUserContext(mergedContext);
-  const recommendation = pathwayMatcher.recommend({ locale, matchedIntent, userContext: mergedContext });
+  const recommendation = pathwayMatcher.recommend({
+    locale,
+    matchedIntent,
+    userContext: mergedContext,
+  });
   const summaryKey = getInterpretationSummaryKey(result);
 
   return {
@@ -79,15 +92,24 @@ export function useDiscoveryRecommendation() {
   const { t, i18n } = useTranslation();
   const locale = i18n.language as SupportedLocale;
 
-  const [recommendation, setRecommendation] = useState<PathwayRecommendation | null>(null);
-  const [interpretationSummaryKey, setInterpretationSummaryKey] = useState<string | null>(null);
+  const [recommendation, setRecommendation] = useState<PathwayRecommendation | null>(
+    null,
+  );
+  const [interpretationSummaryKey, setInterpretationSummaryKey] = useState<
+    string | null
+  >(null);
   const [interpreting, setInterpreting] = useState(false);
   const [clarification, setClarification] = useState<ClarificationPrompt | null>(null);
-  const [pendingInterpretation, setPendingInterpretation] = useState<InterpretationResult | null>(null);
+  const [pendingInterpretation, setPendingInterpretation] =
+    useState<InterpretationResult | null>(null);
   const [providerUnavailable, setProviderUnavailable] = useState(false);
 
   const copy = useMemo(
-    () => contentRepository.getRecommendationCopy(locale) ?? { reasons: {}, fallbackHint: "" },
+    () =>
+      contentRepository.getRecommendationCopy(locale) ?? {
+        reasons: {},
+        fallbackHint: "",
+      },
     [locale],
   );
   const ecosystemCopy = useMemo(
@@ -161,7 +183,11 @@ export function useDiscoveryRecommendation() {
   const submitClarification = useCallback(
     (questionId: ClarificationQuestionId, answer: string) => {
       if (!pendingInterpretation) return null;
-      const merged = mergeClarificationAnswer(pendingInterpretation, questionId, answer);
+      const merged = mergeClarificationAnswer(
+        pendingInterpretation,
+        questionId,
+        answer,
+      );
       return submitInterpretationResult(merged);
     },
     [pendingInterpretation, submitInterpretationResult],
@@ -172,7 +198,11 @@ export function useDiscoveryRecommendation() {
       const { matchedIntent, userContext } = resolveGuidedAnswers(answers);
       const mergedContext = mergeUserContext(userContext);
       saveUserContext(mergedContext);
-      const rec = pathwayMatcher.recommend({ locale, matchedIntent, userContext: mergedContext });
+      const rec = pathwayMatcher.recommend({
+        locale,
+        matchedIntent,
+        userContext: mergedContext,
+      });
       setRecommendation(rec);
       setInterpretationSummaryKey(null);
       setClarification(null);
@@ -190,12 +220,17 @@ export function useDiscoveryRecommendation() {
 
   const fallbackPathway = useMemo(() => {
     if (!recommendation?.fallbackPathwayId) return null;
-    return contentRepository.getPathwayById(recommendation.fallbackPathwayId, locale) ?? null;
+    return (
+      contentRepository.getPathwayById(recommendation.fallbackPathwayId, locale) ?? null
+    );
   }, [recommendation, locale]);
 
   const ecosystemResources = useMemo(() => {
     if (!recommendation?.ecosystemResourceIds.length) return [];
-    return contentRepository.getResourcesByIds(recommendation.ecosystemResourceIds, locale);
+    return contentRepository.getResourcesByIds(
+      recommendation.ecosystemResourceIds,
+      locale,
+    );
   }, [recommendation, locale]);
 
   return {

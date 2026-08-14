@@ -8,7 +8,10 @@ interface ActionBlockProps {
 export function ActionBlock({ title, action }: ActionBlockProps) {
   return (
     <section aria-labelledby="action-heading" className="mt-10">
-      <h3 id="action-heading" className="type-item-title text-[var(--color-text-primary)]">
+      <h3
+        id="action-heading"
+        className="type-item-title text-[var(--color-text-primary)]"
+      >
         {title}
       </h3>
       <div
@@ -21,7 +24,9 @@ export function ActionBlock({ title, action }: ActionBlockProps) {
         >
           <ArrowRight size={18} />
         </span>
-        <p className="type-body m-0 pt-1.5 font-medium text-[var(--color-text-primary)]">{action}</p>
+        <p className="type-body m-0 pt-1.5 font-medium text-[var(--color-text-primary)]">
+          {action}
+        </p>
       </div>
     </section>
   );

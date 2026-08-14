@@ -10,8 +10,14 @@ interface ButtonProps {
   to: string;
 }
 
-export function Button({ variant = "primary", children, className = "", to }: ButtonProps) {
-  const classes = `${variant === "primary" ? "btn-primary" : "btn-secondary"} ${className}`.trim();
+export function Button({
+  variant = "primary",
+  children,
+  className = "",
+  to,
+}: ButtonProps) {
+  const classes =
+    `${variant === "primary" ? "btn-primary" : "btn-secondary"} ${className}`.trim();
 
   return (
     <Link to={to} className={classes}>

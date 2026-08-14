@@ -22,7 +22,9 @@ export class OpenAIInterpretationProvider implements InterpretationProvider {
 
   constructor(
     private readonly config: OpenAIInterpretConfig,
-    private readonly clientFactory: (apiKey: string) => StructuredInterpretationClient = createOpenAIStructuredClient,
+    private readonly clientFactory: (
+      apiKey: string,
+    ) => StructuredInterpretationClient = createOpenAIStructuredClient,
   ) {}
 
   private getClient(): StructuredInterpretationClient {
@@ -32,7 +34,10 @@ export class OpenAIInterpretationProvider implements InterpretationProvider {
     return this.client;
   }
 
-  async interpret(text: string, locale: InterpretApiLocale): Promise<InterpretationResult> {
+  async interpret(
+    text: string,
+    locale: InterpretApiLocale,
+  ): Promise<InterpretationResult> {
     logProviderDiagnostic("provider_request_started", {
       provider: "openai",
       model: this.config.model,
@@ -81,7 +86,10 @@ export class OpenAIInterpretationProvider implements InterpretationProvider {
 }
 
 function mapProviderError(error: unknown): Error {
-  if (error instanceof ProviderUnavailableError || error instanceof ProviderTimeoutError) {
+  if (
+    error instanceof ProviderUnavailableError ||
+    error instanceof ProviderTimeoutError
+  ) {
     return error;
   }
   if (error instanceof OpenAI.APIConnectionTimeoutError) {

@@ -14,11 +14,7 @@ const KIND_ORDER: Record<CatalogPathway["kind"], number> = {
 };
 
 function normalizeSearchText(value: string): string {
-  return value
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase()
-    .trim();
+  return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
 }
 
 export function buildPathwayCatalogOrder(
@@ -49,7 +45,9 @@ export function buildPathwayCatalogOrder(
   return order;
 }
 
-export function flattenDirectionPathwayOrder(mappings: Array<{ pathwayIds: string[] }>): string[] {
+export function flattenDirectionPathwayOrder(
+  mappings: Array<{ pathwayIds: string[] }>,
+): string[] {
   const seen = new Set<string>();
   const ordered: string[] = [];
   for (const mapping of mappings) {
@@ -84,11 +82,15 @@ export function resolvePrimaryDirectionId(
   );
   if (general) return general.directionId;
 
-  const roleSpecific = mappings.find((mapping) => mapping.pathwayIds.includes(pathwayId));
+  const roleSpecific = mappings.find((mapping) =>
+    mapping.pathwayIds.includes(pathwayId),
+  );
   return roleSpecific?.directionId ?? null;
 }
 
-export function sortPathwayLibraryEntries(entries: PathwayLibraryEntry[]): PathwayLibraryEntry[] {
+export function sortPathwayLibraryEntries(
+  entries: PathwayLibraryEntry[],
+): PathwayLibraryEntry[] {
   return [...entries].sort((left, right) => {
     const kindDiff = KIND_ORDER[left.pathway.kind] - KIND_ORDER[right.pathway.kind];
     if (kindDiff !== 0) return kindDiff;
@@ -115,7 +117,9 @@ export function searchPathwayLibraryEntries(
   const filtered = filterPathwayLibraryEntries(entries, options.filterId);
   if (!normalizedQuery) return filtered;
 
-  return filtered.filter((entry) => matchesPathwaySearch(entry, normalizedQuery, options.labels));
+  return filtered.filter((entry) =>
+    matchesPathwaySearch(entry, normalizedQuery, options.labels),
+  );
 }
 
 function matchesPathwaySearch(
@@ -129,7 +133,9 @@ function matchesPathwaySearch(
     pathway.description,
     pathway.expectedOutcome ?? "",
     labels.kindLabels[pathway.kind],
-    ...entry.directionIds.map((directionId) => labels.directionLabels[directionId] ?? directionId),
+    ...entry.directionIds.map(
+      (directionId) => labels.directionLabels[directionId] ?? directionId,
+    ),
   ]
     .map(normalizeSearchText)
     .join(" ");
@@ -150,7 +156,10 @@ export function parsePathwayLibraryFilterFromSearchParams(
     return direction;
   }
 
-  if (params.get(PATHWAY_LIBRARY_KIND_FILTER_PARAM) === PATHWAY_LIBRARY_FOUNDATION_FILTER_VALUE) {
+  if (
+    params.get(PATHWAY_LIBRARY_KIND_FILTER_PARAM) ===
+    PATHWAY_LIBRARY_FOUNDATION_FILTER_VALUE
+  ) {
     return "foundation";
   }
 
@@ -163,7 +172,10 @@ export function buildPathwayLibrarySearchParams(
   const params = new URLSearchParams();
 
   if (filterId === "foundation") {
-    params.set(PATHWAY_LIBRARY_KIND_FILTER_PARAM, PATHWAY_LIBRARY_FOUNDATION_FILTER_VALUE);
+    params.set(
+      PATHWAY_LIBRARY_KIND_FILTER_PARAM,
+      PATHWAY_LIBRARY_FOUNDATION_FILTER_VALUE,
+    );
     return params;
   }
 
@@ -174,7 +186,9 @@ export function buildPathwayLibrarySearchParams(
   return params;
 }
 
-export function buildPathwayLibraryHref(filterId: PathwayLibraryFilterId = "all"): string {
+export function buildPathwayLibraryHref(
+  filterId: PathwayLibraryFilterId = "all",
+): string {
   const params = buildPathwayLibrarySearchParams(filterId);
   const query = params.toString();
   return query ? `/pathways?${query}` : "/pathways";
@@ -215,7 +229,10 @@ export function deriveLibraryFilters(
   return filters;
 }
 
-export function buildPathwayHref(pathway: ResolvedPathway, defaultEntryStepId?: string): string {
+export function buildPathwayHref(
+  pathway: ResolvedPathway,
+  defaultEntryStepId?: string,
+): string {
   return defaultEntryStepId
     ? `/pathways/${pathway.slug}/${defaultEntryStepId}`
     : `/pathways/${pathway.slug}`;

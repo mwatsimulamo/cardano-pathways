@@ -19,17 +19,24 @@ export function validateDirectionResourceReferences(
   for (const route of routes) {
     const signature = routeSignature(route);
     if (seenSignatures.has(signature)) {
-      throw new Error(`Duplicate direction route "${signature}" in direction-resources.yaml`);
+      throw new Error(
+        `Duplicate direction route "${signature}" in direction-resources.yaml`,
+      );
     }
     seenSignatures.add(signature);
 
     if (!knownDirectionIds.has(route.directionId)) {
-      throw new Error(`Unknown directionId "${route.directionId}" in direction-resources.yaml`);
+      throw new Error(
+        `Unknown directionId "${route.directionId}" in direction-resources.yaml`,
+      );
     }
 
     const isGeneral = route.roleId == null && route.devExperience == null;
     if (isGeneral) {
-      generalRouteCounts.set(route.directionId, (generalRouteCounts.get(route.directionId) ?? 0) + 1);
+      generalRouteCounts.set(
+        route.directionId,
+        (generalRouteCounts.get(route.directionId) ?? 0) + 1,
+      );
     }
 
     const contextLabel = [
@@ -57,7 +64,9 @@ export function validateDirectionResourceReferences(
 
   for (const [directionId, count] of generalRouteCounts) {
     if (count > 1) {
-      throw new Error(`Multiple general routes for direction "${directionId}" in direction-resources.yaml`);
+      throw new Error(
+        `Multiple general routes for direction "${directionId}" in direction-resources.yaml`,
+      );
     }
   }
 }

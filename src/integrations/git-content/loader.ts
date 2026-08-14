@@ -32,7 +32,10 @@ import {
   validateDirectionResourceReferences,
   resolveDirectionResourceIdsFromRoutes,
 } from "./validate-direction-resources";
-import { validateCatalogResources, validatePathwayCatalog } from "./validate-catalog-resources";
+import {
+  validateCatalogResources,
+  validatePathwayCatalog,
+} from "./validate-catalog-resources";
 import { validatePathwayOutcomes } from "./validate-pathway-outcomes";
 import { validatePathwayGraph } from "./validate-pathway-graph";
 import { resolveEntryStepId } from "./resolve-entry-step";
@@ -56,7 +59,10 @@ function parseFrontmatter(raw: string): { data: Record<string, string>; body: st
     const colonIndex = line.indexOf(":");
     if (colonIndex === -1) continue;
     const key = line.slice(0, colonIndex).trim();
-    const value = line.slice(colonIndex + 1).trim().replace(/^["']|["']$/g, "");
+    const value = line
+      .slice(colonIndex + 1)
+      .trim()
+      .replace(/^["']|["']$/g, "");
     data[key] = value;
   }
 
@@ -69,20 +75,8 @@ const catalogGoalFiles = import.meta.glob("../../../content/catalog/goals.yaml",
   import: "default",
 }) as Record<string, string>;
 
-const catalogResourceFiles = import.meta.glob("../../../content/catalog/resources.yaml", {
-  eager: true,
-  query: "?raw",
-  import: "default",
-}) as Record<string, string>;
-
-const catalogPathwayFiles = import.meta.glob("../../../content/catalog/pathways/*.yaml", {
-  eager: true,
-  query: "?raw",
-  import: "default",
-}) as Record<string, string>;
-
-const catalogStepFiles = import.meta.glob(
-  "../../../content/catalog/steps/**/*.yaml",
+const catalogResourceFiles = import.meta.glob(
+  "../../../content/catalog/resources.yaml",
   {
     eager: true,
     query: "?raw",
@@ -90,23 +84,44 @@ const catalogStepFiles = import.meta.glob(
   },
 ) as Record<string, string>;
 
+const catalogPathwayFiles = import.meta.glob(
+  "../../../content/catalog/pathways/*.yaml",
+  {
+    eager: true,
+    query: "?raw",
+    import: "default",
+  },
+) as Record<string, string>;
+
+const catalogStepFiles = import.meta.glob("../../../content/catalog/steps/**/*.yaml", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+}) as Record<string, string>;
+
 const localeGoalFiles = import.meta.glob("../../../content/locales/*/goals.yaml", {
   eager: true,
   query: "?raw",
   import: "default",
 }) as Record<string, string>;
 
-const localeResourceFiles = import.meta.glob("../../../content/locales/*/resources.yaml", {
-  eager: true,
-  query: "?raw",
-  import: "default",
-}) as Record<string, string>;
+const localeResourceFiles = import.meta.glob(
+  "../../../content/locales/*/resources.yaml",
+  {
+    eager: true,
+    query: "?raw",
+    import: "default",
+  },
+) as Record<string, string>;
 
-const localePathwayFiles = import.meta.glob("../../../content/locales/*/pathways/*.yaml", {
-  eager: true,
-  query: "?raw",
-  import: "default",
-}) as Record<string, string>;
+const localePathwayFiles = import.meta.glob(
+  "../../../content/locales/*/pathways/*.yaml",
+  {
+    eager: true,
+    query: "?raw",
+    import: "default",
+  },
+) as Record<string, string>;
 
 const localeStepFiles = import.meta.glob("../../../content/locales/*/steps/**/*.md", {
   eager: true,
@@ -124,11 +139,14 @@ const catalogIntentPathwayFiles = import.meta.glob(
   { eager: true, query: "?raw", import: "default" },
 ) as Record<string, string>;
 
-const catalogAliasFiles = import.meta.glob("../../../content/catalog/discovery/aliases.yaml", {
-  eager: true,
-  query: "?raw",
-  import: "default",
-}) as Record<string, string>;
+const catalogAliasFiles = import.meta.glob(
+  "../../../content/catalog/discovery/aliases.yaml",
+  {
+    eager: true,
+    query: "?raw",
+    import: "default",
+  },
+) as Record<string, string>;
 
 const catalogGuidedFinderFiles = import.meta.glob(
   "../../../content/catalog/discovery/guided-finder.yaml",
@@ -242,11 +260,15 @@ function loadCatalogPathways() {
 }
 
 function loadCatalogSteps() {
-  return Object.values(catalogStepFiles).map((raw) => catalogStepSchema.parse(parseYaml(raw)));
+  return Object.values(catalogStepFiles).map((raw) =>
+    catalogStepSchema.parse(parseYaml(raw)),
+  );
 }
 
 function loadLocaleGoals(locale: SupportedLocale) {
-  const entry = Object.entries(localeGoalFiles).find(([path]) => path.includes(`/locales/${locale}/`));
+  const entry = Object.entries(localeGoalFiles).find(([path]) =>
+    path.includes(`/locales/${locale}/`),
+  );
   if (!entry) return [];
   return localeGoalsSchema.parse(parseYaml(entry[1])).goals;
 }
@@ -256,7 +278,9 @@ function loadLocaleResources(locale: SupportedLocale) {
     path.includes(`/locales/${locale}/`),
   );
   if (!entry) return [];
-  const parsed = parseYaml(entry[1]) as { resources: Array<{ id: string; title: string; description: string }> };
+  const parsed = parseYaml(entry[1]) as {
+    resources: Array<{ id: string; title: string; description: string }>;
+  };
   return parsed.resources;
 }
 
@@ -324,12 +348,17 @@ function loadRoleOptionsCatalog() {
   return catalogRoleOptionsSchema.parse(parseYaml(raw));
 }
 
-function loadLocaleDiscoveryYaml<T>(locale: SupportedLocale, files: Record<string, string>): T | null {
+function loadLocaleDiscoveryYaml<T>(
+  locale: SupportedLocale,
+  files: Record<string, string>,
+): T | null {
   const resolved = resolveContentLocale(locale);
   const entry =
     Object.entries(files).find(([path]) => path.includes(`/locales/${resolved}/`)) ??
     (resolved !== sourceLocale
-      ? Object.entries(files).find(([path]) => path.includes(`/locales/${sourceLocale}/`))
+      ? Object.entries(files).find(([path]) =>
+          path.includes(`/locales/${sourceLocale}/`),
+        )
       : undefined);
   if (!entry) return null;
   return parseYaml(entry[1]) as T;
@@ -364,10 +393,16 @@ export class GitContentRepository {
     );
     validatePathwayOutcomes(
       this.pathwayOutcomes,
-      new Set(this.catalogPathways.filter((p) => p.status === "published").map((p) => p.id)),
+      new Set(
+        this.catalogPathways.filter((p) => p.status === "published").map((p) => p.id),
+      ),
       new Set(this.catalogDirections.map((direction) => direction.id)),
     );
-    validatePathwayGraph(this.catalogPathways, this.pathwayOutcomes, this.pathwaySpecializations);
+    validatePathwayGraph(
+      this.catalogPathways,
+      this.pathwayOutcomes,
+      this.pathwaySpecializations,
+    );
   }
 
   private withFallbackLocale(locale: SupportedLocale): SupportedLocale {
@@ -410,7 +445,9 @@ export class GitContentRepository {
           localePathways.find((p) => p.id === catalogPathway.id) ??
           fallbackPathways.find((p) => p.id === catalogPathway.id);
         if (!localePathway) {
-          throw new Error(`Missing locale pathway: ${catalogPathway.id} (${resolvedLocale})`);
+          throw new Error(
+            `Missing locale pathway: ${catalogPathway.id} (${resolvedLocale})`,
+          );
         }
         return { ...catalogPathway, ...localePathway };
       });
@@ -424,7 +461,11 @@ export class GitContentRepository {
     return this.getPathways(locale).find((pathway) => pathway.id === id);
   }
 
-  getStep(pathwayId: string, stepId: string, locale: SupportedLocale): ResolvedStep | undefined {
+  getStep(
+    pathwayId: string,
+    stepId: string,
+    locale: SupportedLocale,
+  ): ResolvedStep | undefined {
     const catalogStep = this.catalogSteps.find(
       (step) => step.pathwayId === pathwayId && step.id === stepId,
     );
@@ -480,7 +521,9 @@ export class GitContentRepository {
           localeResources.find((r) => r.id === catalogResource.id) ??
           fallbackResources.find((r) => r.id === catalogResource.id);
         if (!localeResource) {
-          throw new Error(`Missing locale resource: ${catalogResource.id} (${resolvedLocale})`);
+          throw new Error(
+            `Missing locale resource: ${catalogResource.id} (${resolvedLocale})`,
+          );
         }
         return { ...catalogResource, ...localeResource };
       });
@@ -520,10 +563,9 @@ export class GitContentRepository {
   }
 
   getDiscoveryIntentLabels(locale: SupportedLocale): Record<string, string> {
-    const parsed = loadLocaleDiscoveryYaml<{ intents: Record<string, { label: string }> }>(
-      locale,
-      localeDiscoveryIntentFiles,
-    );
+    const parsed = loadLocaleDiscoveryYaml<{
+      intents: Record<string, { label: string }>;
+    }>(locale, localeDiscoveryIntentFiles);
     if (!parsed?.intents) return {};
     const labels: Record<string, string> = {};
     for (const [id, value] of Object.entries(parsed.intents)) {
@@ -533,25 +575,32 @@ export class GitContentRepository {
   }
 
   getGuidedFinderLocale(locale: SupportedLocale) {
-    return loadLocaleDiscoveryYaml<Record<string, unknown>>(locale, localeGuidedFinderFiles);
-  }
-
-  getRecommendationCopy(locale: SupportedLocale) {
-    return loadLocaleDiscoveryYaml<{ reasons: Record<string, string>; fallbackHint: string }>(
+    return loadLocaleDiscoveryYaml<Record<string, unknown>>(
       locale,
-      localeRecommendationFiles,
+      localeGuidedFinderFiles,
     );
   }
 
+  getRecommendationCopy(locale: SupportedLocale) {
+    return loadLocaleDiscoveryYaml<{
+      reasons: Record<string, string>;
+      fallbackHint: string;
+    }>(locale, localeRecommendationFiles);
+  }
+
   getPublishedPathwayIds(): string[] {
-    return this.catalogPathways.filter((p) => p.status === "published").map((p) => p.id);
+    return this.catalogPathways
+      .filter((p) => p.status === "published")
+      .map((p) => p.id);
   }
 
   getDirections() {
     return this.catalogDirections;
   }
 
-  getDirectionLabels(locale: SupportedLocale): Record<string, { title: string; shortDescription: string }> {
+  getDirectionLabels(
+    locale: SupportedLocale,
+  ): Record<string, { title: string; shortDescription: string }> {
     const parsed = loadLocaleDiscoveryYaml<{
       directions: Record<string, { title: string; shortDescription: string }>;
     }>(locale, localeEcosystemOutcomeFiles);
@@ -568,10 +617,9 @@ export class GitContentRepository {
   }
 
   getEcosystemGuidedContext(locale: SupportedLocale) {
-    return loadLocaleDiscoveryYaml<{ contextual: Record<string, { question: string; options: Record<string, string> }> }>(
-      locale,
-      localeEcosystemGuidedContextFiles,
-    );
+    return loadLocaleDiscoveryYaml<{
+      contextual: Record<string, { question: string; options: Record<string, string> }>;
+    }>(locale, localeEcosystemGuidedContextFiles);
   }
 
   getIntentDirectionMap() {
@@ -600,7 +648,9 @@ export class GitContentRepository {
   }
 
   resolveDirectionIdForIntent(intentId: string): string | null {
-    const mapping = this.intentDirectionMappings.find((entry) => entry.intentId === intentId);
+    const mapping = this.intentDirectionMappings.find(
+      (entry) => entry.intentId === intentId,
+    );
     return mapping?.directionId ?? null;
   }
 
@@ -642,7 +692,10 @@ export class GitContentRepository {
 
   getSpecializationChoiceCopy(locale: SupportedLocale) {
     return loadLocaleDiscoveryYaml<{
-      choices: Record<string, { question: string; hint: string; options: Record<string, string> }>;
+      choices: Record<
+        string,
+        { question: string; hint: string; options: Record<string, string> }
+      >;
     }>(locale, localePathwaySpecializationFiles)?.choices;
   }
 
@@ -674,7 +727,10 @@ export class GitContentRepository {
   }
 
   getPathwayPrerequisites(pathwayId: string): string[] {
-    return this.catalogPathways.find((pathway) => pathway.id === pathwayId)?.prerequisites ?? [];
+    return (
+      this.catalogPathways.find((pathway) => pathway.id === pathwayId)?.prerequisites ??
+      []
+    );
   }
 
   getPathwayLibraryEntries(locale: SupportedLocale): PathwayLibraryEntry[] {
@@ -686,8 +742,14 @@ export class GitContentRepository {
     const entries = this.getPathways(locale).map((pathway) => ({
       pathway,
       stepCount: this.getPathwaySteps(pathway.id, locale).length,
-      directionIds: resolvePathwayDirectionIds(pathway.id, this.directionPathwayMappings),
-      primaryDirectionId: resolvePrimaryDirectionId(pathway.id, this.directionPathwayMappings),
+      directionIds: resolvePathwayDirectionIds(
+        pathway.id,
+        this.directionPathwayMappings,
+      ),
+      primaryDirectionId: resolvePrimaryDirectionId(
+        pathway.id,
+        this.directionPathwayMappings,
+      ),
       prerequisitePathwayIds: pathway.prerequisites,
       catalogOrder: catalogOrder.get(pathway.id) ?? Number.MAX_SAFE_INTEGER,
     }));

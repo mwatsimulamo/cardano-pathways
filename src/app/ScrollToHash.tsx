@@ -17,7 +17,8 @@ export function ScrollToHash() {
         const target = document.getElementById(id);
         if (!target) return;
 
-        const top = target.getBoundingClientRect().top + window.scrollY - HEADER_SCROLL_OFFSET_PX;
+        const top =
+          target.getBoundingClientRect().top + window.scrollY - HEADER_SCROLL_OFFSET_PX;
         window.scrollTo({
           top: Math.max(0, top),
           behavior: prefersReducedMotion() ? "auto" : "smooth",

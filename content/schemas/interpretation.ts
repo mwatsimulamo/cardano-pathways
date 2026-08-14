@@ -24,7 +24,12 @@ export const directionIds = [
 
 export const familiarityValues = ["new", "basic", "user", "contributor"] as const;
 
-export const devExperienceValues = ["beginner", "web2", "blockchain", "cardano"] as const;
+export const devExperienceValues = [
+  "beginner",
+  "web2",
+  "blockchain",
+  "cardano",
+] as const;
 
 export const roleIds = [
   "developer",

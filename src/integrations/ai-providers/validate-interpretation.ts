@@ -6,7 +6,9 @@ import {
   createProviderUnavailableInterpretation,
 } from "../../../content/schemas/interpretation";
 
-export function validateInterpretationResult(raw: unknown): InterpretationResult | null {
+export function validateInterpretationResult(
+  raw: unknown,
+): InterpretationResult | null {
   const parsed = interpretationResultSchema.safeParse(raw);
   if (!parsed.success) return null;
   return parsed.data;

@@ -8,7 +8,11 @@ export function LanguageSwitcher() {
 
   return (
     <div className="relative inline-flex items-center">
-      <Globe size={16} aria-hidden="true" className="pointer-events-none absolute left-3 text-[var(--color-text-muted)]" />
+      <Globe
+        size={16}
+        aria-hidden="true"
+        className="pointer-events-none absolute left-3 text-[var(--color-text-muted)]"
+      />
       <label htmlFor="language-select" className="sr-only">
         {t("nav.language")}
       </label>
@@ -24,7 +28,11 @@ export function LanguageSwitcher() {
           </option>
         ))}
       </select>
-      <ChevronDown size={14} aria-hidden="true" className="pointer-events-none absolute right-2.5 text-[var(--color-text-muted)]" />
+      <ChevronDown
+        size={14}
+        aria-hidden="true"
+        className="pointer-events-none absolute right-2.5 text-[var(--color-text-muted)]"
+      />
     </div>
   );
 }

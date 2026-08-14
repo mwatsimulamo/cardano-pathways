@@ -19,7 +19,10 @@ export function InterpretationFallbackPanel({
       aria-live="polite"
       aria-labelledby="discovery-unavailable-title"
     >
-      <h3 id="discovery-unavailable-title" className="type-body font-bold text-[var(--color-text-primary)]">
+      <h3
+        id="discovery-unavailable-title"
+        className="type-body font-bold text-[var(--color-text-primary)]"
+      >
         {t("discovery.interpretationUnavailableTitle")}
       </h3>
       <p className="type-body mt-2 text-[var(--color-text-secondary)]">

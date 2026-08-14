@@ -12,12 +12,21 @@ export function WhyItMattersBlock({ title, content }: WhyItMattersBlockProps) {
       className="mt-10 border-l-2 border-l-[var(--color-brand)] pl-5 sm:pl-6"
     >
       <div className="flex items-start gap-3">
-        <Lightbulb size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--color-brand)]" />
+        <Lightbulb
+          size={20}
+          aria-hidden="true"
+          className="mt-0.5 shrink-0 text-[var(--color-brand)]"
+        />
         <div className="prose-width">
-          <h3 id="why-heading" className="type-item-title text-[var(--color-text-primary)]">
+          <h3
+            id="why-heading"
+            className="type-item-title text-[var(--color-text-primary)]"
+          >
             {title}
           </h3>
-          <p className="type-support mt-2 text-[var(--color-text-secondary)]">{content}</p>
+          <p className="type-support mt-2 text-[var(--color-text-secondary)]">
+            {content}
+          </p>
         </div>
       </div>
     </section>

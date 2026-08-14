@@ -18,13 +18,17 @@ export function getClarificationPrompt(
   locale: SupportedLocale,
 ): ClarificationPrompt | null {
   const guidedLocale = contentRepository.getGuidedFinderLocale(locale) ?? {};
-  const ecosystemContext = contentRepository.getEcosystemGuidedContext(locale)?.contextual ?? {};
+  const ecosystemContext =
+    contentRepository.getEcosystemGuidedContext(locale)?.contextual ?? {};
   const intentLabels = contentRepository.getDiscoveryIntentLabels(locale);
   const definition = contentRepository.getGuidedFinderDefinition();
 
   switch (questionId) {
     case "familiarity": {
-      const block = guidedLocale.familiarity as { question: string; options: Record<string, string> };
+      const block = guidedLocale.familiarity as {
+        question: string;
+        options: Record<string, string>;
+      };
       const step = definition.steps.find((entry) => entry.id === "familiarity");
       return {
         questionId,
@@ -49,9 +53,15 @@ export function getClarificationPrompt(
     }
     case "devExperience":
     case "contributeRole": {
-      const copy = ecosystemContext[questionId] as { question: string; options: Record<string, string> };
+      const copy = ecosystemContext[questionId] as {
+        question: string;
+        options: Record<string, string>;
+      };
       const contextualStep = definition.steps.find(
-        (entry) => entry.id === "contextual" && "questionId" in entry && entry.questionId === questionId,
+        (entry) =>
+          entry.id === "contextual" &&
+          "questionId" in entry &&
+          entry.questionId === questionId,
       );
       return {
         questionId,

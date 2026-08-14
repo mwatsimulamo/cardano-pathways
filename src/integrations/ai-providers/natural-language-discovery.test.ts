@@ -6,7 +6,11 @@ import { pathwayMatcher } from "@/domain/navigation/pathway-matcher";
 
 async function recommendFromNaturalLanguage(input: string, locale: "en" | "fr" = "en") {
   const interpretation = await hybridIntentInterpreter.interpret(input, locale);
-  if (interpretation.needsClarification || interpretation.nonCardano || interpretation.ambiguous) {
+  if (
+    interpretation.needsClarification ||
+    interpretation.nonCardano ||
+    interpretation.ambiguous
+  ) {
     return { interpretation, recommendation: null };
   }
   const { matchedIntent, userContext } = normalizeInterpretation(interpretation);
@@ -52,12 +56,18 @@ describe("MockIntentInterpreter scenarios", () => {
   });
 
   it("F: ambiguous goal asks for achievement clarification", async () => {
-    const result = await mockIntentInterpreter.interpret("I don't know what I want to do yet.", "en");
+    const result = await mockIntentInterpreter.interpret(
+      "I don't know what I want to do yet.",
+      "en",
+    );
     expect(result.needsClarification?.questionId).toBe("achievement");
   });
 
   it("G: SPO maps to infrastructure/run without inventing a pathway", async () => {
-    const { recommendation } = await recommendFromNaturalLanguage("I want to become an SPO.", "en");
+    const { recommendation } = await recommendFromNaturalLanguage(
+      "I want to become an SPO.",
+      "en",
+    );
     expect(recommendation?.pathwayId).toBeNull();
     expect(recommendation?.directionId).toBe("run");
   });
@@ -141,7 +151,10 @@ describe("HybridIntentInterpreter → PathwayMatcher", () => {
   });
 
   it("still supports alias matching for legacy phrases", async () => {
-    const { recommendation } = await recommendFromNaturalLanguage("I want to understand Cardano", "en");
+    const { recommendation } = await recommendFromNaturalLanguage(
+      "I want to understand Cardano",
+      "en",
+    );
     expect(recommendation?.pathwayId).toBe("explore-cardano");
   });
 });

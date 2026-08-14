@@ -143,7 +143,9 @@ export function PathwaysLibraryPage() {
   };
 
   const renderEntry = (entry: PathwayLibraryEntry) => {
-    const defaultEntryStepId = contentRepository.resolveDefaultEntryStepId(entry.pathway.id);
+    const defaultEntryStepId = contentRepository.resolveDefaultEntryStepId(
+      entry.pathway.id,
+    );
     const href = buildPathwayHref(entry.pathway, defaultEntryStepId);
 
     return (
@@ -159,8 +161,12 @@ export function PathwaysLibraryPage() {
   return (
     <div className="pathways-library-page layout-page px-4 sm:px-8">
       <header className="pathways-library-intro">
-        <h1 className="type-display pathways-library-intro__title">{t("pathwayLibrary.title")}</h1>
-        <p className="type-lead pathways-library-intro__description">{t("pathwayLibrary.description")}</p>
+        <h1 className="type-display pathways-library-intro__title">
+          {t("pathwayLibrary.title")}
+        </h1>
+        <p className="type-lead pathways-library-intro__description">
+          {t("pathwayLibrary.description")}
+        </p>
       </header>
 
       <div className="pathways-library-controls">
@@ -168,7 +174,11 @@ export function PathwaysLibraryPage() {
           {t("pathwayLibrary.searchLabel")}
         </label>
         <div className="pathway-library-search">
-          <Search size={20} aria-hidden="true" className="pathway-library-search__icon" />
+          <Search
+            size={20}
+            aria-hidden="true"
+            className="pathway-library-search__icon"
+          />
           <input
             id="pathway-library-search"
             type="search"
@@ -200,7 +210,11 @@ export function PathwaysLibraryPage() {
           })}
         </div>
 
-        <p role="status" aria-live="polite" className="pathway-library-result-count type-meta">
+        <p
+          role="status"
+          aria-live="polite"
+          className="pathway-library-result-count type-meta"
+        >
           {t("pathwayLibrary.resultCount", { count: visibleEntries.length })}
         </p>
 
@@ -223,7 +237,10 @@ export function PathwaysLibraryPage() {
                 aria-labelledby={`pathway-group-${group.kind}`}
                 className="pathways-library-group"
               >
-                <h2 id={`pathway-group-${group.kind}`} className="pathways-library-group__title">
+                <h2
+                  id={`pathway-group-${group.kind}`}
+                  className="pathways-library-group__title"
+                >
                   {group.label}
                 </h2>
                 <ul className="pathways-library-grid p-0 list-none">
@@ -250,20 +267,31 @@ export function PathwaysLibraryPage() {
           aria-labelledby="pathway-library-empty-heading"
           className="pathways-library-empty"
         >
-          <h2 id="pathway-library-empty-heading" className="type-item-title text-[var(--color-text-primary)]">
+          <h2
+            id="pathway-library-empty-heading"
+            className="type-item-title text-[var(--color-text-primary)]"
+          >
             {t("pathwayLibrary.emptyTitle")}
           </h2>
           <p className="type-support mt-3 text-[var(--color-text-secondary)]">
             {t("pathwayLibrary.emptyBody")}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <button type="button" className="btn-secondary" onClick={() => setQuery("")}>
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => setQuery("")}
+            >
               {t("pathwayLibrary.clearSearch")}
             </button>
             <Link to="/#discovery-heading" className="btn-primary inline-flex">
               {t("pathwayLibrary.openGuidedFinder")}
             </Link>
-            <button type="button" className="btn-secondary" onClick={() => setActiveFilter("all")}>
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => setActiveFilter("all")}
+            >
               {t("pathwayLibrary.browseAll")}
             </button>
           </div>
@@ -279,9 +307,16 @@ export function PathwaysLibraryPage() {
           >
             {directionNameMap[activeFilter] ?? activeFilter}
           </h2>
-          <DirectionOutcomePanel recommendation={directionRecommendation} locale={locale} />
+          <DirectionOutcomePanel
+            recommendation={directionRecommendation}
+            locale={locale}
+          />
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <button type="button" className="btn-secondary" onClick={() => setActiveFilter("all")}>
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => setActiveFilter("all")}
+            >
               {t("pathwayLibrary.browseAll")}
             </button>
             <Link to="/#discovery-heading" className="btn-primary inline-flex">
@@ -294,14 +329,21 @@ export function PathwaysLibraryPage() {
           aria-labelledby="pathway-library-empty-heading"
           className="pathways-library-empty pathways-library-empty--centered"
         >
-          <h2 id="pathway-library-empty-heading" className="type-item-title text-[var(--color-text-primary)]">
+          <h2
+            id="pathway-library-empty-heading"
+            className="type-item-title text-[var(--color-text-primary)]"
+          >
             {t("pathwayLibrary.emptyTitle")}
           </h2>
           <p className="type-support mt-3 text-[var(--color-text-secondary)]">
             {t("pathwayLibrary.emptyBody")}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <button type="button" className="btn-secondary" onClick={() => setActiveFilter("all")}>
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => setActiveFilter("all")}
+            >
               {t("pathwayLibrary.browseAll")}
             </button>
             <Link to="/#discovery-heading" className="btn-primary inline-flex">

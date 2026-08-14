@@ -25,27 +25,42 @@ describe("ContributePage", () => {
     );
 
     expect(
-      screen.getByRole("heading", { level: 1, name: /contribute to cardano pathways/i }),
+      screen.getByRole("heading", {
+        level: 1,
+        name: /contribute to cardano pathways/i,
+      }),
     ).toBeInTheDocument();
     expect(screen.getByText(/open source and community-driven/i)).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: /what can you contribute\?/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 3, name: /^pathways$/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 3, name: /^translations$/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /read the pathways guide/i })).toHaveAttribute(
-      "href",
-      siteLinks.docsContributing.pathways,
-    );
+    expect(
+      screen.getByRole("heading", { level: 2, name: /what can you contribute\?/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 3, name: /^pathways$/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 3, name: /^translations$/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /read the pathways guide/i }),
+    ).toHaveAttribute("href", siteLinks.docsContributing.pathways);
     expect(screen.getByRole("link", { name: /propose a pathway/i })).toHaveAttribute(
       "href",
       siteLinks.issues.pathwayProposal,
     );
-    expect(screen.getByRole("heading", { level: 2, name: /what do i gain by contributing\?/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: /what do i gain by contributing\?/i,
+      }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/does not promise financial rewards/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /view contributors/i })).toHaveAttribute(
       "href",
       siteLinks.githubContributors,
     );
-    expect(screen.getAllByRole("link", { name: /read the contribution guide/i })).toEqual(
+    expect(
+      screen.getAllByRole("link", { name: /read the contribution guide/i }),
+    ).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ href: siteLinks.contributingGuide }),
       ]),
@@ -67,8 +82,12 @@ describe("ContributePage", () => {
       </I18nextProvider>,
     );
 
-    expect(screen.getByRole("heading", { level: 1, name: /contribuer à cardano pathways/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: /que pouvez-vous contribuer \?/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 1, name: /contribuer à cardano pathways/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: /que pouvez-vous contribuer \?/i }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/spotlight apparaîtront ici/i)).toBeInTheDocument();
 
     await i18n.changeLanguage("en");

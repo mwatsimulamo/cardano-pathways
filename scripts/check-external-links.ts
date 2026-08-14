@@ -8,7 +8,9 @@ import { loadCatalogFromDisk } from "./lib/load-catalog.js";
 const TIMEOUT_MS = 15_000;
 const CONCURRENCY = 4;
 
-async function checkUrl(url: string): Promise<{ ok: boolean; status?: number; error?: string }> {
+async function checkUrl(
+  url: string,
+): Promise<{ ok: boolean; status?: number; error?: string }> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
@@ -18,7 +20,11 @@ async function checkUrl(url: string): Promise<{ ok: boolean; status?: number; er
       signal: controller.signal,
     });
     if (response.status === 405 || response.status === 501) {
-      const getResponse = await fetch(url, { method: "GET", redirect: "follow", signal: controller.signal });
+      const getResponse = await fetch(url, {
+        method: "GET",
+        redirect: "follow",
+        signal: controller.signal,
+      });
       return { ok: getResponse.ok, status: getResponse.status };
     }
     return { ok: response.ok, status: response.status };
@@ -31,8 +37,12 @@ async function checkUrl(url: string): Promise<{ ok: boolean; status?: number; er
 
 async function main(): Promise<void> {
   const catalog = loadCatalogFromDisk();
-  const active = catalog.resources.filter((resource) => resource.reviewStatus !== "archived");
-  console.log(`Checking ${active.length} active resource URLs (network-dependent)...\n`);
+  const active = catalog.resources.filter(
+    (resource) => resource.reviewStatus !== "archived",
+  );
+  console.log(
+    `Checking ${active.length} active resource URLs (network-dependent)...\n`,
+  );
 
   const failures: Array<{ id: string; url: string; detail: string }> = [];
 
@@ -66,7 +76,9 @@ async function main(): Promise<void> {
   for (const failure of failures) {
     console.log(`  - ${failure.id}: ${failure.url} (${failure.detail})`);
   }
-  console.log("\nThis check is informational. Temporary outages do not invalidate catalog structure.");
+  console.log(
+    "\nThis check is informational. Temporary outages do not invalidate catalog structure.",
+  );
   process.exitCode = 1;
 }
 

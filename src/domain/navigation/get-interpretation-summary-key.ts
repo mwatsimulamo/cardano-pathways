@@ -4,7 +4,9 @@ import { resolveDirectionIdForInterpretation } from "./normalize-interpretation"
 /**
  * Returns an i18n key (under discovery.interpretation.*) for deterministic UI copy.
  */
-export function getInterpretationSummaryKey(result: InterpretationResult): string | null {
+export function getInterpretationSummaryKey(
+  result: InterpretationResult,
+): string | null {
   if (result.nonCardano || result.ambiguous || result.needsClarification) {
     return null;
   }
@@ -12,7 +14,10 @@ export function getInterpretationSummaryKey(result: InterpretationResult): strin
   const directionId = resolveDirectionIdForInterpretation(result);
   const intentId = result.intentId;
 
-  if (result.devExperience === "web2" && (intentId === "build" || directionId === "build")) {
+  if (
+    result.devExperience === "web2" &&
+    (intentId === "build" || directionId === "build")
+  ) {
     return "discovery.interpretation.buildWeb2";
   }
 
@@ -23,7 +28,10 @@ export function getInterpretationSummaryKey(result: InterpretationResult): strin
     return "discovery.interpretation.buildCardanoSmartContracts";
   }
 
-  if (result.devExperience === "cardano" && (intentId === "build" || directionId === "build")) {
+  if (
+    result.devExperience === "cardano" &&
+    (intentId === "build" || directionId === "build")
+  ) {
     return "discovery.interpretation.buildCardano";
   }
 

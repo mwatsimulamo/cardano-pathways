@@ -20,10 +20,14 @@ for (const [path, translation] of Object.entries(uiModules)) {
 }
 
 const storedLocale =
-  typeof window !== "undefined" ? window.localStorage.getItem("cardano-pathways-locale") : null;
+  typeof window !== "undefined"
+    ? window.localStorage.getItem("cardano-pathways-locale")
+    : null;
 
 const initialLocale =
-  storedLocale && registeredLocaleCodes.includes(storedLocale) ? storedLocale : sourceLocale;
+  storedLocale && registeredLocaleCodes.includes(storedLocale)
+    ? storedLocale
+    : sourceLocale;
 
 void i18n.use(initReactI18next).init({
   resources,

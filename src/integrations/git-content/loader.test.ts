@@ -37,7 +37,9 @@ describe("GitContentRepository", () => {
     const intents = contentRepository.getDiscoveryIntents();
     expect(intents.map((i) => i.id)).toContain("staking");
 
-    const mapping = contentRepository.getIntentPathwayMap().find((m) => m.intentId === "staking");
+    const mapping = contentRepository
+      .getIntentPathwayMap()
+      .find((m) => m.intentId === "staking");
     expect(mapping?.pathwayIds).toContain("get-started-with-ada");
     expect(mapping?.fallbackPathwayId).toBe("explore-cardano");
   });
@@ -48,10 +50,21 @@ describe("GitContentRepository", () => {
   });
 
   it("assigns step-specific resources for explore-cardano", () => {
-    const whatIs = contentRepository.getStep("explore-cardano", "what-is-cardano", "en");
-    const howWorks = contentRepository.getStep("explore-cardano", "how-cardano-works", "en");
+    const whatIs = contentRepository.getStep(
+      "explore-cardano",
+      "what-is-cardano",
+      "en",
+    );
+    const howWorks = contentRepository.getStep(
+      "explore-cardano",
+      "how-cardano-works",
+      "en",
+    );
     expect(whatIs?.resourceIds).toEqual(["cardano-org-what-is", "docs-cardano-intro"]);
-    expect(howWorks?.resourceIds).toEqual(["docs-cardano-explainer", "cardano-org-ouroboros"]);
+    expect(howWorks?.resourceIds).toEqual([
+      "docs-cardano-explainer",
+      "cardano-org-ouroboros",
+    ]);
     expect(whatIs?.resourceIds).not.toEqual(howWorks?.resourceIds);
   });
 
@@ -66,7 +79,9 @@ describe("GitContentRepository", () => {
 
   it("reuses a catalog resource across multiple steps", () => {
     const steps = contentRepository.getPathwaySteps("explore-cardano", "en");
-    const introSteps = steps.filter((step) => step.resourceIds.includes("docs-cardano-intro"));
+    const introSteps = steps.filter((step) =>
+      step.resourceIds.includes("docs-cardano-intro"),
+    );
     expect(introSteps.length).toBeGreaterThan(1);
     const ids = new Set(contentRepository.getResources("en").map((r) => r.id));
     expect(ids.has("docs-cardano-intro")).toBe(true);
@@ -86,15 +101,23 @@ describe("GitContentRepository", () => {
   });
 
   it("resolves direction resources for use and govern", () => {
-    expect(contentRepository.resolveDirectionResourceIds("use").length).toBeGreaterThan(0);
-    expect(contentRepository.resolveDirectionResourceIds("govern").length).toBeGreaterThan(0);
+    expect(contentRepository.resolveDirectionResourceIds("use").length).toBeGreaterThan(
+      0,
+    );
+    expect(
+      contentRepository.resolveDirectionResourceIds("govern").length,
+    ).toBeGreaterThan(0);
   });
 
   it("resolves build general route as ecosystem fallback", () => {
     const build = contentRepository.resolveDirectionResourceIds("build");
     expect(build.length).toBeGreaterThan(0);
     expect(build).toContain("devportal-get-started");
-    const web2 = contentRepository.resolveDirectionResourceIds("build", undefined, "web2");
+    const web2 = contentRepository.resolveDirectionResourceIds(
+      "build",
+      undefined,
+      "web2",
+    );
     expect(web2).toEqual(build);
   });
 
@@ -103,15 +126,20 @@ describe("GitContentRepository", () => {
     expect(ada?.kind).toBe("action");
     const adaSteps = contentRepository.getPathwaySteps("get-started-with-ada", "en");
     expect(adaSteps).toHaveLength(6);
-    expect(contentRepository.getStep("get-started-with-ada", "wallet-safety", "en")?.resourceIds).toContain(
-      "docs-cardano-keys",
-    );
+    expect(
+      contentRepository.getStep("get-started-with-ada", "wallet-safety", "en")
+        ?.resourceIds,
+    ).toContain("docs-cardano-keys");
   });
 
   it("resolves conditional entry steps for build pathway", () => {
-    expect(contentRepository.resolveEntryStepId("start-building-on-cardano")).toBe("developer-landscape");
+    expect(contentRepository.resolveEntryStepId("start-building-on-cardano")).toBe(
+      "developer-landscape",
+    );
     expect(
-      contentRepository.resolveEntryStepId("start-building-on-cardano", { devExperience: "web2" }),
+      contentRepository.resolveEntryStepId("start-building-on-cardano", {
+        devExperience: "web2",
+      }),
     ).toBe("set-up-environment");
   });
 
@@ -129,7 +157,10 @@ describe("GitContentRepository", () => {
   });
 
   it("resolves contribute content-creator role route", () => {
-    const ids = contentRepository.resolveDirectionResourceIds("contribute", "content-creator");
+    const ids = contentRepository.resolveDirectionResourceIds(
+      "contribute",
+      "content-creator",
+    );
     expect(ids.length).toBeGreaterThan(0);
     expect(ids[0]).toBe("cardano-org-what-is");
   });

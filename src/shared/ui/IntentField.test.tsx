@@ -12,7 +12,11 @@ describe("IntentField", () => {
     const onSubmit = vi.fn();
     render(
       <I18nextProvider i18n={i18n}>
-        <IntentField value="understand cardano" onChange={() => {}} onSubmit={onSubmit} />
+        <IntentField
+          value="understand cardano"
+          onChange={() => {}}
+          onSubmit={onSubmit}
+        />
       </I18nextProvider>,
     );
     fireEvent.submit(screen.getByRole("searchbox").closest("form")!);

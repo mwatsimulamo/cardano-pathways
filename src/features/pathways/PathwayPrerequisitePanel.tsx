@@ -25,7 +25,10 @@ export function PathwayPrerequisitePanel({
       aria-labelledby="prerequisite-guidance-heading"
       className="mt-8 rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-paper)] p-5"
     >
-      <h2 id="prerequisite-guidance-heading" className="type-body font-bold text-[var(--color-text-primary)]">
+      <h2
+        id="prerequisite-guidance-heading"
+        className="type-body font-bold text-[var(--color-text-primary)]"
+      >
         {t("pathway.prerequisiteGuidanceTitle")}
       </h2>
       <p className="type-support mt-2 text-[var(--color-text-secondary)]">
@@ -38,7 +41,9 @@ export function PathwayPrerequisitePanel({
               to={`/pathways/${pathway.slug}`}
               className="surface-card block rounded-[var(--radius-lg)] border border-[var(--color-border)] p-4 transition-colors hover:border-[var(--color-brand)]"
             >
-              <span className="type-body font-bold text-[var(--color-text-primary)]">{pathway.title}</span>
+              <span className="type-body font-bold text-[var(--color-text-primary)]">
+                {pathway.title}
+              </span>
               <span className="type-support mt-1 block text-[var(--color-text-secondary)]">
                 {pathway.description}
               </span>

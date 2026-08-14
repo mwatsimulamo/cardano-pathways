@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { ProductionIntentInterpreter } from "./production-intent-interpreter";
-import { HttpIntentInterpreter, HttpInterpretationError } from "./http-intent-interpreter";
+import {
+  HttpIntentInterpreter,
+  HttpInterpretationError,
+} from "./http-intent-interpreter";
 import { mockIntentInterpreter } from "./mock-intent-interpreter";
 import { normalizeInterpretation } from "@/domain/navigation/normalize-interpretation";
 import { pathwayMatcher } from "@/domain/navigation/pathway-matcher";
@@ -10,7 +13,9 @@ describe("ProductionIntentInterpreter", () => {
     const http = {
       interpret: vi.fn(),
     };
-    const interpreter = new ProductionIntentInterpreter(http as unknown as HttpIntentInterpreter);
+    const interpreter = new ProductionIntentInterpreter(
+      http as unknown as HttpIntentInterpreter,
+    );
 
     const result = await interpreter.interpret("I want to understand Cardano", "en");
 
@@ -27,7 +32,9 @@ describe("ProductionIntentInterpreter", () => {
         devExperience: "web2",
       }),
     };
-    const interpreter = new ProductionIntentInterpreter(http as unknown as HttpIntentInterpreter);
+    const interpreter = new ProductionIntentInterpreter(
+      http as unknown as HttpIntentInterpreter,
+    );
 
     const result = await interpreter.interpret(
       "I work with React and TypeScript and want to start developing on Cardano.",
@@ -40,9 +47,13 @@ describe("ProductionIntentInterpreter", () => {
 
   it("returns providerUnavailable when HTTP fails", async () => {
     const http = {
-      interpret: vi.fn().mockRejectedValue(new HttpInterpretationError("provider_unavailable")),
+      interpret: vi
+        .fn()
+        .mockRejectedValue(new HttpInterpretationError("provider_unavailable")),
     };
-    const interpreter = new ProductionIntentInterpreter(http as unknown as HttpIntentInterpreter);
+    const interpreter = new ProductionIntentInterpreter(
+      http as unknown as HttpIntentInterpreter,
+    );
 
     const result = await interpreter.interpret(
       "I work with React and TypeScript and want to start developing on Cardano.",
@@ -55,9 +66,13 @@ describe("ProductionIntentInterpreter", () => {
   it("does not invoke MockIntentInterpreter in production flow", async () => {
     const mockSpy = vi.spyOn(mockIntentInterpreter, "interpret");
     const http = {
-      interpret: vi.fn().mockRejectedValue(new HttpInterpretationError("network_error")),
+      interpret: vi
+        .fn()
+        .mockRejectedValue(new HttpInterpretationError("network_error")),
     };
-    const interpreter = new ProductionIntentInterpreter(http as unknown as HttpIntentInterpreter);
+    const interpreter = new ProductionIntentInterpreter(
+      http as unknown as HttpIntentInterpreter,
+    );
 
     await interpreter.interpret("some novel phrase about cardano building", "en");
 
@@ -74,7 +89,9 @@ describe("ProductionIntentInterpreter", () => {
         devExperience: "web2",
       }),
     };
-    const interpreter = new ProductionIntentInterpreter(http as unknown as HttpIntentInterpreter);
+    const interpreter = new ProductionIntentInterpreter(
+      http as unknown as HttpIntentInterpreter,
+    );
     const interpretation = await interpreter.interpret(
       "I work with React and TypeScript and want to start developing on Cardano.",
       "en",

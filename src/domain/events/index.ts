@@ -1,1 +1,5 @@
-export type { Event, EventFilter, EventRepository } from "../../../content/schemas/content";
+export type {
+  Event,
+  EventFilter,
+  EventRepository,
+} from "../../../content/schemas/content";

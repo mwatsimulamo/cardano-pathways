@@ -36,7 +36,10 @@ export function HomePage() {
   );
 
   const foundationEntry = useMemo(
-    () => libraryEntries.find((entry) => entry.pathway.slug === HOME_FOUNDATION_PATHWAY_SLUG),
+    () =>
+      libraryEntries.find(
+        (entry) => entry.pathway.slug === HOME_FOUNDATION_PATHWAY_SLUG,
+      ),
     [libraryEntries],
   );
 
@@ -81,7 +84,11 @@ export function HomePage() {
                 className="inline-flex items-center gap-2 type-body font-semibold text-[var(--color-brand)] no-underline hover:underline"
               >
                 {t("home.browseAllPathways")}
-                <ArrowRight size={16} aria-hidden="true" className="text-[var(--color-accent)]" />
+                <ArrowRight
+                  size={16}
+                  aria-hidden="true"
+                  className="text-[var(--color-accent)]"
+                />
               </Link>
             </p>
           </HomeScrollReveal>

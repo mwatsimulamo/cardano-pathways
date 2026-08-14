@@ -12,7 +12,9 @@ export function ResourceLink({ resource }: ResourceLinkProps) {
 
   return (
     <article className="border-b border-[var(--color-border)] pb-6 last:border-b-0 last:pb-0">
-      <h4 className="type-item-title mt-0 text-[var(--color-text-primary)]">{resource.title}</h4>
+      <h4 className="type-item-title mt-0 text-[var(--color-text-primary)]">
+        {resource.title}
+      </h4>
       <p className="text-reading type-support mt-2 text-[var(--color-text-secondary)]">
         {resource.description}
       </p>
@@ -20,7 +22,10 @@ export function ResourceLink({ resource }: ResourceLinkProps) {
         {t("resource.recommendedForStep")}
       </p>
       <div className="mt-3">
-        <PublisherLine publisher={resource.publisher} publisherType={resource.publisherType} />
+        <PublisherLine
+          publisher={resource.publisher}
+          publisherType={resource.publisherType}
+        />
       </div>
       <a
         href={resource.url}

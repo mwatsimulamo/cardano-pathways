@@ -6,13 +6,13 @@ Cardano Pathways separates language-neutral structure from translatable content.
 
 All translatable files live under `content/locales/{language}/` and mirror the English structure in `content/locales/en/`.
 
-| Content type | Path pattern |
-|--------------|--------------|
-| UI copy | `locales/{lang}/ui.json` |
-| Goals | `locales/{lang}/goals.yaml` |
-| Pathways | `locales/{lang}/pathways/{slug}.yaml` |
-| Steps | `locales/{lang}/steps/{pathway}/{step}.md` |
-| Resources | `locales/{lang}/resources.yaml` |
+| Content type | Path pattern                               |
+| ------------ | ------------------------------------------ |
+| UI copy      | `locales/{lang}/ui.json`                   |
+| Goals        | `locales/{lang}/goals.yaml`                |
+| Pathways     | `locales/{lang}/pathways/{slug}.yaml`      |
+| Steps        | `locales/{lang}/steps/{pathway}/{step}.md` |
+| Resources    | `locales/{lang}/resources.yaml`            |
 
 ## Adding a new language
 
@@ -21,8 +21,8 @@ Contributors can add a language without changing application code.
 1. Register the language in `content/locales/languages.yaml`:
 
 ```yaml
-  - code: es
-    nativeLabel: Español
+- code: es
+  nativeLabel: Español
 ```
 
 2. Create the folder `content/locales/es/` by mirroring `content/locales/en/`.

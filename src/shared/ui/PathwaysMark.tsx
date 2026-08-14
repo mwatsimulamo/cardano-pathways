@@ -6,7 +6,11 @@ interface PathwaysMarkProps {
 }
 
 /** Cardano-style six-dot mark used beside the wordmark and in hero art. */
-export function PathwaysMark({ size = 32, className = "", monochrome = false }: PathwaysMarkProps) {
+export function PathwaysMark({
+  size = 32,
+  className = "",
+  monochrome = false,
+}: PathwaysMarkProps) {
   const fill = monochrome ? "currentColor" : "var(--color-brand)";
 
   const cx = 16;

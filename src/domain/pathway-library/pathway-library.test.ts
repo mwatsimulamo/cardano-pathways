@@ -37,15 +37,21 @@ describe("pathway-library", () => {
     const kindIndexes = sorted.map((entry) => entry.pathway.kind);
     const foundationIndex = kindIndexes.indexOf("foundation");
     const actionIndex = kindIndexes.findIndex((kind) => kind === "action");
-    const specializationIndex = kindIndexes.findIndex((kind) => kind === "specialization");
+    const specializationIndex = kindIndexes.findIndex(
+      (kind) => kind === "specialization",
+    );
     expect(foundationIndex).toBeLessThan(actionIndex);
     expect(actionIndex).toBeLessThan(specializationIndex);
   });
 
   it("filters build pathways", () => {
     const buildEntries = filterPathwayLibraryEntries(entries, "build");
-    expect(buildEntries.some((entry) => entry.pathway.id === "start-building-on-cardano")).toBe(true);
-    expect(buildEntries.some((entry) => entry.pathway.id === "smart-contract-development")).toBe(true);
+    expect(
+      buildEntries.some((entry) => entry.pathway.id === "start-building-on-cardano"),
+    ).toBe(true);
+    expect(
+      buildEntries.some((entry) => entry.pathway.id === "smart-contract-development"),
+    ).toBe(true);
   });
 
   it("searches stake in English", () => {
@@ -63,17 +69,18 @@ describe("pathway-library", () => {
       filterId: "all",
       labels,
     });
-    expect(results.some((entry) => entry.pathway.id === "smart-contract-development")).toBe(true);
+    expect(
+      results.some((entry) => entry.pathway.id === "smart-contract-development"),
+    ).toBe(true);
   });
 
   it("searches French content", () => {
     const frEntries = contentRepository.getPathwayLibraryEntries("fr");
     const frLabels = {
       directionLabels: Object.fromEntries(
-        Object.entries(contentRepository.getDirectionLabels("fr")).map(([id, value]) => [
-          id,
-          value.title,
-        ]),
+        Object.entries(contentRepository.getDirectionLabels("fr")).map(
+          ([id, value]) => [id, value.title],
+        ),
       ),
       kindLabels: labels.kindLabels,
     };
@@ -82,7 +89,9 @@ describe("pathway-library", () => {
       filterId: "all",
       labels: frLabels,
     });
-    expect(results.some((entry) => entry.pathway.id === "create-content-for-cardano")).toBe(true);
+    expect(
+      results.some((entry) => entry.pathway.id === "create-content-for-cardano"),
+    ).toBe(true);
   });
 
   it("returns empty results without fabricating pathways", () => {
@@ -108,7 +117,9 @@ describe("pathway-library", () => {
   });
 
   it("derives filters for all catalog directions when ids are provided", () => {
-    const catalogIds = contentRepository.getDirections().map((direction) => direction.id);
+    const catalogIds = contentRepository
+      .getDirections()
+      .map((direction) => direction.id);
     const filters = deriveLibraryFilters(
       entries,
       {
@@ -131,12 +142,20 @@ describe("pathway-library", () => {
   });
 
   it("parses direction filters from search params", () => {
-    const validDirectionIds = new Set(contentRepository.getDirections().map((direction) => direction.id));
+    const validDirectionIds = new Set(
+      contentRepository.getDirections().map((direction) => direction.id),
+    );
     expect(
-      parsePathwayLibraryFilterFromSearchParams(new URLSearchParams("direction=build"), validDirectionIds),
+      parsePathwayLibraryFilterFromSearchParams(
+        new URLSearchParams("direction=build"),
+        validDirectionIds,
+      ),
     ).toBe("build");
     expect(
-      parsePathwayLibraryFilterFromSearchParams(new URLSearchParams("direction=unknown"), validDirectionIds),
+      parsePathwayLibraryFilterFromSearchParams(
+        new URLSearchParams("direction=unknown"),
+        validDirectionIds,
+      ),
     ).toBe("all");
     expect(
       parsePathwayLibraryFilterFromSearchParams(

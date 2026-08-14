@@ -37,7 +37,9 @@ export function HomeDirectionCard({
       <h3 className="type-item-title text-[var(--color-text-primary)] group-hover:text-[var(--color-brand)]">
         {title}
       </h3>
-      <p className="type-support mt-2 flex-1 text-[var(--color-text-secondary)]">{description}</p>
+      <p className="type-support mt-2 flex-1 text-[var(--color-text-secondary)]">
+        {description}
+      </p>
       <span className="home-direction-card__cta mt-5 inline-flex items-center gap-1.5 self-end type-body font-semibold text-[var(--color-brand)]">
         {ctaLabel}
         <ArrowRight

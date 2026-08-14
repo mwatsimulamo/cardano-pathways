@@ -52,11 +52,18 @@ export function DiscoverySection() {
     <>
       <HomeHeroBanner>
         <div className="home-hero-banner__copy" aria-labelledby="discovery-heading">
-          <p className="section-eyebrow text-[var(--color-accent)]">{t("home.heroEyebrow")}</p>
+          <p className="section-eyebrow text-[var(--color-accent)]">
+            {t("home.heroEyebrow")}
+          </p>
 
-          <h1 id="discovery-heading" className="type-display home-hero-title mt-4 text-white">
+          <h1
+            id="discovery-heading"
+            className="type-display home-hero-title mt-4 text-white"
+          >
             {t("home.introTitleLead")}{" "}
-            <span className="text-[var(--color-accent)]">{t("home.introTitleHighlight")}</span>
+            <span className="text-[var(--color-accent)]">
+              {t("home.introTitleHighlight")}
+            </span>
           </h1>
 
           <p className="home-hero-banner__lead mt-5 text-white/90">
@@ -94,7 +101,9 @@ export function DiscoverySection() {
           </div>
 
           <div className="home-hero-secondary mt-6">
-            <span className="type-support text-white/70">{t("discovery.sectionHelp")}</span>
+            <span className="type-support text-white/70">
+              {t("discovery.sectionHelp")}
+            </span>
             <button
               type="button"
               className="type-body font-bold text-white underline-offset-2 hover:underline"
@@ -111,13 +120,17 @@ export function DiscoverySection() {
           <div className="layout-page px-4 py-8 sm:px-8 sm:py-10">
             <div className="mx-auto max-w-2xl">
               {interpreting && (
-                <p className="type-support text-[var(--color-text-muted)]">{t("discovery.interpreting")}</p>
+                <p className="type-support text-[var(--color-text-muted)]">
+                  {t("discovery.interpreting")}
+                </p>
               )}
 
               {clarification && !interpreting && (
                 <ClarificationPanel
                   prompt={clarification}
-                  onAnswer={(questionId, answer) => submitClarification(questionId, answer)}
+                  onAnswer={(questionId, answer) =>
+                    submitClarification(questionId, answer)
+                  }
                   onOpenGuided={() => setGuidedOpen(true)}
                   onTryAgain={handleTryAgain}
                 />

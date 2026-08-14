@@ -15,21 +15,33 @@ function matchesCondition(
   const intentId = ctx.intentId ?? user.achievementIntentId ?? null;
   const directionId = ctx.directionId ?? user.directionId ?? null;
 
-  if (condition.specializationTrack && user.specializationTrack !== condition.specializationTrack) {
+  if (
+    condition.specializationTrack &&
+    user.specializationTrack !== condition.specializationTrack
+  ) {
     return false;
   }
   if (condition.intentId && intentId !== condition.intentId) return false;
   if (condition.directionId && directionId !== condition.directionId) return false;
   if (condition.roleId && user.roleId !== condition.roleId) return false;
-  if (condition.roleIdIn && (!user.roleId || !condition.roleIdIn.includes(user.roleId))) return false;
-  if (condition.familiarityIn && (!user.familiarity || !condition.familiarityIn.includes(user.familiarity))) {
+  if (condition.roleIdIn && (!user.roleId || !condition.roleIdIn.includes(user.roleId)))
+    return false;
+  if (
+    condition.familiarityIn &&
+    (!user.familiarity || !condition.familiarityIn.includes(user.familiarity))
+  ) {
     return false;
   }
-  if (condition.devExperienceIn && (!user.devExperience || !condition.devExperienceIn.includes(user.devExperience))) {
+  if (
+    condition.devExperienceIn &&
+    (!user.devExperience || !condition.devExperienceIn.includes(user.devExperience))
+  ) {
     return false;
   }
-  if (condition.devExperience && user.devExperience !== condition.devExperience) return false;
-  if (condition.completedFoundation === true && user.completedFoundation !== true) return false;
+  if (condition.devExperience && user.devExperience !== condition.devExperience)
+    return false;
+  if (condition.completedFoundation === true && user.completedFoundation !== true)
+    return false;
   return true;
 }
 

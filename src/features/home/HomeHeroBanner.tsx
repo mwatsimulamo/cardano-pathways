@@ -27,7 +27,9 @@ export function HomeHeroBanner({ children }: HomeHeroBannerProps) {
       />
       <div className="home-hero-banner__scrim" aria-hidden="true" />
       <p className="sr-only">{t("home.heroEcosystemAlt")}</p>
-      <div className="home-hero-banner__content layout-page px-4 sm:px-8">{children}</div>
+      <div className="home-hero-banner__content layout-page px-4 sm:px-8">
+        {children}
+      </div>
     </section>
   );
 }

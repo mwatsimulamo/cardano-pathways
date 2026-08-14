@@ -13,10 +13,13 @@ export function readOpenAIInterpretConfig(
   const apiKey = env[OPENAI_API_KEY_ENV]?.trim();
   if (!apiKey) return null;
 
-  const model = env[OPENAI_INTERPRET_MODEL_ENV]?.trim() || DEFAULT_OPENAI_INTERPRET_MODEL;
+  const model =
+    env[OPENAI_INTERPRET_MODEL_ENV]?.trim() || DEFAULT_OPENAI_INTERPRET_MODEL;
   return { apiKey, model };
 }
 
-export function isOpenAIProviderRequested(env: NodeJS.ProcessEnv = process.env): boolean {
+export function isOpenAIProviderRequested(
+  env: NodeJS.ProcessEnv = process.env,
+): boolean {
   return env.INTERPRET_PROVIDER?.trim().toLowerCase() === "openai";
 }

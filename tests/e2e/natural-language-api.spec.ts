@@ -16,36 +16,56 @@ async function mockInterpretApi(
 test("E2E A: HTTP build interpretation recommends Start Building", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() =>
-    sessionStorage.setItem("cardano-pathways:user-context", JSON.stringify({ completedFoundation: true })),
+    sessionStorage.setItem(
+      "cardano-pathways:user-context",
+      JSON.stringify({ completedFoundation: true }),
+    ),
   );
   await page.reload();
 
   await page
     .getByRole("searchbox", { name: /search or type what you want/i })
     .fill("I work with React and TypeScript and want to start developing on Cardano.");
-  await page.getByRole("searchbox", { name: /search or type what you want/i }).press("Enter");
+  await page
+    .getByRole("searchbox", { name: /search or type what you want/i })
+    .press("Enter");
 
-  await expect(page.getByText(/web development experience/i)).toBeVisible({ timeout: 10000 });
+  await expect(page.getByText(/web development experience/i)).toBeVisible({
+    timeout: 10000,
+  });
   await page.getByRole("link", { name: /start pathway/i }).click();
-  await expect(page.getByRole("heading", { name: /start building on cardano/i, level: 1 })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /start building on cardano/i, level: 1 }),
+  ).toBeVisible();
 });
 
 test("E2E B: HTTP FR governance interpretation", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() =>
-    sessionStorage.setItem("cardano-pathways:user-context", JSON.stringify({ completedFoundation: true })),
+    sessionStorage.setItem(
+      "cardano-pathways:user-context",
+      JSON.stringify({ completedFoundation: true }),
+    ),
   );
   await page.reload();
 
-  await page.getByRole("searchbox", { name: /search or type/i }).fill("Je veux participer à la gouvernance Cardano");
+  await page
+    .getByRole("searchbox", { name: /search or type/i })
+    .fill("Je veux participer à la gouvernance Cardano");
   await page.getByRole("searchbox", { name: /search or type/i }).press("Enter");
 
-  await expect(page.getByText(/participate in cardano governance/i)).toBeVisible({ timeout: 10000 });
+  await expect(page.getByText(/participate in cardano governance/i)).toBeVisible({
+    timeout: 10000,
+  });
   await page.getByRole("link", { name: /start pathway/i }).click();
-  await expect(page.getByRole("heading", { name: /governance/i, level: 1 })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /governance/i, level: 1 }),
+  ).toBeVisible();
 });
 
-test("E2E C: API failure shows fallback and guided finder remains usable", async ({ page }) => {
+test("E2E C: API failure shows fallback and guided finder remains usable", async ({
+  page,
+}) => {
   await mockInterpretApi(page, async (route) => {
     await route.fulfill({
       status: 503,
@@ -58,9 +78,13 @@ test("E2E C: API failure shows fallback and guided finder remains usable", async
   await page
     .getByRole("searchbox", { name: /search or type what you want/i })
     .fill("novel cardano goal phrase without alias or fixture match");
-  await page.getByRole("searchbox", { name: /search or type what you want/i }).press("Enter");
+  await page
+    .getByRole("searchbox", { name: /search or type what you want/i })
+    .press("Enter");
 
-  await expect(page.getByText(/couldn't interpret that request right now/i)).toBeVisible({
+  await expect(
+    page.getByText(/couldn't interpret that request right now/i),
+  ).toBeVisible({
     timeout: 10000,
   });
   await page
@@ -85,10 +109,14 @@ test("E2E D: invalid taxonomy response triggers fallback", async ({ page }) => {
   });
 
   await page.goto("/");
-  await page.getByRole("searchbox", { name: /search or type/i }).fill("novel cardano goal phrase without alias or fixture match");
+  await page
+    .getByRole("searchbox", { name: /search or type/i })
+    .fill("novel cardano goal phrase without alias or fixture match");
   await page.getByRole("searchbox", { name: /search or type/i }).press("Enter");
 
-  await expect(page.getByText(/couldn't interpret that request right now/i)).toBeVisible({
+  await expect(
+    page.getByText(/couldn't interpret that request right now/i),
+  ).toBeVisible({
     timeout: 10000,
   });
   await expect(page.getByRole("link", { name: /start pathway/i })).toHaveCount(0);
@@ -97,13 +125,20 @@ test("E2E D: invalid taxonomy response triggers fallback", async ({ page }) => {
 test("E2E E: HTTP SPO interpretation does not invent a pathway", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() =>
-    sessionStorage.setItem("cardano-pathways:user-context", JSON.stringify({ completedFoundation: true })),
+    sessionStorage.setItem(
+      "cardano-pathways:user-context",
+      JSON.stringify({ completedFoundation: true }),
+    ),
   );
   await page.reload();
 
-  await page.getByRole("searchbox", { name: /search or type/i }).fill("I want to become an SPO");
+  await page
+    .getByRole("searchbox", { name: /search or type/i })
+    .fill("I want to become an SPO");
   await page.getByRole("searchbox", { name: /search or type/i }).press("Enter");
 
-  await expect(page.getByText(/running cardano infrastructure/i)).toBeVisible({ timeout: 10000 });
+  await expect(page.getByText(/running cardano infrastructure/i)).toBeVisible({
+    timeout: 10000,
+  });
   await expect(page.getByRole("link", { name: /start pathway/i })).toHaveCount(0);
 });

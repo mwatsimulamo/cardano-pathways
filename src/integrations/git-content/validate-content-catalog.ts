@@ -1,5 +1,8 @@
 import type { CatalogSnapshot } from "./catalog-snapshot";
-import { validateCatalogResources, validatePathwayCatalog } from "./validate-catalog-resources";
+import {
+  validateCatalogResources,
+  validatePathwayCatalog,
+} from "./validate-catalog-resources";
 import { validateStepResourceReferences } from "./validate-step-resources";
 import { validateDirectionResourceReferences } from "./validate-direction-resources";
 import { validatePathwayOutcomes } from "./validate-pathway-outcomes";
@@ -16,7 +19,9 @@ export function validateContentCatalog(catalog: CatalogSnapshot): void {
   );
 
   const publishedPathwayIds = new Set(
-    catalog.pathways.filter((pathway) => pathway.status === "published").map((pathway) => pathway.id),
+    catalog.pathways
+      .filter((pathway) => pathway.status === "published")
+      .map((pathway) => pathway.id),
   );
 
   validatePathwayOutcomes(
@@ -25,16 +30,24 @@ export function validateContentCatalog(catalog: CatalogSnapshot): void {
     new Set(catalog.directions.map((direction) => direction.id)),
   );
 
-  validatePathwayGraph(catalog.pathways, catalog.pathwayOutcomes, catalog.pathwaySpecializations);
+  validatePathwayGraph(
+    catalog.pathways,
+    catalog.pathwayOutcomes,
+    catalog.pathwaySpecializations,
+  );
 
   validatePublishedPathwayLocales(catalog);
 }
 
 function validatePublishedPathwayLocales(catalog: CatalogSnapshot): void {
-  const published = catalog.pathways.filter((pathway) => pathway.status === "published");
+  const published = catalog.pathways.filter(
+    (pathway) => pathway.status === "published",
+  );
 
   for (const locale of ["en", "fr"] as const) {
-    const localeIds = new Set(catalog.localePathways[locale]?.map((entry) => entry.id) ?? []);
+    const localeIds = new Set(
+      catalog.localePathways[locale]?.map((entry) => entry.id) ?? [],
+    );
     for (const pathway of published) {
       if (!localeIds.has(pathway.id)) {
         throw new Error(

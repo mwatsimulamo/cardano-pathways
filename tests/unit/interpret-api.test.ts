@@ -1,6 +1,9 @@
 import { describe, expect, it, beforeEach, afterEach, vi } from "vitest";
 import { handleInterpretRequest } from "../../server/interpretation/handle-interpret-request";
-import { ProviderTimeoutError, ProviderUnavailableError } from "../../server/interpretation/providers/interpretation-provider";
+import {
+  ProviderTimeoutError,
+  ProviderUnavailableError,
+} from "../../server/interpretation/providers/interpretation-provider";
 
 vi.mock("../../server/interpretation/providers/create-provider", () => ({
   createInterpretationProvider: vi.fn(),
@@ -52,12 +55,18 @@ describe("handleInterpretRequest", () => {
   });
 
   it("rejects whitespace-only input", async () => {
-    const result = await handleInterpretRequest("POST", { text: "\n\t  \n", locale: "en" });
+    const result = await handleInterpretRequest("POST", {
+      text: "\n\t  \n",
+      locale: "en",
+    });
     expect(result.status).toBe(400);
   });
 
   it("rejects unsupported locale", async () => {
-    const result = await handleInterpretRequest("POST", { text: "build", locale: "de" });
+    const result = await handleInterpretRequest("POST", {
+      text: "build",
+      locale: "de",
+    });
     expect(result.status).toBe(400);
   });
 

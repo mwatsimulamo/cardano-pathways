@@ -33,15 +33,15 @@ Goal / Intent
 
 ### Concept boundaries
 
-| Concept | Meaning |
-|---------|---------|
-| **Direction** | Area of ecosystem participation (Use, Build, Govern, …). Not a pathway. |
-| **Pathway** | Structured journey with steps (`foundation` or `action`). |
-| **Step** | One learning or action objective inside a pathway. |
-| **Resource** | Trusted external URL attached to a step or direction route. |
-| **Pathway outcome** | Git-defined exit: suggested pathways, directions, ecosystem fallback. |
-| **Intent** | Interpreted objective from discovery text or guided answers. |
-| **Role** | Session-only contextual filter (not a user profile). |
+| Concept             | Meaning                                                                 |
+| ------------------- | ----------------------------------------------------------------------- |
+| **Direction**       | Area of ecosystem participation (Use, Build, Govern, …). Not a pathway. |
+| **Pathway**         | Structured journey with steps (`foundation` or `action`).               |
+| **Step**            | One learning or action objective inside a pathway.                      |
+| **Resource**        | Trusted external URL attached to a step or direction route.             |
+| **Pathway outcome** | Git-defined exit: suggested pathways, directions, ecosystem fallback.   |
+| **Intent**          | Interpreted objective from discovery text or guided answers.            |
+| **Role**            | Session-only contextual filter (not a user profile).                    |
 
 Direction ≠ Pathway. Resource ≠ Pathway. Pathway outcome ≠ completion badge.
 
@@ -65,10 +65,10 @@ Prerequisites are guidance only — they never block direct pathway access.
 
 Cardano Pathways supports two entry modes into the same canonical pathway graph:
 
-| Mode | Entry | Resolution |
-|------|-------|------------|
-| **Guided Discovery** | Homepage intent search / Guided Finder | `PathwayMatcher` + session context |
-| **Pathway Library** | `/pathways` browse, search, filter | Direct pathway selection (no fabricated context) |
+| Mode                 | Entry                                  | Resolution                                       |
+| -------------------- | -------------------------------------- | ------------------------------------------------ |
+| **Guided Discovery** | Homepage intent search / Guided Finder | `PathwayMatcher` + session context               |
+| **Pathway Library**  | `/pathways` browse, search, filter     | Direct pathway selection (no fabricated context) |
 
 Both modes render the same `PathwayPage` routes. The library is fully catalog-driven via `contentRepository.getPathwayLibraryEntries()` — no hardcoded pathway arrays in React.
 
@@ -95,13 +95,13 @@ Otherwise, action pathways defer to Explore Cardano (via `intent_only`) or ecosy
 
 ## Key boundaries
 
-| Layer | Responsibility |
-|-------|----------------|
-| `content/catalog/` | IDs, relationships, URLs, review metadata |
-| `content/locales/` | All translatable strings |
-| `domain/` | Business logic without UI or external providers |
-| `integrations/` | Git content loaders, AI providers, repositories |
-| `features/` | Product UI only |
+| Layer              | Responsibility                                  |
+| ------------------ | ----------------------------------------------- |
+| `content/catalog/` | IDs, relationships, URLs, review metadata       |
+| `content/locales/` | All translatable strings                        |
+| `domain/`          | Business logic without UI or external providers |
+| `integrations/`    | Git content loaders, AI providers, repositories |
+| `features/`        | Product UI only                                 |
 
 ## Ecosystem catalog files
 

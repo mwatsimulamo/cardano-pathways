@@ -6,7 +6,10 @@ interface ReviewStatusNoteProps {
   lastReviewedAt?: string;
 }
 
-export function ReviewStatusNote({ reviewStatus, lastReviewedAt }: ReviewStatusNoteProps) {
+export function ReviewStatusNote({
+  reviewStatus,
+  lastReviewedAt,
+}: ReviewStatusNoteProps) {
   const { t } = useTranslation();
 
   if (reviewStatus === "archived") {
@@ -23,7 +26,9 @@ export function ReviewStatusNote({ reviewStatus, lastReviewedAt }: ReviewStatusN
 
   if (reviewStatus === "pending-review") {
     return (
-      <p className="text-xs text-[var(--color-text-secondary)]">{t("resource.pendingReview")}</p>
+      <p className="text-xs text-[var(--color-text-secondary)]">
+        {t("resource.pendingReview")}
+      </p>
     );
   }
 

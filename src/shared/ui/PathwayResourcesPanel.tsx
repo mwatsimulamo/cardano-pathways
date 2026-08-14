@@ -18,7 +18,10 @@ export function PathwayResourcesPanel({ resources }: PathwayResourcesPanelProps)
       aria-labelledby="resources-heading"
       className="mt-12 border-t border-[var(--color-border)] pt-10"
     >
-      <h2 id="resources-heading" className="type-section-title text-[var(--color-text-primary)]">
+      <h2
+        id="resources-heading"
+        className="type-section-title text-[var(--color-text-primary)]"
+      >
         {t("pathway.stepResources")}
       </h2>
       <p className="type-support mt-2 max-w-2xl text-[var(--color-text-muted)]">

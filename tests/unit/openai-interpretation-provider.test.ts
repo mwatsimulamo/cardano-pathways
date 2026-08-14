@@ -102,7 +102,10 @@ describe("OpenAIInterpretationProvider", () => {
     }));
 
     const provider = new OpenAIInterpretationProvider(baseConfig, () => client);
-    const result = await provider.interpret("Je veux participer à la gouvernance Cardano", "fr");
+    const result = await provider.interpret(
+      "Je veux participer à la gouvernance Cardano",
+      "fr",
+    );
 
     expect(result.directionId).toBe("govern");
     expect(result.intentId).toBe("governance");
@@ -127,7 +130,10 @@ describe("OpenAIInterpretationProvider", () => {
     }));
 
     const provider = new OpenAIInterpretationProvider(baseConfig, () => client);
-    const result = await provider.interpret("I want to do something with Cardano", "en");
+    const result = await provider.interpret(
+      "I want to do something with Cardano",
+      "en",
+    );
 
     expect(result.ambiguous).toBe(true);
     expect(result.needsClarification?.questionId).toBe("achievement");
@@ -187,7 +193,9 @@ describe("OpenAIInterpretationProvider", () => {
     });
 
     const provider = new OpenAIInterpretationProvider(baseConfig, () => client);
-    await expect(provider.interpret("build", "en")).rejects.toBeInstanceOf(ProviderTimeoutError);
+    await expect(provider.interpret("build", "en")).rejects.toBeInstanceOf(
+      ProviderTimeoutError,
+    );
   });
 
   it("propagates provider API errors", async () => {
@@ -196,7 +204,9 @@ describe("OpenAIInterpretationProvider", () => {
     });
 
     const provider = new OpenAIInterpretationProvider(baseConfig, () => client);
-    await expect(provider.interpret("build", "en")).rejects.toBeInstanceOf(ProviderApiError);
+    await expect(provider.interpret("build", "en")).rejects.toBeInstanceOf(
+      ProviderApiError,
+    );
   });
 
   it("uses configured model from client request", async () => {

@@ -64,15 +64,18 @@ export type LoadedCatalog = CatalogSnapshot;
 
 export function loadCatalogFromDisk(): CatalogSnapshot {
   const goals = catalogGoalsSchema.parse(readYaml(join(CATALOG, "goals.yaml"))).goals;
-  const resources = catalogResourcesSchema.parse(readYaml(join(CATALOG, "resources.yaml"))).resources;
+  const resources = catalogResourcesSchema.parse(
+    readYaml(join(CATALOG, "resources.yaml")),
+  ).resources;
   const pathways = listYamlFiles(join(CATALOG, "pathways")).map((file) =>
     catalogPathwaySchema.parse(readYaml(file)),
   );
   const steps = listYamlFiles(join(CATALOG, "steps")).map((file) =>
     catalogStepSchema.parse(readYaml(file)),
   );
-  const directions = catalogDirectionsSchema.parse(readYaml(join(CATALOG, "ecosystem/directions.yaml")))
-    .directions;
+  const directions = catalogDirectionsSchema.parse(
+    readYaml(join(CATALOG, "ecosystem/directions.yaml")),
+  ).directions;
   const directionResourceRoutes = catalogDirectionResourcesSchema.parse(
     readYaml(join(CATALOG, "ecosystem/direction-resources.yaml")),
   ).routes;
@@ -100,7 +103,9 @@ export function loadCatalogFromDisk(): CatalogSnapshot {
   const discoveryIntents = catalogDiscoveryIntentsSchema.parse(
     readYaml(join(CATALOG, "discovery/intents.yaml")),
   ).intents;
-  const aliases = catalogAliasesSchema.parse(readYaml(join(CATALOG, "discovery/aliases.yaml"))).aliases;
+  const aliases = catalogAliasesSchema.parse(
+    readYaml(join(CATALOG, "discovery/aliases.yaml")),
+  ).aliases;
   const guidedFinder = catalogGuidedFinderSchema.parse(
     readYaml(join(CATALOG, "discovery/guided-finder.yaml")),
   );
@@ -111,8 +116,8 @@ export function loadCatalogFromDisk(): CatalogSnapshot {
 
   for (const locale of ["en", "fr"]) {
     localeFiles[locale] = listLocaleFiles(locale);
-    localePathways[locale] = listYamlFiles(join(LOCALES, locale, "pathways")).map((file) =>
-      localePathwaySchema.parse(readYaml(file)),
+    localePathways[locale] = listYamlFiles(join(LOCALES, locale, "pathways")).map(
+      (file) => localePathwaySchema.parse(readYaml(file)),
     );
     const goalsFile = join(LOCALES, locale, "goals.yaml");
     localeGoals[locale] = localeGoalsSchema.parse(readYaml(goalsFile)).goals;

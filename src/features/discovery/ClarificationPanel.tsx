@@ -24,7 +24,10 @@ export function ClarificationPanel({
       aria-live="polite"
       aria-labelledby="discovery-clarification-title"
     >
-      <h3 id="discovery-clarification-title" className="type-body font-bold text-[var(--color-text-primary)]">
+      <h3
+        id="discovery-clarification-title"
+        className="type-body font-bold text-[var(--color-text-primary)]"
+      >
         {prompt.question}
       </h3>
       <div className="mt-4 flex flex-col gap-2">

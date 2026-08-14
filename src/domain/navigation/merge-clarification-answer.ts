@@ -25,7 +25,8 @@ export function mergeClarificationAnswer(
       merged.intentId = answer as InterpretationResult["intentId"];
       if (!merged.directionId) {
         const directionId = contentRepository.resolveDirectionIdForIntent(answer);
-        if (directionId) merged.directionId = directionId as InterpretationResult["directionId"];
+        if (directionId)
+          merged.directionId = directionId as InterpretationResult["directionId"];
       }
       break;
     case "devExperience":

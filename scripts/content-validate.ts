@@ -16,7 +16,9 @@ function main(): void {
     process.exit(1);
   }
 
-  const published = catalog.pathways.filter((pathway) => pathway.status === "published");
+  const published = catalog.pathways.filter(
+    (pathway) => pathway.status === "published",
+  );
   console.log("Content validation passed.");
   console.log(`  Published pathways: ${published.length}`);
   console.log(`  Steps: ${catalog.steps.length}`);

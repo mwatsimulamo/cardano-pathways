@@ -3,7 +3,13 @@ import { Github, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Wordmark } from "@/shared/ui/Wordmark";
 
-function SocialPlaceholder({ kind, label }: { kind: "x" | "mail" | "github"; label: string }) {
+function SocialPlaceholder({
+  kind,
+  label,
+}: {
+  kind: "x" | "mail" | "github";
+  label: string;
+}) {
   return (
     <span
       aria-label={label}
@@ -25,7 +31,8 @@ function SocialPlaceholder({ kind, label }: { kind: "x" | "mail" | "github"; lab
 export function Footer() {
   const { t } = useTranslation();
 
-  const linkClass = "footer-nav-link type-body text-white/80 no-underline hover:text-white";
+  const linkClass =
+    "footer-nav-link type-body text-white/80 no-underline hover:text-white";
 
   return (
     <footer className="footer-surface relative z-0 mt-auto">
@@ -71,7 +78,9 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <span className="type-body text-white/75">{t("footer.reportIssue")}</span>
+                <span className="type-body text-white/75">
+                  {t("footer.reportIssue")}
+                </span>
               </li>
             </ul>
           </nav>

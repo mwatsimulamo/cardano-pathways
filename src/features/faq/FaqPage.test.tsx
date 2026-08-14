@@ -23,11 +23,21 @@ describe("FaqPage", () => {
       </I18nextProvider>,
     );
 
-    expect(screen.getByRole("heading", { level: 1, name: /^faq$/i })).toBeInTheDocument();
-    expect(screen.getByText(/frequently asked questions about cardano pathways/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 1, name: /^faq$/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/frequently asked questions about cardano pathways/i),
+    ).toBeInTheDocument();
     expect(screen.getByText(/what is cardano pathways\?/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /guided finder/i })).toHaveAttribute("href", "/#discovery-heading");
-    expect(screen.getByRole("link", { name: /^\/pathways$/i })).toHaveAttribute("href", "/pathways");
+    expect(screen.getByRole("link", { name: /guided finder/i })).toHaveAttribute(
+      "href",
+      "/#discovery-heading",
+    );
+    expect(screen.getByRole("link", { name: /^\/pathways$/i })).toHaveAttribute(
+      "href",
+      "/pathways",
+    );
 
     await i18n.changeLanguage("en");
   });
@@ -45,7 +55,9 @@ describe("FaqPage", () => {
       </I18nextProvider>,
     );
 
-    expect(screen.getByText(/questions fréquentes sur cardano pathways/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/questions fréquentes sur cardano pathways/i),
+    ).toBeInTheDocument();
     expect(screen.getByText(/qu'est-ce que cardano pathways \?/i)).toBeInTheDocument();
 
     await i18n.changeLanguage("en");

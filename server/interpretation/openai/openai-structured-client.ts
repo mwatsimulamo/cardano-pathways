@@ -27,7 +27,9 @@ export interface StructuredInterpretationClient {
   ): Promise<StructuredInterpretationResponse>;
 }
 
-export function createOpenAIStructuredClient(apiKey: string): StructuredInterpretationClient {
+export function createOpenAIStructuredClient(
+  apiKey: string,
+): StructuredInterpretationClient {
   const timeoutMs = Math.max(INTERPRETATION_REQUEST_TIMEOUT_MS - 1_000, 5_000);
   const openai = new OpenAI({
     apiKey,

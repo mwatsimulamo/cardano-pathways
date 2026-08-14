@@ -1,5 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { HttpIntentInterpreter, HttpInterpretationError } from "./http-intent-interpreter";
+import {
+  HttpIntentInterpreter,
+  HttpInterpretationError,
+} from "./http-intent-interpreter";
 
 describe("HttpIntentInterpreter", () => {
   it("parses successful response", async () => {
@@ -37,7 +40,9 @@ describe("HttpIntentInterpreter", () => {
     });
 
     const interpreter = new HttpIntentInterpreter({ fetchImpl });
-    await expect(interpreter.interpret("build", "en")).rejects.toBeInstanceOf(HttpInterpretationError);
+    await expect(interpreter.interpret("build", "en")).rejects.toBeInstanceOf(
+      HttpInterpretationError,
+    );
   });
 
   it("throws on provider unavailable", async () => {
@@ -53,7 +58,9 @@ describe("HttpIntentInterpreter", () => {
   });
 
   it("throws on timeout abort", async () => {
-    const fetchImpl = vi.fn().mockRejectedValue(Object.assign(new Error("aborted"), { name: "AbortError" }));
+    const fetchImpl = vi
+      .fn()
+      .mockRejectedValue(Object.assign(new Error("aborted"), { name: "AbortError" }));
     const interpreter = new HttpIntentInterpreter({ fetchImpl, timeoutMs: 10 });
     await expect(interpreter.interpret("build", "en")).rejects.toMatchObject({
       code: "provider_timeout",

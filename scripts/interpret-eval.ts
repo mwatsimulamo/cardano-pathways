@@ -25,10 +25,16 @@ interface EvalCase {
 }
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const datasetPath = join(__dirname, "../server/interpretation/openai/eval-dataset.json");
+const datasetPath = join(
+  __dirname,
+  "../server/interpretation/openai/eval-dataset.json",
+);
 const cases = JSON.parse(readFileSync(datasetPath, "utf-8")) as EvalCase[];
 
-function matchesPartial(actual: InterpretationResult, expected: Partial<InterpretationResult>): boolean {
+function matchesPartial(
+  actual: InterpretationResult,
+  expected: Partial<InterpretationResult>,
+): boolean {
   for (const [key, value] of Object.entries(expected)) {
     const actualValue = actual[key as keyof InterpretationResult];
     if (typeof value === "object" && value !== null && !Array.isArray(value)) {
@@ -40,7 +46,10 @@ function matchesPartial(actual: InterpretationResult, expected: Partial<Interpre
   return true;
 }
 
-function runCase(provider: ReturnType<typeof createInterpretationProvider>, evalCase: EvalCase) {
+function runCase(
+  provider: ReturnType<typeof createInterpretationProvider>,
+  evalCase: EvalCase,
+) {
   const started = Date.now();
   return provider.interpret(evalCase.text, evalCase.locale).then((result) => ({
     evalCase,
@@ -52,7 +61,9 @@ function runCase(provider: ReturnType<typeof createInterpretationProvider>, eval
 async function main() {
   const config = readOpenAIInterpretConfig();
   if (!config) {
-    console.error("Missing OPENAI_API_KEY. Set INTERPRET_PROVIDER=openai and OPENAI_API_KEY.");
+    console.error(
+      "Missing OPENAI_API_KEY. Set INTERPRET_PROVIDER=openai and OPENAI_API_KEY.",
+    );
     process.exit(1);
   }
 
@@ -71,12 +82,16 @@ async function main() {
     totalLatency += latencyMs;
 
     const forbidden = evalCase.mustNotInclude ?? [];
-    const hasForbidden = forbidden.some((key) => key in result && (result as Record<string, unknown>)[key] !== undefined);
+    const hasForbidden = forbidden.some(
+      (key) => key in result && (result as Record<string, unknown>)[key] !== undefined,
+    );
 
     const expectedOk = matchesPartial(result, evalCase.expected);
     const altOk =
       evalCase.acceptableAnyOf?.some((alt) => matchesPartial(result, alt)) ?? false;
-    const ok = !hasForbidden && (expectedOk || altOk || Object.keys(evalCase.expected).length === 0);
+    const ok =
+      !hasForbidden &&
+      (expectedOk || altOk || Object.keys(evalCase.expected).length === 0);
 
     if (ok) {
       passed += 1;

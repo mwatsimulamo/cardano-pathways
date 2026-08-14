@@ -8,7 +8,10 @@ import type { IntentInterpreter } from "./intent-interpreter";
  * Not used in production Discovery.
  */
 export class MockIntentInterpreter implements IntentInterpreter {
-  async interpret(input: string, locale: SupportedLocale): Promise<InterpretationResult> {
+  async interpret(
+    input: string,
+    locale: SupportedLocale,
+  ): Promise<InterpretationResult> {
     return interpretWithFixtures(input, locale as "en" | "fr");
   }
 }

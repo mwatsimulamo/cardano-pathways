@@ -20,5 +20,12 @@
       "@/*": ["src/*"]
     }
   },
-  "include": ["vite.config.ts", "vite-plugin-interpret-api.ts", "scripts", "playwright.config.ts", "api", "server"]
+  "include": [
+    "vite.config.ts",
+    "vite-plugin-interpret-api.ts",
+    "scripts",
+    "playwright.config.ts",
+    "api",
+    "server"
+  ]
 }

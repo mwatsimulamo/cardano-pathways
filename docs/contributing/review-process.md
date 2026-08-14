@@ -24,14 +24,14 @@ Published content (next deployment)
 
 On every PR to `main`, CI runs:
 
-| Step | Purpose |
-|------|---------|
-| `npm run i18n:status` | Translation file parity |
-| `npm run content:validate` | Schemas, unique IDs, references, graph, published pathway locales |
-| `npm run lint` / `format:check` | Code style |
-| `npm run test` | Unit and integration tests |
-| `npm run build` | TypeScript and production bundle |
-| `npm run test:e2e` | User-facing flows |
+| Step                            | Purpose                                                           |
+| ------------------------------- | ----------------------------------------------------------------- |
+| `npm run i18n:status`           | Translation file parity                                           |
+| `npm run content:validate`      | Schemas, unique IDs, references, graph, published pathway locales |
+| `npm run lint` / `format:check` | Code style                                                        |
+| `npm run test`                  | Unit and integration tests                                        |
+| `npm run build`                 | TypeScript and production bundle                                  |
+| `npm run test:e2e`              | User-facing flows                                                 |
 
 `content:validate` composes existing validators — it does not duplicate them. Failures should name the **file, ID, or reference** when possible.
 
@@ -43,11 +43,11 @@ On every PR to `main`, CI runs:
 
 ## Contribution risk levels
 
-| Risk | Examples | Expected process |
-|------|----------|------------------|
-| Low | Typo, translation fix, metadata date update | Direct PR |
-| Medium | New resource, pathway improvement, graph tweak | PR + checklist review |
-| High | New canonical pathway | Proposal issue → discussion → PR |
+| Risk   | Examples                                       | Expected process                 |
+| ------ | ---------------------------------------------- | -------------------------------- |
+| Low    | Typo, translation fix, metadata date update    | Direct PR                        |
+| Medium | New resource, pathway improvement, graph tweak | PR + checklist review            |
+| High   | New canonical pathway                          | Proposal issue → discussion → PR |
 
 ## Review ownership
 

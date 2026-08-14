@@ -12,7 +12,8 @@ export function ThemeToggle() {
       const preference = getStoredTheme();
       const isDark =
         preference === "dark" ||
-        (preference === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        (preference === "system" &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches);
       setResolvedTheme(isDark ? "dark" : "light");
     };
 

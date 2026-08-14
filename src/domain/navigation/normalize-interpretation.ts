@@ -17,7 +17,9 @@ export function resolveDirectionIdForInterpretation(
   return null;
 }
 
-export function normalizeInterpretation(result: InterpretationResult): NormalizedInterpretation {
+export function normalizeInterpretation(
+  result: InterpretationResult,
+): NormalizedInterpretation {
   const intentId = result.intentId;
   const directionId = resolveDirectionIdForInterpretation(result) ?? undefined;
 

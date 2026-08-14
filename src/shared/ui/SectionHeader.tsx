@@ -21,7 +21,8 @@ export function SectionHeader({
   wide = false,
   size = "default",
 }: SectionHeaderProps) {
-  const alignClass = align === "center" ? "mx-auto text-center" : wide ? "max-w-4xl" : "max-w-3xl";
+  const alignClass =
+    align === "center" ? "mx-auto text-center" : wide ? "max-w-4xl" : "max-w-3xl";
   const Heading = headingLevel;
   const titleClass =
     size === "large"

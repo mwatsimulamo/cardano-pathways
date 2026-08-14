@@ -7,7 +7,11 @@ interface PathwayStepNavProps {
   pathwaySlug: string;
 }
 
-export function PathwayStepNav({ steps, currentStepId, pathwaySlug }: PathwayStepNavProps) {
+export function PathwayStepNav({
+  steps,
+  currentStepId,
+  pathwaySlug,
+}: PathwayStepNavProps) {
   const currentIndex = steps.findIndex((step) => step.id === currentStepId);
 
   return (
@@ -23,7 +27,9 @@ export function PathwayStepNav({ steps, currentStepId, pathwaySlug }: PathwaySte
                 to={`/pathways/${pathwaySlug}/${step.id}`}
                 aria-current={isActive ? "step" : undefined}
                 className={`flex items-start gap-3 rounded-[var(--radius-md)] px-2 py-2 no-underline ${
-                  isActive ? "bg-[var(--color-brand-soft)]" : "hover:bg-[var(--color-paper)]"
+                  isActive
+                    ? "bg-[var(--color-brand-soft)]"
+                    : "hover:bg-[var(--color-paper)]"
                 }`}
               >
                 <span
@@ -40,7 +46,9 @@ export function PathwayStepNav({ steps, currentStepId, pathwaySlug }: PathwaySte
                 </span>
                 <span
                   className={`type-support pt-0.5 ${
-                    isActive ? "font-bold text-[var(--color-brand)]" : "text-[var(--color-text-primary)]"
+                    isActive
+                      ? "font-bold text-[var(--color-brand)]"
+                      : "text-[var(--color-text-primary)]"
                   }`}
                 >
                   {step.title}

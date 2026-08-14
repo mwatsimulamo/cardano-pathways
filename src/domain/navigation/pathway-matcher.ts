@@ -17,7 +17,8 @@ export interface RecommendInput {
 }
 
 function emptyRecommendation(
-  partial: Partial<PathwayRecommendation> & Pick<PathwayRecommendation, "status" | "reasonKey">,
+  partial: Partial<PathwayRecommendation> &
+    Pick<PathwayRecommendation, "status" | "reasonKey">,
 ): PathwayRecommendation {
   return {
     matchedIntentId: null,
@@ -38,7 +39,11 @@ function canRecommendPathway(
   if (pathwayId === foundationId) return true;
   if (userContext?.completedFoundation === true) return true;
   const familiarity = userContext?.familiarity;
-  if (familiarity === "basic" || familiarity === "user" || familiarity === "contributor") {
+  if (
+    familiarity === "basic" ||
+    familiarity === "user" ||
+    familiarity === "contributor"
+  ) {
     return true;
   }
   return false;
@@ -94,7 +99,9 @@ function buildCandidatePathwayIds(input: {
   }
 
   if (directionId) {
-    candidates.push(...contentRepository.resolveDirectionPathwayIds(directionId, roleId ?? undefined));
+    candidates.push(
+      ...contentRepository.resolveDirectionPathwayIds(directionId, roleId ?? undefined),
+    );
   }
 
   return uniqueOrdered(candidates.filter((id) => publishedIds.has(id)));
@@ -170,10 +177,15 @@ function pickPathwayFromCandidates(
 }
 
 export class PathwayMatcher {
-  recommend({ locale, matchedIntent, userContext }: RecommendInput): PathwayRecommendation {
+  recommend({
+    locale,
+    matchedIntent,
+    userContext,
+  }: RecommendInput): PathwayRecommendation {
     const foundationId = contentRepository.getFoundationPathwayId();
     const completedFoundation = userContext?.completedFoundation ?? false;
-    const intentId = matchedIntent?.intentId ?? userContext?.achievementIntentId ?? null;
+    const intentId =
+      matchedIntent?.intentId ?? userContext?.achievementIntentId ?? null;
     const roleId = userContext?.roleId ?? null;
     const devExperience = userContext?.devExperience;
     const matchLevel = matchedIntent?.confidence ?? "medium";
@@ -208,7 +220,12 @@ export class PathwayMatcher {
         foundationId,
       );
       if (directPathwayId) {
-        return resolvePathwayRecommendation(directPathwayId, locale, userContext, baseContext);
+        return resolvePathwayRecommendation(
+          directPathwayId,
+          locale,
+          userContext,
+          baseContext,
+        );
       }
 
       const mappedDirection = contentRepository.resolveDirectionIdForIntent(intentId);
@@ -219,7 +236,10 @@ export class PathwayMatcher {
         const intentMapping = contentRepository
           .getIntentPathwayMap()
           .find((entry) => entry.intentId === intentId);
-        if (intentMapping?.fallbackPathwayId && publishedIds.has(intentMapping.fallbackPathwayId)) {
+        if (
+          intentMapping?.fallbackPathwayId &&
+          publishedIds.has(intentMapping.fallbackPathwayId)
+        ) {
           const reasonKeys = contentRepository.getGuidedFinderDefinition().reasonKeys;
           return emptyRecommendation({
             ...baseContext,
@@ -302,7 +322,12 @@ export class PathwayMatcher {
         foundationId,
       );
       if (directPathwayId) {
-        return resolvePathwayRecommendation(directPathwayId, locale, userContext, baseContext);
+        return resolvePathwayRecommendation(
+          directPathwayId,
+          locale,
+          userContext,
+          baseContext,
+        );
       }
     }
 
@@ -317,7 +342,11 @@ export class PathwayMatcher {
     const reasonKeys = contentRepository.getGuidedFinderDefinition().reasonKeys;
     const intentReason = reasonKeys[intentId];
     let reasonKey = intentReason?.default ?? "direction_pending";
-    if (intentId === "understand" && userContext?.familiarity === "new" && intentReason?.new) {
+    if (
+      intentId === "understand" &&
+      userContext?.familiarity === "new" &&
+      intentReason?.new
+    ) {
       reasonKey = intentReason.new;
     }
 
@@ -329,7 +358,10 @@ export class PathwayMatcher {
       const intentMapping = contentRepository
         .getIntentPathwayMap()
         .find((entry) => entry.intentId === intentId);
-      if (intentMapping?.fallbackPathwayId && publishedIds.has(intentMapping.fallbackPathwayId)) {
+      if (
+        intentMapping?.fallbackPathwayId &&
+        publishedIds.has(intentMapping.fallbackPathwayId)
+      ) {
         return emptyRecommendation({
           ...baseContext,
           pathwayId: null,
@@ -349,7 +381,9 @@ export class PathwayMatcher {
 }
 
 function intentMappingHasPathway(intentId: string, publishedIds: Set<string>): boolean {
-  const mapping = contentRepository.getIntentPathwayMap().find((entry) => entry.intentId === intentId);
+  const mapping = contentRepository
+    .getIntentPathwayMap()
+    .find((entry) => entry.intentId === intentId);
   return mapping?.pathwayIds.some((id) => publishedIds.has(id)) ?? false;
 }
 

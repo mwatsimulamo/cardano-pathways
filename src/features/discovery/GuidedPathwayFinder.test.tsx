@@ -23,7 +23,12 @@ describe("GuidedPathwayFinder", () => {
     const onComplete = vi.fn();
     render(
       <I18nextProvider i18n={i18n}>
-        <GuidedPathwayFinder open locale="en" onClose={() => {}} onComplete={onComplete} />
+        <GuidedPathwayFinder
+          open
+          locale="en"
+          onClose={() => {}}
+          onComplete={onComplete}
+        />
       </I18nextProvider>,
     );
     fireEvent.click(screen.getByLabelText(/new to cardano/i));

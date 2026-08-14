@@ -16,7 +16,10 @@ export function FooterSubscribeOverlap() {
           <div className="footer-subscribe-card">
             <div className="footer-subscribe-layout px-6 py-6 sm:px-8 sm:py-7">
               <div className="footer-subscribe-copy min-w-0">
-                <h2 id="footer-subscribe-heading" className="footer-subscribe-heading text-white">
+                <h2
+                  id="footer-subscribe-heading"
+                  className="footer-subscribe-heading text-white"
+                >
                   {t("footer.stayInLoop")}
                 </h2>
                 <p className="footer-subscribe-description mt-4 text-white/75">
@@ -33,7 +36,11 @@ export function FooterSubscribeOverlap() {
                     aria-label={t("footer.newsletterPlaceholder")}
                     className="footer-subscribe-input rounded-full sm:rounded-none sm:rounded-l-full"
                   />
-                  <button type="button" disabled className="footer-subscribe-btn shrink-0 cursor-default">
+                  <button
+                    type="button"
+                    disabled
+                    className="footer-subscribe-btn shrink-0 cursor-default"
+                  >
                     {t("footer.subscribe")}
                   </button>
                 </div>

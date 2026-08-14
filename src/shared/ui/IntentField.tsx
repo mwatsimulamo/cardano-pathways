@@ -6,8 +6,6 @@ import { useTranslation } from "react-i18next";
 
 import { NATURAL_LANGUAGE_INPUT_MAX_LENGTH } from "../../../content/schemas/interpretation";
 
-
-
 interface IntentFieldProps {
   value: string;
   onChange: (value: string) => void;
@@ -18,8 +16,6 @@ interface IntentFieldProps {
   showProminentSubmit?: boolean;
 }
 
-
-
 export function IntentField({
   value,
   onChange,
@@ -29,40 +25,25 @@ export function IntentField({
   disabled = false,
   showProminentSubmit = false,
 }: IntentFieldProps) {
-
   const { t } = useTranslation();
 
   const statusId = useId();
 
-
-
   const handleSubmit = (event: FormEvent) => {
-
     event.preventDefault();
 
     if (disabled || interpreting) return;
 
     onSubmit();
-
   };
-
-
 
   const handleChange = (next: string) => {
-
     onChange(next.slice(0, NATURAL_LANGUAGE_INPUT_MAX_LENGTH));
-
   };
 
-
-
   const statusMessage = interpreting
-
     ? t("discovery.interpreting")
-
     : (resultSummary ?? t("discovery.intentHint"));
-
-
 
   return (
     <form className="relative" onSubmit={handleSubmit}>
@@ -96,7 +77,11 @@ export function IntentField({
         }
         aria-label={t("discovery.submitIntent")}
       >
-        {showProminentSubmit ? <ArrowRight size={18} aria-hidden="true" /> : t("discovery.submitIntent")}
+        {showProminentSubmit ? (
+          <ArrowRight size={18} aria-hidden="true" />
+        ) : (
+          t("discovery.submitIntent")
+        )}
       </button>
       <p id={statusId} className="sr-only" aria-live="polite">
         {statusMessage}
@@ -104,4 +89,3 @@ export function IntentField({
     </form>
   );
 }
-

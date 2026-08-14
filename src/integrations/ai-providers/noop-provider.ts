@@ -13,7 +13,10 @@ export class NoOpAIProvider implements AIProvider {
     return false;
   }
 
-  async enhanceNavigation(_input: string, base: NavigationResult): Promise<NavigationResult> {
+  async enhanceNavigation(
+    _input: string,
+    base: NavigationResult,
+  ): Promise<NavigationResult> {
     return base;
   }
 }

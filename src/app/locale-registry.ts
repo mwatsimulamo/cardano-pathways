@@ -31,14 +31,18 @@ export interface RegisteredLanguage {
 
 export const registeredLanguages: RegisteredLanguage[] = parsedLanguages.languages;
 
-export const registeredLocaleCodes = registeredLanguages.map((language) => language.code);
+export const registeredLocaleCodes = registeredLanguages.map(
+  (language) => language.code,
+);
 
 export function isRegisteredLocale(code: string): boolean {
   return registeredLocaleCodes.includes(code);
 }
 
 export function getLanguageLabel(code: string): string {
-  return registeredLanguages.find((language) => language.code === code)?.nativeLabel ?? code;
+  return (
+    registeredLanguages.find((language) => language.code === code)?.nativeLabel ?? code
+  );
 }
 
 export function resolveContentLocale(locale: string): string {

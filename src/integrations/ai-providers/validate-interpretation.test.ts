@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { interpretationResultSchema, createFallbackInterpretation } from "../../../content/schemas/interpretation";
+import {
+  interpretationResultSchema,
+  createFallbackInterpretation,
+} from "../../../content/schemas/interpretation";
 import { validateInterpretationResult } from "./validate-interpretation";
 
 describe("validateInterpretationResult", () => {

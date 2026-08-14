@@ -22,16 +22,26 @@ describe("PathwaysLibraryPage", () => {
   it("renders published pathways from the catalog", () => {
     renderPathwaysLibrary();
 
-    expect(screen.getByRole("heading", { level: 1, name: /find your pathway/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Explore Cardano, Explore pathway/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Stake ADA, Explore pathway/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 1, name: /find your pathway/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /Explore Cardano, Explore pathway/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /Stake ADA, Explore pathway/i }),
+    ).toBeInTheDocument();
   });
 
   it("applies direction filter from URL", () => {
     renderPathwaysLibrary("/pathways?direction=build");
 
-    expect(screen.getByRole("button", { name: /^build$/i, pressed: true })).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /Stake ADA, Explore pathway/i })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /^build$/i, pressed: true }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: /Stake ADA, Explore pathway/i }),
+    ).not.toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /Start building on Cardano, Explore pathway/i }),
     ).toBeInTheDocument();
@@ -40,9 +50,18 @@ describe("PathwaysLibraryPage", () => {
   it("shows ecosystem resources for a direction without pathways", () => {
     renderPathwaysLibrary("/pathways?direction=learn");
 
-    expect(screen.queryByRole("link", { name: /Explore pathway/i })).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: /learn/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 3, name: /recommended places to continue/i })).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: /Explore pathway/i }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: /learn/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 3,
+        name: /recommended places to continue/i,
+      }),
+    ).toBeInTheDocument();
   });
 
   it("updates the URL when a direction filter is selected", () => {
@@ -50,9 +69,13 @@ describe("PathwaysLibraryPage", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /^govern$/i }));
 
-    expect(screen.getByRole("button", { name: /^govern$/i, pressed: true })).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: /Get started with Cardano governance, Explore pathway/i }),
+      screen.getByRole("button", { name: /^govern$/i, pressed: true }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", {
+        name: /Get started with Cardano governance, Explore pathway/i,
+      }),
     ).toBeInTheDocument();
   });
 
@@ -62,8 +85,14 @@ describe("PathwaysLibraryPage", () => {
     fireEvent.change(screen.getByRole("searchbox", { name: /search pathways/i }), {
       target: { value: "zzzz-no-match" },
     });
-    expect(screen.getByRole("heading", { name: /no pathway matches this search yet/i })).toBeInTheDocument();
-    const emptySection = screen.getByRole("heading", { name: /no pathway matches this search yet/i }).closest("section");
-    expect(within(emptySection!).getByRole("link", { name: /use guided finder/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /no pathway matches this search yet/i }),
+    ).toBeInTheDocument();
+    const emptySection = screen
+      .getByRole("heading", { name: /no pathway matches this search yet/i })
+      .closest("section");
+    expect(
+      within(emptySection!).getByRole("link", { name: /use guided finder/i }),
+    ).toBeInTheDocument();
   });
 });

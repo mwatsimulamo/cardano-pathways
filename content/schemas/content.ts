@@ -46,7 +46,12 @@ export const catalogResourceSchema = z.object({
   ]),
 });
 
-export const devExperienceSchema = z.enum(["beginner", "web2", "blockchain", "cardano"]);
+export const devExperienceSchema = z.enum([
+  "beginner",
+  "web2",
+  "blockchain",
+  "cardano",
+]);
 
 export const catalogResourcesSchema = z.object({
   resources: z.array(catalogResourceSchema),
@@ -68,7 +73,9 @@ export const catalogPathwaySchema = z.object({
   prerequisites: z.array(z.string()).default([]),
   status: z.enum(["published", "draft", "archived"]).default("published"),
   lastReviewedAt: z.string(),
-  kind: z.enum(["foundation", "learning", "action", "specialization"]).default("learning"),
+  kind: z
+    .enum(["foundation", "learning", "action", "specialization"])
+    .default("learning"),
 });
 
 /** Step → catalog resource links (IDs only; canonical metadata lives in resources.yaml). */
@@ -249,11 +256,7 @@ export type DirectionResourceRoute = z.infer<typeof directionResourceRouteSchema
 export type CatalogDirection = z.infer<typeof catalogDirectionSchema>;
 export type MatchLevel = "high" | "medium" | "low" | "none";
 export type RecommendationStatus =
-  | "available"
-  | "intent_only"
-  | "unknown"
-  | "direction_route"
-  | "direction_pending";
+  "available" | "intent_only" | "unknown" | "direction_route" | "direction_pending";
 
 export interface MatchedIntent {
   intentId: string;

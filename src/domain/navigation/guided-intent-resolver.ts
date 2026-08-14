@@ -23,7 +23,8 @@ export function resolveGuidedAnswers(answers: GuidedAnswers): {
     achievementIntentId,
     devExperience: answers.devExperience,
     roleId,
-    directionId: contentRepository.resolveDirectionIdForIntent(achievementIntentId) ?? undefined,
+    directionId:
+      contentRepository.resolveDirectionIdForIntent(achievementIntentId) ?? undefined,
   };
 
   const matchedIntent: MatchedIntent = {
@@ -38,6 +39,9 @@ export function resolveContextualStepForAchievement(achievement: string | undefi
   if (!achievement) return undefined;
   const steps = contentRepository.getGuidedFinderDefinition().steps;
   return steps.find(
-    (step) => step.id === "contextual" && "when" in step && step.when.achievement === achievement,
+    (step) =>
+      step.id === "contextual" &&
+      "when" in step &&
+      step.when.achievement === achievement,
   );
 }

@@ -22,7 +22,9 @@ export function PathMiniTrack({
             {index > 0 && (
               <span
                 className={`h-0.5 ${compact ? "w-5" : "w-7"} ${
-                  isPast || isActive ? "bg-[var(--color-brand)]" : "bg-[var(--color-border)]"
+                  isPast || isActive
+                    ? "bg-[var(--color-brand)]"
+                    : "bg-[var(--color-border)]"
                 }`}
               />
             )}
@@ -43,7 +45,9 @@ export function PathMiniTrack({
         );
       })}
       {stepCount > 5 && (
-        <span className="ml-2 type-meta text-[var(--color-text-muted)]">+{stepCount - 5}</span>
+        <span className="ml-2 type-meta text-[var(--color-text-muted)]">
+          +{stepCount - 5}
+        </span>
       )}
     </div>
   );

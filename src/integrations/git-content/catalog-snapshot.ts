@@ -36,7 +36,9 @@ export interface CatalogSnapshot {
   directionPathwayMappings: z.infer<typeof catalogDirectionPathwaysSchema>["mappings"];
   pathwayOutcomes: z.infer<typeof catalogPathwayOutcomesSchema>["outcomes"];
   pathwayEntryRules: z.infer<typeof catalogPathwayEntryRulesSchema>["rules"];
-  pathwaySpecializations: z.infer<typeof catalogPathwaySpecializationsSchema>["choices"];
+  pathwaySpecializations: z.infer<
+    typeof catalogPathwaySpecializationsSchema
+  >["choices"];
   intentPathwayMappings: z.infer<typeof catalogIntentPathwaysSchema>["mappings"];
   intentDirectionMappings: z.infer<typeof catalogIntentDirectionSchema>["mappings"];
   roleOptions: z.infer<typeof catalogRoleOptionsSchema>;

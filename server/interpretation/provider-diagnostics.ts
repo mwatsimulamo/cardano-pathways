@@ -1,7 +1,5 @@
 export type ProviderDiagnosticEvent =
-  | "provider_request_started"
-  | "provider_request_succeeded"
-  | "provider_request_failed";
+  "provider_request_started" | "provider_request_succeeded" | "provider_request_failed";
 
 export interface ProviderDiagnosticPayload {
   provider: string;

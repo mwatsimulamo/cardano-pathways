@@ -207,7 +207,10 @@
     },
     "acceptableAnyOf": [
       { "needsClarification": { "questionId": "contributeRole" } },
-      { "intentId": "contribute", "needsClarification": { "questionId": "contributeRole" } }
+      {
+        "intentId": "contribute",
+        "needsClarification": { "questionId": "contributeRole" }
+      }
     ]
   },
   {

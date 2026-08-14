@@ -26,11 +26,18 @@ function aliasToInterpretation(
 export class HybridIntentInterpreter implements IntentInterpreter {
   constructor(private readonly mock = mockIntentInterpreter) {}
 
-  async interpret(input: string, locale: SupportedLocale): Promise<InterpretationResult> {
+  async interpret(
+    input: string,
+    locale: SupportedLocale,
+  ): Promise<InterpretationResult> {
     const mockResult = await this.mock.interpret(input, locale);
     const validatedMock = validateInterpretationResult(mockResult);
 
-    if (validatedMock && !validatedMock.ambiguous && hasActionableSignal(validatedMock)) {
+    if (
+      validatedMock &&
+      !validatedMock.ambiguous &&
+      hasActionableSignal(validatedMock)
+    ) {
       return validatedMock;
     }
 
@@ -57,12 +64,12 @@ export class HybridIntentInterpreter implements IntentInterpreter {
 function hasActionableSignal(result: InterpretationResult): boolean {
   return Boolean(
     result.intentId ||
-      result.directionId ||
-      result.roleId ||
-      result.devExperience ||
-      result.specializationTrack ||
-      result.nonCardano ||
-      result.needsClarification,
+    result.directionId ||
+    result.roleId ||
+    result.devExperience ||
+    result.specializationTrack ||
+    result.nonCardano ||
+    result.needsClarification,
   );
 }
 

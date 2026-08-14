@@ -10,7 +10,7 @@ Prefer an **ecosystem route** (`content/catalog/ecosystem/direction-resources.ya
 
 - The journey is mainly “read these official docs in order”
 - There is no distinct step-by-step learner journey
-- Example: *Build a Cardano dApp* remains a developer-portal curriculum route, not a full pathway
+- Example: _Build a Cardano dApp_ remains a developer-portal curriculum route, not a full pathway
 
 ## Before implementation — answer these questions
 
@@ -41,17 +41,17 @@ Merge
 
 ## Files to create or update
 
-| Area | Location |
-|------|----------|
-| Pathway catalog | `content/catalog/pathways/{pathway-id}.yaml` |
-| Steps | `content/catalog/steps/{pathway-id}/*.yaml` |
-| Step Markdown | `content/locales/{en,fr}/steps/{pathway-id}/*.md` |
-| Pathway metadata | `content/locales/{en,fr}/pathways/{pathway-id}.yaml` |
-| Direction / intent mapping | `direction-pathways.yaml`, `intent-pathways.yaml` |
-| Exit / next steps | `content/catalog/ecosystem/pathway-outcomes.yaml` |
-| Entry rules (specialization) | `pathway-entry-rules.yaml` |
-| In-pathway tracks | `pathway-specializations.yaml` |
-| Home goal (optional) | `content/catalog/goals.yaml` + locale goals |
+| Area                         | Location                                             |
+| ---------------------------- | ---------------------------------------------------- |
+| Pathway catalog              | `content/catalog/pathways/{pathway-id}.yaml`         |
+| Steps                        | `content/catalog/steps/{pathway-id}/*.yaml`          |
+| Step Markdown                | `content/locales/{en,fr}/steps/{pathway-id}/*.md`    |
+| Pathway metadata             | `content/locales/{en,fr}/pathways/{pathway-id}.yaml` |
+| Direction / intent mapping   | `direction-pathways.yaml`, `intent-pathways.yaml`    |
+| Exit / next steps            | `content/catalog/ecosystem/pathway-outcomes.yaml`    |
+| Entry rules (specialization) | `pathway-entry-rules.yaml`                           |
+| In-pathway tracks            | `pathway-specializations.yaml`                       |
+| Home goal (optional)         | `content/catalog/goals.yaml` + locale goals          |
 
 ## Catalog conventions
 
@@ -113,19 +113,19 @@ Fix errors using the message path and ID — e.g. `Pathway 'stake-ada' reference
 
 Before merge, reviewers should confirm:
 
-| Criterion | Question |
-|-----------|----------|
-| **Purpose** | Does the pathway solve a clear user objective? |
-| **Audience** | Is the target user clear? |
-| **Structure** | Are steps meaningfully ordered? |
-| **Action** | Does the user understand what to do at each step? |
-| **Resources** | Are resources relevant and verified? |
-| **Neutrality** | Is content educational, not promotional? |
-| **Outcome** | Is `expectedOutcome` / pathway outcome meaningful? |
-| **Next step** | Does the pathway avoid a dead end? |
-| **Duplication** | Does an existing pathway already cover this? |
-| **Localization** | Are EN and FR complete? |
-| **Graph** | Are relationships valid? |
+| Criterion        | Question                                           |
+| ---------------- | -------------------------------------------------- |
+| **Purpose**      | Does the pathway solve a clear user objective?     |
+| **Audience**     | Is the target user clear?                          |
+| **Structure**    | Are steps meaningfully ordered?                    |
+| **Action**       | Does the user understand what to do at each step?  |
+| **Resources**    | Are resources relevant and verified?               |
+| **Neutrality**   | Is content educational, not promotional?           |
+| **Outcome**      | Is `expectedOutcome` / pathway outcome meaningful? |
+| **Next step**    | Does the pathway avoid a dead end?                 |
+| **Duplication**  | Does an existing pathway already cover this?       |
+| **Localization** | Are EN and FR complete?                            |
+| **Graph**        | Are relationships valid?                           |
 
 If major criteria fail, do not publish yet.
 

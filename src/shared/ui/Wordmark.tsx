@@ -10,16 +10,12 @@ interface WordmarkProps {
 export function Wordmark({ className = "", inverted = false }: WordmarkProps) {
   const { t } = useTranslation();
 
-  const titleClass = inverted
-    ? "text-white"
-    : "text-[var(--color-text-primary)]";
+  const titleClass = inverted ? "text-white" : "text-[var(--color-text-primary)]";
 
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
       <BrandLogoSlot size={36} />
-      <span
-        className={`${inverted ? "type-label" : "wordmark-text"} ${titleClass}`}
-      >
+      <span className={`${inverted ? "type-label" : "wordmark-text"} ${titleClass}`}>
         {t("site.wordmark")}
       </span>
     </span>

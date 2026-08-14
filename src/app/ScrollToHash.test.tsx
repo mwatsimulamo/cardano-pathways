@@ -14,7 +14,11 @@ describe("ScrollToHash", () => {
     Object.defineProperty(window, "matchMedia", {
       configurable: true,
       writable: true,
-      value: vi.fn().mockImplementation(() => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
+      value: vi.fn().mockImplementation(() => ({
+        matches: false,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      })),
     });
   });
 
@@ -40,7 +44,11 @@ describe("ScrollToHash", () => {
       configurable: true,
       value: () => ({ top: 240 }),
     });
-    Object.defineProperty(window, "scrollY", { configurable: true, value: 1200, writable: true });
+    Object.defineProperty(window, "scrollY", {
+      configurable: true,
+      value: 1200,
+      writable: true,
+    });
     target.focus = vi.fn();
 
     render(

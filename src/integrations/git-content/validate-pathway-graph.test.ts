@@ -3,7 +3,10 @@ import { validatePathwayGraph } from "./validate-pathway-graph";
 import type { CatalogPathway, PathwayOutcome } from "../../../content/schemas/content";
 import type { PathwaySpecializationChoice } from "./pathway-specialization-types";
 
-const publishedPathway = (id: string, prerequisites: string[] = []): CatalogPathway => ({
+const publishedPathway = (
+  id: string,
+  prerequisites: string[] = [],
+): CatalogPathway => ({
   id,
   slug: id,
   goalIds: [],
@@ -22,7 +25,11 @@ describe("validatePathwayGraph", () => {
       publishedPathway("child", ["parent"]),
     ];
     const outcomes: PathwayOutcome[] = [
-      { pathwayId: "parent", suggestedPathwayIds: ["child"], suggestedDirectionIds: [] },
+      {
+        pathwayId: "parent",
+        suggestedPathwayIds: ["child"],
+        suggestedDirectionIds: [],
+      },
       { pathwayId: "child", suggestedPathwayIds: [], suggestedDirectionIds: [] },
     ];
     const choices: PathwaySpecializationChoice[] = [
@@ -38,7 +45,9 @@ describe("validatePathwayGraph", () => {
 
   it("rejects unknown prerequisite references", () => {
     const pathways = [publishedPathway("child", ["missing"])];
-    expect(() => validatePathwayGraph(pathways, [], [])).toThrow(/unknown prerequisite/);
+    expect(() => validatePathwayGraph(pathways, [], [])).toThrow(
+      /unknown prerequisite/,
+    );
   });
 
   it("rejects circular outcome suggestions", () => {

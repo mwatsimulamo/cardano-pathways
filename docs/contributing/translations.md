@@ -26,15 +26,15 @@ English (`en`) is the source locale. If a translation key or file is missing, th
 
 ## What to translate
 
-| Content | Location |
-|---------|----------|
-| UI strings | `content/locales/{lang}/ui.json` |
-| Goal labels | `content/locales/{lang}/goals.yaml` |
-| Pathway titles/descriptions | `content/locales/{lang}/pathways/*.yaml` |
-| Step content | `content/locales/{lang}/steps/**/*.md` |
-| Resource titles/descriptions | `content/locales/{lang}/resources.yaml` |
-| Ecosystem labels | `content/locales/{lang}/ecosystem/*.yaml` |
-| Discovery copy | `content/locales/{lang}/discovery/*.yaml` |
+| Content                      | Location                                  |
+| ---------------------------- | ----------------------------------------- |
+| UI strings                   | `content/locales/{lang}/ui.json`          |
+| Goal labels                  | `content/locales/{lang}/goals.yaml`       |
+| Pathway titles/descriptions  | `content/locales/{lang}/pathways/*.yaml`  |
+| Step content                 | `content/locales/{lang}/steps/**/*.md`    |
+| Resource titles/descriptions | `content/locales/{lang}/resources.yaml`   |
+| Ecosystem labels             | `content/locales/{lang}/ecosystem/*.yaml` |
+| Discovery copy               | `content/locales/{lang}/discovery/*.yaml` |
 
 ## Translation principle
 

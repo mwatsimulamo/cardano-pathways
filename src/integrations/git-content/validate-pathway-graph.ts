@@ -8,7 +8,9 @@ export function validatePathwayGraph(
   outcomes: PathwayOutcome[],
   specializationChoices: PathwaySpecializationChoice[],
 ): void {
-  const publishedIds = new Set(pathways.filter((p) => p.status === "published").map((p) => p.id));
+  const publishedIds = new Set(
+    pathways.filter((p) => p.status === "published").map((p) => p.id),
+  );
   const allIds = new Set(pathways.map((p) => p.id));
 
   for (const pathway of pathways) {
@@ -23,7 +25,9 @@ export function validatePathwayGraph(
 
   for (const outcome of outcomes) {
     if (!publishedIds.has(outcome.pathwayId)) {
-      throw new Error(`Pathway outcome references unknown pathway "${outcome.pathwayId}"`);
+      throw new Error(
+        `Pathway outcome references unknown pathway "${outcome.pathwayId}"`,
+      );
     }
     for (const pathwayId of outcome.suggestedPathwayIds) {
       if (!publishedIds.has(pathwayId)) {

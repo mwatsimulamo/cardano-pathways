@@ -1,4 +1,8 @@
-import type { MatchLevel, MatchedIntent, SupportedLocale } from "../../../content/schemas/content";
+import type {
+  MatchLevel,
+  MatchedIntent,
+  SupportedLocale,
+} from "../../../content/schemas/content";
 import { contentRepository } from "@/integrations/git-content/loader";
 
 export function normalizeIntentInput(input: string): string {

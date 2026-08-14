@@ -43,8 +43,12 @@ export function GoalDirectionCard({
       >
         <Icon size={20} />
       </span>
-      <span className="type-item-title block text-[var(--color-text-primary)]">{title}</span>
-      <span className="type-support block flex-1 text-[var(--color-text-secondary)]">{description}</span>
+      <span className="type-item-title block text-[var(--color-text-primary)]">
+        {title}
+      </span>
+      <span className="type-support block flex-1 text-[var(--color-text-secondary)]">
+        {description}
+      </span>
       <span className="flex items-center justify-between gap-2 pt-1">
         <span className="type-meta text-[var(--color-text-muted)]">{stepsLabel}</span>
         <ArrowRight

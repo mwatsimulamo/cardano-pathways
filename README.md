@@ -6,7 +6,7 @@ This is an independent community project. It is not an official Cardano Foundati
 
 ## What it does today
 
-- **Foundation pathway** — *Explore Cardano*: stepped introduction with trusted external resources per step.
+- **Foundation pathway** — _Explore Cardano_: stepped introduction with trusted external resources per step.
 - **Discovery** — free-text intent matching, guided orientation (familiarity, achievement, contextual roles), and a single recommendation engine (`PathwayMatcher`).
 - **Ecosystem directions** — eight participation areas (learn, use, build, govern, create, run, contribute, connect) with ordered resource routes or honest pending states when content is not yet reviewed.
 - **Localization** — English and French via `content/locales/`; UI strings and editorial content are separated from catalog IDs.
@@ -15,17 +15,17 @@ Official Cardano sites (documentation, developer portal, GovTool, forum, and sim
 
 ## Tech stack
 
-| Area | Choice |
-|------|--------|
-| Runtime | Node.js 22 (CI); ES modules |
-| UI | React 19, React Router 7 |
-| Build | Vite 6, TypeScript 5.8 |
-| Styling | Tailwind CSS 4 (`@tailwindcss/vite`) |
-| i18n | i18next, react-i18next |
-| Content parsing | YAML (`yaml`), Zod schemas in `content/schemas/content.ts` |
-| Unit / component tests | Vitest 3, Testing Library, jsdom |
-| E2E | Playwright (Chromium in CI) |
-| Lint / format | ESLint 9 (flat config), Prettier |
+| Area                   | Choice                                                     |
+| ---------------------- | ---------------------------------------------------------- |
+| Runtime                | Node.js 22 (CI); ES modules                                |
+| UI                     | React 19, React Router 7                                   |
+| Build                  | Vite 6, TypeScript 5.8                                     |
+| Styling                | Tailwind CSS 4 (`@tailwindcss/vite`)                       |
+| i18n                   | i18next, react-i18next                                     |
+| Content parsing        | YAML (`yaml`), Zod schemas in `content/schemas/content.ts` |
+| Unit / component tests | Vitest 3, Testing Library, jsdom                           |
+| E2E                    | Playwright (Chromium in CI)                                |
+| Lint / format          | ESLint 9 (flat config), Prettier                           |
 
 There is no backend in this repository: the production build is a static SPA. Content is bundled at build time through Vite `import.meta.glob` loaders in `src/integrations/git-content/`.
 
@@ -53,14 +53,14 @@ Recommendation order for a direction: published pathway (if mapped) then ordered
 
 ## Content model (short)
 
-| Concept | Role |
-|---------|------|
-| Goal | Entry on the home page |
-| Intent | Normalized objective from search or guided answers |
-| Direction | Area of ecosystem participation (not a pathway) |
-| Role | Session context (e.g. contribute role), not a user profile |
-| Pathway | Sequenced steps with actions and optional step resources |
-| Resource | External URL with `publisher`, `publisherType`, `reviewStatus`, `lastReviewedAt` |
+| Concept   | Role                                                                             |
+| --------- | -------------------------------------------------------------------------------- |
+| Goal      | Entry on the home page                                                           |
+| Intent    | Normalized objective from search or guided answers                               |
+| Direction | Area of ecosystem participation (not a pathway)                                  |
+| Role      | Session context (e.g. contribute role), not a user profile                       |
+| Pathway   | Sequenced steps with actions and optional step resources                         |
+| Resource  | External URL with `publisher`, `publisherType`, `reviewStatus`, `lastReviewedAt` |
 
 Catalog files under `content/catalog/ecosystem/` define directions, intent-to-direction maps, direction-to-pathway (0..n), and direction-to-resource routes (optional `roleId`, optional `devExperience` for build context).
 
@@ -89,20 +89,20 @@ npm run preview
 
 ## Scripts
 
-| Command | Purpose |
-|---------|---------|
-| `npm run dev` | Vite dev server |
-| `npm run build` | i18n status, `tsc -b`, production bundle |
-| `npm run preview` | Serve `dist/` locally |
-| `npm run test` | Vitest (single run) |
-| `npm run test:watch` | Vitest watch mode |
-| `npm run test:e2e` | Playwright (`--workers=1` if memory is tight) |
-| `npm run lint` | ESLint |
-| `npm run format` / `format:check` | Prettier |
-| `npm run i18n:status` | Writes `content/_meta/translation-status.yaml` |
-| `npm run content:validate` | Deterministic catalog validation (schemas, references, graph) |
-| `npm run content:status` | Informational content report (counts, review status, stale resources) |
-| `npm run content:check-links` | Optional external URL check (network-dependent, not CI-blocking) |
+| Command                           | Purpose                                                               |
+| --------------------------------- | --------------------------------------------------------------------- |
+| `npm run dev`                     | Vite dev server                                                       |
+| `npm run build`                   | i18n status, `tsc -b`, production bundle                              |
+| `npm run preview`                 | Serve `dist/` locally                                                 |
+| `npm run test`                    | Vitest (single run)                                                   |
+| `npm run test:watch`              | Vitest watch mode                                                     |
+| `npm run test:e2e`                | Playwright (`--workers=1` if memory is tight)                         |
+| `npm run lint`                    | ESLint                                                                |
+| `npm run format` / `format:check` | Prettier                                                              |
+| `npm run i18n:status`             | Writes `content/_meta/translation-status.yaml`                        |
+| `npm run content:validate`        | Deterministic catalog validation (schemas, references, graph)         |
+| `npm run content:status`          | Informational content report (counts, review status, stale resources) |
+| `npm run content:check-links`     | Optional external URL check (network-dependent, not CI-blocking)      |
 
 CI on `main` (`.github/workflows/ci.yml`) runs i18n status, **content validation**, lint, format check, unit tests, build, and E2E.
 

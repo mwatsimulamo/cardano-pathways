@@ -36,10 +36,20 @@ export const contributionAreaLinks: Record<
   },
 };
 
-export const HOW_TO_CONTRIBUTE_STEP_IDS = ["choose", "guide", "submit", "review"] as const;
+export const HOW_TO_CONTRIBUTE_STEP_IDS = [
+  "choose",
+  "guide",
+  "submit",
+  "review",
+] as const;
 
 export type HowToContributeStepId = (typeof HOW_TO_CONTRIBUTE_STEP_IDS)[number];
 
-export const CONTRIBUTION_BENEFIT_IDS = ["impact", "experience", "history", "recognition"] as const;
+export const CONTRIBUTION_BENEFIT_IDS = [
+  "impact",
+  "experience",
+  "history",
+  "recognition",
+] as const;
 
 export type ContributionBenefitId = (typeof CONTRIBUTION_BENEFIT_IDS)[number];

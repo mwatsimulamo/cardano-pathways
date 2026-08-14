@@ -9,7 +9,8 @@ export function Header() {
   const location = useLocation();
   const isHome = location.pathname === "/";
   const isPathwaysLibrary = location.pathname === "/pathways";
-  const isPathwayDetail = location.pathname.startsWith("/pathways/") && !isPathwaysLibrary;
+  const isPathwayDetail =
+    location.pathname.startsWith("/pathways/") && !isPathwaysLibrary;
   const isFaq = location.pathname === "/faq";
   const isContribute = location.pathname === "/contribute";
 
@@ -28,7 +29,11 @@ export function Header() {
           aria-label="Main navigation"
           className="col-span-2 flex flex-wrap items-center justify-start gap-5 sm:col-span-1 sm:justify-center sm:gap-7"
         >
-          <Link to="/" aria-current={isHome ? "page" : undefined} className={navLinkClass(isHome)}>
+          <Link
+            to="/"
+            aria-current={isHome ? "page" : undefined}
+            className={navLinkClass(isHome)}
+          >
             {t("nav.home")}
           </Link>
           <Link

@@ -34,16 +34,16 @@ Not every contribution needs the same ceremony. Typo fixes and translation corre
 
 ## What can I contribute?
 
-| Type | Difficulty | Start here |
-|------|------------|------------|
-| Fix content (typo, outdated copy) | Low | Edit locale Markdown/YAML, open PR |
-| Improve a translation | Low | [translations.md](docs/contributing/translations.md) |
-| Add or update a resource | Medium | [resources.md](docs/contributing/resources.md) |
-| Improve an existing pathway | Medium | [pathways.md](docs/contributing/pathways.md) |
-| Propose a new pathway | High | Issue first, then [pathways.md](docs/contributing/pathways.md) |
-| Navigation / graph relationship | Medium | [pathways.md](docs/contributing/pathways.md) |
-| Report outdated or broken content | Low | [Outdated content issue](https://github.com/mwatsimulamo/cardano-pathways/issues/new?template=outdated-content.yml) |
-| Code / architecture | Medium | See **Code contributions** below |
+| Type                              | Difficulty | Start here                                                                                                          |
+| --------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------- |
+| Fix content (typo, outdated copy) | Low        | Edit locale Markdown/YAML, open PR                                                                                  |
+| Improve a translation             | Low        | [translations.md](docs/contributing/translations.md)                                                                |
+| Add or update a resource          | Medium     | [resources.md](docs/contributing/resources.md)                                                                      |
+| Improve an existing pathway       | Medium     | [pathways.md](docs/contributing/pathways.md)                                                                        |
+| Propose a new pathway             | High       | Issue first, then [pathways.md](docs/contributing/pathways.md)                                                      |
+| Navigation / graph relationship   | Medium     | [pathways.md](docs/contributing/pathways.md)                                                                        |
+| Report outdated or broken content | Low        | [Outdated content issue](https://github.com/mwatsimulamo/cardano-pathways/issues/new?template=outdated-content.yml) |
+| Code / architecture               | Medium     | See **Code contributions** below                                                                                    |
 
 ## Focused guides
 
@@ -69,12 +69,12 @@ Adding content normally **does not require React changes**. Work in `content/cat
 
 ## Validate your changes
 
-| Command | Purpose |
-|---------|---------|
-| `npm run content:validate` | **Required before PR** — schemas, IDs, references, graph, locales (CI-blocking) |
-| `npm run content:status` | Informational report — pathway counts, review status, stale resources, locale completeness |
-| `npm run i18n:status` | Translation file parity (also runs in CI and build) |
-| `npm run content:check-links` | Optional network check — external URL availability (not CI-blocking) |
+| Command                       | Purpose                                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------ |
+| `npm run content:validate`    | **Required before PR** — schemas, IDs, references, graph, locales (CI-blocking)            |
+| `npm run content:status`      | Informational report — pathway counts, review status, stale resources, locale completeness |
+| `npm run i18n:status`         | Translation file parity (also runs in CI and build)                                        |
+| `npm run content:check-links` | Optional network check — external URL availability (not CI-blocking)                       |
 
 **Structural validation** (deterministic, CI-blocking) is separate from **external availability checks** (network-dependent, informational). A temporarily unreachable site does not invalidate catalog structure.
 

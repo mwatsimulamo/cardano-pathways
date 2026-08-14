@@ -4,7 +4,9 @@ import { resolveDirectionIdForInterpretation } from "./normalize-interpretation"
 /**
  * Catalog-driven rules: if routing materially depends on a missing field, ask one guided-finder question.
  */
-export function detectClarificationNeeded(result: InterpretationResult): InterpretationResult {
+export function detectClarificationNeeded(
+  result: InterpretationResult,
+): InterpretationResult {
   if (result.nonCardano || result.ambiguous || result.needsClarification) {
     return result;
   }
@@ -38,10 +40,7 @@ export function detectClarificationNeeded(result: InterpretationResult): Interpr
     };
   }
 
-  if (
-    (intentId === "contribute" || directionId === "contribute") &&
-    !result.roleId
-  ) {
+  if ((intentId === "contribute" || directionId === "contribute") && !result.roleId) {
     return {
       ...result,
       needsClarification: { questionId: "contributeRole" },

@@ -9,8 +9,12 @@ describe("content governance review lifecycle", () => {
   it("marks resources older than the review window as potentially stale", () => {
     const reference = new Date("2026-08-13");
     const staleDate = "2024-01-01";
-    expect(monthsSinceReview(staleDate, reference)).toBeGreaterThan(REVIEW_STALE_AFTER_MONTHS);
-    expect(isResourcePotentiallyStale(staleDate, "verified-by-maintainers", reference)).toBe(true);
+    expect(monthsSinceReview(staleDate, reference)).toBeGreaterThan(
+      REVIEW_STALE_AFTER_MONTHS,
+    );
+    expect(
+      isResourcePotentiallyStale(staleDate, "verified-by-maintainers", reference),
+    ).toBe(true);
   });
 
   it("does not mark archived resources as stale", () => {
@@ -18,8 +22,12 @@ describe("content governance review lifecycle", () => {
   });
 
   it("does not mark recently reviewed resources as stale", () => {
-    expect(isResourcePotentiallyStale("2026-07-01", "verified-by-maintainers", new Date("2026-08-13"))).toBe(
-      false,
-    );
+    expect(
+      isResourcePotentiallyStale(
+        "2026-07-01",
+        "verified-by-maintainers",
+        new Date("2026-08-13"),
+      ),
+    ).toBe(false);
   });
 });

@@ -79,5 +79,7 @@ writeFileSync(join(META_DIR, "translation-status.yaml"), yamlLines.join("\n"), "
 console.log("Translation status written to content/_meta/translation-status.yaml");
 
 for (const [locale, status] of Object.entries(report)) {
-  console.log(`${locale}: ${status.complete.length} complete, ${status.missing.length} missing`);
+  console.log(
+    `${locale}: ${status.complete.length} complete, ${status.missing.length} missing`,
+  );
 }

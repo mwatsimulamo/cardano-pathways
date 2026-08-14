@@ -14,7 +14,12 @@ interface GuidedPathwayFinderProps {
 
 type FlowStep = "familiarity" | "achievement" | "contextual";
 
-export function GuidedPathwayFinder({ open, locale, onClose, onComplete }: GuidedPathwayFinderProps) {
+export function GuidedPathwayFinder({
+  open,
+  locale,
+  onClose,
+  onComplete,
+}: GuidedPathwayFinderProps) {
   const { t } = useTranslation();
   const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -22,7 +27,8 @@ export function GuidedPathwayFinder({ open, locale, onClose, onComplete }: Guide
 
   const definition = contentRepository.getGuidedFinderDefinition();
   const localeCopy = contentRepository.getGuidedFinderLocale(locale) ?? {};
-  const ecosystemContext = contentRepository.getEcosystemGuidedContext(locale)?.contextual ?? {};
+  const ecosystemContext =
+    contentRepository.getEcosystemGuidedContext(locale)?.contextual ?? {};
   const intentLabels = contentRepository.getDiscoveryIntentLabels(locale);
 
   const [stepIndex, setStepIndex] = useState(0);
@@ -35,7 +41,9 @@ export function GuidedPathwayFinder({ open, locale, onClose, onComplete }: Guide
     [achievement],
   );
   const contextualQuestionId =
-    contextualDef && "questionId" in contextualDef ? contextualDef.questionId : undefined;
+    contextualDef && "questionId" in contextualDef
+      ? contextualDef.questionId
+      : undefined;
 
   const steps: FlowStep[] = contextualDef
     ? ["familiarity", "achievement", "contextual"]
@@ -100,7 +108,8 @@ export function GuidedPathwayFinder({ open, locale, onClose, onComplete }: Guide
         contextualQuestionId === "devExperience"
           ? (contextualAnswer as GuidedAnswers["devExperience"])
           : undefined,
-      contributeRole: contextualQuestionId === "contributeRole" ? contextualAnswer : undefined,
+      contributeRole:
+        contextualQuestionId === "contributeRole" ? contextualAnswer : undefined,
     };
     onComplete(answers);
     handleClose();
@@ -142,19 +151,34 @@ export function GuidedPathwayFinder({ open, locale, onClose, onComplete }: Guide
       className="guided-finder-dialog w-[min(100%,28rem)] max-w-[calc(100vw-2rem)] rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)] p-0 shadow-lg backdrop:bg-black/40"
       onClose={handleClose}
     >
-      <form method="dialog" className="flex flex-col p-6" onSubmit={(e) => e.preventDefault()}>
+      <form
+        method="dialog"
+        className="flex flex-col p-6"
+        onSubmit={(e) => e.preventDefault()}
+      >
         <div className="flex items-start justify-between gap-4">
           <p className="type-support text-[var(--color-text-muted)]">
-            {t("discovery.guidedStepOf", { current: Math.min(stepIndex + 1, totalSteps), total: totalSteps })}
+            {t("discovery.guidedStepOf", {
+              current: Math.min(stepIndex + 1, totalSteps),
+              total: totalSteps,
+            })}
           </p>
-          <button ref={closeButtonRef} type="button" className="btn-secondary shrink-0" onClick={handleClose}>
+          <button
+            ref={closeButtonRef}
+            type="button"
+            className="btn-secondary shrink-0"
+            onClick={handleClose}
+          >
             {t("discovery.close")}
           </button>
         </div>
 
         {currentStep === "familiarity" && (
           <fieldset className="mt-6 border-0 p-0">
-            <legend id={titleId} className="type-body font-bold text-[var(--color-text-primary)]">
+            <legend
+              id={titleId}
+              className="type-body font-bold text-[var(--color-text-primary)]"
+            >
               {familiarityBlock.question}
             </legend>
             <div className="mt-4 flex flex-col gap-2">
@@ -170,7 +194,9 @@ export function GuidedPathwayFinder({ open, locale, onClose, onComplete }: Guide
                     checked={familiarity === optionId}
                     onChange={() => setFamiliarity(optionId)}
                   />
-                  <span className="type-body">{familiarityBlock.options[optionId]}</span>
+                  <span className="type-body">
+                    {familiarityBlock.options[optionId]}
+                  </span>
                 </label>
               ))}
             </div>
@@ -179,7 +205,10 @@ export function GuidedPathwayFinder({ open, locale, onClose, onComplete }: Guide
 
         {currentStep === "achievement" && (
           <fieldset className="mt-6 border-0 p-0">
-            <legend id={titleId} className="type-body font-bold text-[var(--color-text-primary)]">
+            <legend
+              id={titleId}
+              className="type-body font-bold text-[var(--color-text-primary)]"
+            >
               {achievementBlock.question}
             </legend>
             <div className="mt-4 flex flex-col gap-2">
@@ -195,7 +224,9 @@ export function GuidedPathwayFinder({ open, locale, onClose, onComplete }: Guide
                     checked={achievement === optionId}
                     onChange={() => setAchievement(optionId)}
                   />
-                  <span className="type-body">{intentLabels[optionId] ?? optionId}</span>
+                  <span className="type-body">
+                    {intentLabels[optionId] ?? optionId}
+                  </span>
                 </label>
               ))}
             </div>
@@ -204,7 +235,10 @@ export function GuidedPathwayFinder({ open, locale, onClose, onComplete }: Guide
 
         {currentStep === "contextual" && contextualCopy && (
           <fieldset className="mt-6 border-0 p-0">
-            <legend id={titleId} className="type-body font-bold text-[var(--color-text-primary)]">
+            <legend
+              id={titleId}
+              className="type-body font-bold text-[var(--color-text-primary)]"
+            >
               {contextualCopy.question}
             </legend>
             <div className="mt-4 flex flex-col gap-2">
@@ -243,7 +277,8 @@ export function GuidedPathwayFinder({ open, locale, onClose, onComplete }: Guide
             }
             onClick={goNext}
           >
-            {currentStep === "contextual" || (currentStep === "achievement" && !contextualDef)
+            {currentStep === "contextual" ||
+            (currentStep === "achievement" && !contextualDef)
               ? t("discovery.guidedFinish")
               : t("discovery.guidedContinue")}
           </button>

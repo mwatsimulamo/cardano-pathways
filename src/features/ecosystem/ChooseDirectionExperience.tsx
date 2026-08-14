@@ -3,7 +3,11 @@ import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { contentRepository } from "@/integrations/git-content/loader";
 import { pathwayMatcher } from "@/domain/navigation/pathway-matcher";
-import type { PathwayRecommendation, SupportedLocale, UserContext } from "../../../content/schemas/content";
+import type {
+  PathwayRecommendation,
+  SupportedLocale,
+  UserContext,
+} from "../../../content/schemas/content";
 import { StepResourceCard } from "@/shared/ui/StepResourceCard";
 
 interface ChooseDirectionExperienceProps {
@@ -54,12 +58,22 @@ export function ChooseDirectionExperience({
   );
 
   return (
-    <section aria-labelledby="choose-direction-heading" className="mt-10 border-t border-[var(--color-border)] pt-8">
-      <p className="type-meta uppercase tracking-[0.08em] text-[var(--color-brand)]">{heading.known}</p>
-      <h2 id="choose-direction-heading" className="type-item-title mt-2 text-[var(--color-text-primary)]">
+    <section
+      aria-labelledby="choose-direction-heading"
+      className="mt-10 border-t border-[var(--color-border)] pt-8"
+    >
+      <p className="type-meta uppercase tracking-[0.08em] text-[var(--color-brand)]">
+        {heading.known}
+      </p>
+      <h2
+        id="choose-direction-heading"
+        className="type-item-title mt-2 text-[var(--color-text-primary)]"
+      >
         {heading.where}
       </h2>
-      <p className="type-support mt-2 max-w-2xl text-[var(--color-text-secondary)]">{heading.hint}</p>
+      <p className="type-support mt-2 max-w-2xl text-[var(--color-text-secondary)]">
+        {heading.hint}
+      </p>
       <ul className="mt-6 grid gap-3 p-0 list-none sm:grid-cols-2">
         {directions.map((direction) => {
           const label = labels[direction.id];
@@ -97,7 +111,10 @@ interface DirectionOutcomePanelProps {
   locale: SupportedLocale;
 }
 
-export function DirectionOutcomePanel({ recommendation, locale }: DirectionOutcomePanelProps) {
+export function DirectionOutcomePanel({
+  recommendation,
+  locale,
+}: DirectionOutcomePanelProps) {
   const { t } = useTranslation();
   const copy = contentRepository.getEcosystemOutcomeCopy(locale);
   const reasonText =
@@ -109,9 +126,14 @@ export function DirectionOutcomePanel({ recommendation, locale }: DirectionOutco
     const pathway = contentRepository.getPathwayById(recommendation.pathwayId, locale);
     if (!pathway) return null;
     return (
-      <div className="mt-8 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)] p-6" role="status">
+      <div
+        className="mt-8 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)] p-6"
+        role="status"
+      >
         <p className="type-body text-[var(--color-text-secondary)]">{reasonText}</p>
-        <p className="type-body mt-2 font-bold text-[var(--color-text-primary)]">{pathway.title}</p>
+        <p className="type-body mt-2 font-bold text-[var(--color-text-primary)]">
+          {pathway.title}
+        </p>
         <Link
           to={pathwayHref(
             pathway.slug,
@@ -128,11 +150,19 @@ export function DirectionOutcomePanel({ recommendation, locale }: DirectionOutco
     );
   }
 
-  if (recommendation.status === "direction_route" && recommendation.ecosystemResourceIds.length > 0) {
-    const resources = contentRepository.getResourcesByIds(recommendation.ecosystemResourceIds, locale);
+  if (
+    recommendation.status === "direction_route" &&
+    recommendation.ecosystemResourceIds.length > 0
+  ) {
+    const resources = contentRepository.getResourcesByIds(
+      recommendation.ecosystemResourceIds,
+      locale,
+    );
     return (
       <div className="mt-8 space-y-4" role="status" aria-live="polite">
-        <h3 className="type-body font-bold text-[var(--color-text-primary)]">{t("direction.panelRouteTitle")}</h3>
+        <h3 className="type-body font-bold text-[var(--color-text-primary)]">
+          {t("direction.panelRouteTitle")}
+        </h3>
         <p className="type-body text-[var(--color-text-secondary)]">{reasonText}</p>
         <ul className="grid gap-4 p-0 list-none sm:grid-cols-2">
           {resources.map((resource) => (
@@ -146,8 +176,13 @@ export function DirectionOutcomePanel({ recommendation, locale }: DirectionOutco
   }
 
   return (
-    <div className="mt-8 rounded-xl border border-[var(--color-border)] bg-[var(--color-paper)] p-6" role="status">
-      <h3 className="type-body font-bold text-[var(--color-text-primary)]">{t("direction.panelPendingTitle")}</h3>
+    <div
+      className="mt-8 rounded-xl border border-[var(--color-border)] bg-[var(--color-paper)] p-6"
+      role="status"
+    >
+      <h3 className="type-body font-bold text-[var(--color-text-primary)]">
+        {t("direction.panelPendingTitle")}
+      </h3>
       <p className="type-body mt-2 text-[var(--color-text-secondary)]">{reasonText}</p>
     </div>
   );

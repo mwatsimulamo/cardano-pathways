@@ -14,7 +14,9 @@ export function validatePathwayOutcomes(
     seenPathwayIds.add(outcome.pathwayId);
 
     if (!publishedPathwayIds.has(outcome.pathwayId)) {
-      throw new Error(`Pathway outcome references unknown pathway "${outcome.pathwayId}"`);
+      throw new Error(
+        `Pathway outcome references unknown pathway "${outcome.pathwayId}"`,
+      );
     }
 
     for (const pathwayId of outcome.suggestedPathwayIds) {
