@@ -85,7 +85,7 @@ test("staking intent shows use direction resources without fake pathway", async 
   await expect(page.getByRole("link", { name: /start pathway/i })).toHaveCount(0);
 });
 
-test("contribute nav scrolls to contribution instructions", async ({ page }) => {
+test("contribute nav opens the contribute page", async ({ page }) => {
   await page.goto("/pathways/explore-cardano/what-is-cardano");
 
   await page
@@ -93,14 +93,15 @@ test("contribute nav scrolls to contribution instructions", async ({ page }) => 
     .getByRole("link", { name: /contribute/i })
     .click();
 
-  await expect(page).toHaveURL(/\/#contribute$/);
+  await expect(page).toHaveURL(/\/contribute$/);
   await expect(
     page.getByRole("heading", {
-      name: /help improve pathways, resources and translations/i,
+      level: 1,
+      name: /contribute to cardano pathways/i,
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: /learn how to contribute/i }),
+    page.getByRole("link", { name: /read the contribution guide/i }).first(),
   ).toHaveAttribute("href", /CONTRIBUTING\.md/);
 });
 
