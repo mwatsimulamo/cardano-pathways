@@ -1,0 +1,6 @@
+id: developer-landscape
+pathwayId: start-building-on-cardano
+resourceIds:
+  - cardano-org-developers
+  - devportal-curriculum
+nextStepId: how-cardano-differs

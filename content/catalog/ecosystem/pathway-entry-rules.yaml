@@ -1,0 +1,48 @@
+# Explicit conditions for when a pathway may be recommended (deterministic, ordered elsewhere).
+# Action pathways with always:true match when listed and canRecommendPathway passes.
+# Specializations require a matching anyOf clause.
+
+rules:
+  - pathwayId: stake-ada
+    anyOf:
+      - specializationTrack: stake
+      - intentId: staking
+        familiarityIn: [user, contributor]
+      - intentId: staking
+        completedFoundation: true
+
+  - pathwayId: get-started-with-ada
+    always: true
+
+  - pathwayId: smart-contract-development
+    anyOf:
+      - specializationTrack: smart-contracts
+      - devExperience: cardano
+      - devExperience: blockchain
+        specializationTrack: smart-contracts
+
+  - pathwayId: contribute-to-cardano-open-source
+    anyOf:
+      - specializationTrack: open-source
+      - roleIdIn: [developer, open-source-contributor]
+
+  - pathwayId: start-building-on-cardano
+    always: true
+
+  - pathwayId: delegate-governance-power
+    anyOf:
+      - roleId: governance-participant
+        familiarityIn: [user, contributor]
+      - specializationTrack: delegate
+      - intentId: governance
+        familiarityIn: [user, contributor]
+      - intentId: governance
+        completedFoundation: true
+
+  - pathwayId: get-started-with-cardano-governance
+    always: true
+
+  - pathwayId: create-content-for-cardano
+    anyOf:
+      - directionId: create
+      - roleId: content-creator

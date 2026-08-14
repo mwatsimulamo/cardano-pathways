@@ -1,0 +1,18 @@
+﻿id: stake-ada
+slug: stake-ada
+goalIds: []
+stepOrder:
+  - delegation-fundamentals
+  - choose-delegation-approach
+  - research-stake-pools
+  - delegate-in-wallet
+  - stake-next-steps
+entryPoints:
+  - id: default
+    stepId: delegation-fundamentals
+    labelKey: entry.default
+prerequisites:
+  - get-started-with-ada
+status: published
+kind: specialization
+lastReviewedAt: "2026-08-13"

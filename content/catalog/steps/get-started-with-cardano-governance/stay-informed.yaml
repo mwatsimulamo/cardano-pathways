@@ -1,0 +1,5 @@
+id: stay-informed
+pathwayId: get-started-with-cardano-governance
+resourceIds:
+  - forum-governance
+nextStepId: govern-next-steps

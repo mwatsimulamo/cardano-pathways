@@ -7,6 +7,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite",
+    "dev:e2e": "tsx scripts/dev-e2e.ts",
     "build": "npm run i18n:status && tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
@@ -15,11 +16,16 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "i18n:status": "tsx scripts/i18n-status.ts"
+    "i18n:status": "tsx scripts/i18n-status.ts",
+    "content:validate": "tsx scripts/content-validate.ts",
+    "content:status": "tsx scripts/content-status.ts",
+    "content:check-links": "tsx scripts/check-external-links.ts",
+    "interpret:eval": "tsx scripts/interpret-eval.ts"
   },
   "dependencies": {
     "i18next": "^25.2.1",
     "lucide-react": "^0.525.0",
+    "openai": "^6.49.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-i18next": "^15.5.3",
@@ -36,6 +42,7 @@
     "@types/node": "^24.0.3",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
+    "@vercel/node": "^5.9.9",
     "@vitejs/plugin-react": "^4.5.2",
     "eslint": "^9.29.0",
     "eslint-plugin-react-hooks": "^5.2.0",

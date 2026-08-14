@@ -1,0 +1,18 @@
+﻿id: delegate-governance-power
+slug: delegate-governance-power
+goalIds: []
+stepOrder:
+  - ada-delegation-basics
+  - drep-landscape
+  - evaluate-dreps
+  - delegate-voting-power
+  - delegate-next-steps
+entryPoints:
+  - id: default
+    stepId: ada-delegation-basics
+    labelKey: entry.default
+prerequisites:
+  - get-started-with-cardano-governance
+status: published
+kind: specialization
+lastReviewedAt: "2026-08-13"

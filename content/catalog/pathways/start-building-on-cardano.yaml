@@ -1,0 +1,33 @@
+id: start-building-on-cardano
+slug: start-building-on-cardano
+goalIds: []
+stepOrder:
+  - developer-landscape
+  - how-cardano-differs
+  - choose-your-track
+  - set-up-environment
+  - first-build-action
+  - extend-and-contribute
+  - build-next-steps
+entryPoints:
+  - id: entry-default
+    stepId: developer-landscape
+    labelKey: entry.default
+    condition: default
+  - id: entry-web2
+    stepId: set-up-environment
+    labelKey: entry.web2
+    condition: devExperience:web2
+  - id: entry-blockchain
+    stepId: how-cardano-differs
+    labelKey: entry.blockchain
+    condition: devExperience:blockchain
+  - id: entry-cardano
+    stepId: extend-and-contribute
+    labelKey: entry.cardano
+    condition: devExperience:cardano
+prerequisites:
+  - explore-cardano
+status: published
+kind: action
+lastReviewedAt: "2026-08-13"

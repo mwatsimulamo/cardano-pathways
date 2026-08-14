@@ -10,16 +10,16 @@ export function FooterSubscribeOverlap() {
     >
       <section
         aria-labelledby="footer-subscribe-heading"
-        className="absolute inset-x-0 top-0 -translate-y-1/2 px-6 sm:px-12 lg:px-20"
+        className="absolute inset-x-0 top-0 -translate-y-[35%] px-6 sm:px-12 lg:px-20"
       >
         <div className="mx-auto w-full max-w-[calc(var(--width-page)-4rem)] lg:max-w-[calc(var(--width-page)-6rem)]">
           <div className="footer-subscribe-card">
-            <div className="footer-subscribe-layout px-6 py-5 sm:px-8 sm:py-6">
+            <div className="footer-subscribe-layout px-6 py-6 sm:px-8 sm:py-7">
               <div className="footer-subscribe-copy min-w-0">
                 <h2 id="footer-subscribe-heading" className="footer-subscribe-heading text-white">
                   {t("footer.stayInLoop")}
                 </h2>
-                <p className="footer-subscribe-description mt-2 text-white/75">
+                <p className="footer-subscribe-description mt-4 text-white/75">
                   {t("footer.newsletterDescription")}
                 </p>
               </div>

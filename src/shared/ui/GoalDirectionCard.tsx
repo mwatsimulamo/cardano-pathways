@@ -27,25 +27,31 @@ export function GoalDirectionCard({
       to={href}
       aria-current={isActive ? "true" : undefined}
       data-goal-id={goalId}
-      className={`surface-card surface-card-link flex h-full flex-col p-6 no-underline shadow-[0_1px_3px_rgba(0,0,0,0.06)] ${
-        isActive ? "border-[var(--color-brand)] ring-1 ring-[var(--color-brand)]" : ""
-      } focus-visible:border-[var(--color-brand)]`}
+      className={`group flex h-full flex-col gap-3 rounded-[var(--radius-lg)] px-4 py-5 no-underline transition-colors sm:px-5 ${
+        isActive
+          ? "bg-[var(--color-brand-soft)] ring-1 ring-[var(--color-brand)]"
+          : "hover:bg-[var(--color-brand-soft)]"
+      } focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]`}
     >
       <span
         aria-hidden="true"
-        className={`flex h-12 w-12 items-center justify-center rounded-[var(--radius-md)] ${
+        className={`flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] ${
           isActive
             ? "bg-[var(--color-brand)] text-[var(--color-on-brand)]"
-            : "bg-[var(--color-brand-soft)] text-[var(--color-brand)]"
+            : "bg-[var(--color-brand-soft)] text-[var(--color-brand)] group-hover:bg-[var(--color-brand-muted)]"
         }`}
       >
-        <Icon size={22} />
+        <Icon size={20} />
       </span>
-      <span className="type-item-title mt-5 block text-[var(--color-text-primary)]">{title}</span>
-      <span className="type-support mt-2 block flex-1 text-[var(--color-text-secondary)]">{description}</span>
-      <span className="mt-6 flex items-center justify-between gap-2">
-        <span className="type-meta text-[var(--color-brand)]">{stepsLabel}</span>
-        <ArrowRight size={18} aria-hidden="true" className="text-[var(--color-brand)]" />
+      <span className="type-item-title block text-[var(--color-text-primary)]">{title}</span>
+      <span className="type-support block flex-1 text-[var(--color-text-secondary)]">{description}</span>
+      <span className="flex items-center justify-between gap-2 pt-1">
+        <span className="type-meta text-[var(--color-text-muted)]">{stepsLabel}</span>
+        <ArrowRight
+          size={18}
+          aria-hidden="true"
+          className="text-[var(--color-accent)] transition-transform group-hover:translate-x-0.5"
+        />
       </span>
     </Link>
   );

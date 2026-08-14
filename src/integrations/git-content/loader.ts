@@ -14,6 +14,9 @@ import {
   catalogDirectionPathwaysSchema,
   catalogIntentDirectionSchema,
   catalogRoleOptionsSchema,
+  catalogPathwayOutcomesSchema,
+  catalogPathwayEntryRulesSchema,
+  catalogPathwaySpecializationsSchema,
   localeGoalsSchema,
   localePathwaySchema,
   stepFrontmatterSchema,
@@ -29,7 +32,18 @@ import {
   validateDirectionResourceReferences,
   resolveDirectionResourceIdsFromRoutes,
 } from "./validate-direction-resources";
-import { validateCatalogResources } from "./validate-catalog-resources";
+import { validateCatalogResources, validatePathwayCatalog } from "./validate-catalog-resources";
+import { validatePathwayOutcomes } from "./validate-pathway-outcomes";
+import { validatePathwayGraph } from "./validate-pathway-graph";
+import { resolveEntryStepId } from "./resolve-entry-step";
+import {
+  buildPathwayCatalogOrder,
+  flattenDirectionPathwayOrder,
+  resolvePathwayDirectionIds,
+  resolvePrimaryDirectionId,
+  sortPathwayLibraryEntries,
+  type PathwayLibraryEntry,
+} from "@/domain/pathway-library";
 
 function parseFrontmatter(raw: string): { data: Record<string, string>; body: string } {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
@@ -161,6 +175,31 @@ const catalogRoleOptionsFiles = import.meta.glob(
   { eager: true, query: "?raw", import: "default" },
 ) as Record<string, string>;
 
+const catalogPathwayOutcomesFiles = import.meta.glob(
+  "../../../content/catalog/ecosystem/pathway-outcomes.yaml",
+  { eager: true, query: "?raw", import: "default" },
+) as Record<string, string>;
+
+const catalogPathwayEntryRulesFiles = import.meta.glob(
+  "../../../content/catalog/ecosystem/pathway-entry-rules.yaml",
+  { eager: true, query: "?raw", import: "default" },
+) as Record<string, string>;
+
+const catalogPathwaySpecializationsFiles = import.meta.glob(
+  "../../../content/catalog/ecosystem/pathway-specializations.yaml",
+  { eager: true, query: "?raw", import: "default" },
+) as Record<string, string>;
+
+const localePathwayOutcomeFiles = import.meta.glob(
+  "../../../content/locales/*/ecosystem/pathway-outcomes.yaml",
+  { eager: true, query: "?raw", import: "default" },
+) as Record<string, string>;
+
+const localePathwaySpecializationFiles = import.meta.glob(
+  "../../../content/locales/*/ecosystem/pathway-specializations.yaml",
+  { eager: true, query: "?raw", import: "default" },
+) as Record<string, string>;
+
 const localeEcosystemOutcomeFiles = import.meta.glob(
   "../../../content/locales/*/ecosystem/direction-outcomes.yaml",
   { eager: true, query: "?raw", import: "default" },
@@ -170,6 +209,21 @@ const localeEcosystemGuidedContextFiles = import.meta.glob(
   "../../../content/locales/*/ecosystem/guided-context.yaml",
   { eager: true, query: "?raw", import: "default" },
 ) as Record<string, string>;
+
+function loadPathwayOutcomesCatalog() {
+  const raw = Object.values(catalogPathwayOutcomesFiles)[0];
+  return catalogPathwayOutcomesSchema.parse(parseYaml(raw)).outcomes;
+}
+
+function loadPathwayEntryRulesCatalog() {
+  const raw = Object.values(catalogPathwayEntryRulesFiles)[0];
+  return catalogPathwayEntryRulesSchema.parse(parseYaml(raw)).rules;
+}
+
+function loadPathwaySpecializationsCatalog() {
+  const raw = Object.values(catalogPathwaySpecializationsFiles)[0];
+  return catalogPathwaySpecializationsSchema.parse(parseYaml(raw)).choices;
+}
 
 function loadCatalogGoals() {
   const raw = Object.values(catalogGoalFiles)[0];
@@ -295,15 +349,25 @@ export class GitContentRepository {
   private directionPathwayMappings = loadDirectionPathwayMappings();
   private intentDirectionMappings = loadIntentDirectionMappings();
   private roleOptionsCatalog = loadRoleOptionsCatalog();
+  private pathwayOutcomes = loadPathwayOutcomesCatalog();
+  private pathwayEntryRules = loadPathwayEntryRulesCatalog();
+  private pathwaySpecializations = loadPathwaySpecializationsCatalog();
 
   constructor() {
     validateCatalogResources(this.catalogResources);
+    validatePathwayCatalog(this.catalogPathways);
     validateStepResourceReferences(this.catalogSteps, this.catalogResources);
     validateDirectionResourceReferences(
       this.directionResourceRoutes,
       this.catalogResources,
       new Set(this.catalogDirections.map((direction) => direction.id)),
     );
+    validatePathwayOutcomes(
+      this.pathwayOutcomes,
+      new Set(this.catalogPathways.filter((p) => p.status === "published").map((p) => p.id)),
+      new Set(this.catalogDirections.map((direction) => direction.id)),
+    );
+    validatePathwayGraph(this.catalogPathways, this.pathwayOutcomes, this.pathwaySpecializations);
   }
 
   private withFallbackLocale(locale: SupportedLocale): SupportedLocale {
@@ -558,6 +622,83 @@ export class GitContentRepository {
       (mapping) => mapping.directionId === directionId && !mapping.roleId,
     );
     return general?.pathwayIds ?? [];
+  }
+
+  resolveEntryStepId(pathwayId: string, userContext?: UserContext): string | undefined {
+    const pathway = this.catalogPathways.find((entry) => entry.id === pathwayId);
+    if (!pathway) return undefined;
+    return resolveEntryStepId(pathway, userContext);
+  }
+
+  getPathwayOutcome(pathwayId: string) {
+    return this.pathwayOutcomes.find((outcome) => outcome.pathwayId === pathwayId);
+  }
+
+  getPathwayOutcomeCopy(locale: SupportedLocale) {
+    return loadLocaleDiscoveryYaml<{
+      pathways: Record<string, { whereNext: string; chooseHint: string }>;
+    }>(locale, localePathwayOutcomeFiles);
+  }
+
+  getSpecializationChoiceCopy(locale: SupportedLocale) {
+    return loadLocaleDiscoveryYaml<{
+      choices: Record<string, { question: string; hint: string; options: Record<string, string> }>;
+    }>(locale, localePathwaySpecializationFiles)?.choices;
+  }
+
+  isPathwayOutcomeStep(pathwayId: string, stepId: string): boolean {
+    const pathway = this.catalogPathways.find((entry) => entry.id === pathwayId);
+    return (
+      (pathway?.kind === "action" || pathway?.kind === "specialization") &&
+      stepId.endsWith("-next-steps")
+    );
+  }
+
+  /** @deprecated Use isPathwayOutcomeStep */
+  isActionPathwayOutcomeStep(pathwayId: string, stepId: string): boolean {
+    return this.isPathwayOutcomeStep(pathwayId, stepId);
+  }
+
+  getPathwayEntryRules() {
+    return this.pathwayEntryRules;
+  }
+
+  getPathwaySpecializationChoices() {
+    return this.pathwaySpecializations;
+  }
+
+  getSpecializationChoice(pathwayId: string, stepId: string) {
+    return this.pathwaySpecializations.find(
+      (choice) => choice.pathwayId === pathwayId && choice.stepId === stepId,
+    );
+  }
+
+  getPathwayPrerequisites(pathwayId: string): string[] {
+    return this.catalogPathways.find((pathway) => pathway.id === pathwayId)?.prerequisites ?? [];
+  }
+
+  getPathwayLibraryEntries(locale: SupportedLocale): PathwayLibraryEntry[] {
+    const catalogOrder = buildPathwayCatalogOrder(
+      this.catalogPathways,
+      flattenDirectionPathwayOrder(this.directionPathwayMappings),
+    );
+
+    const entries = this.getPathways(locale).map((pathway) => ({
+      pathway,
+      stepCount: this.getPathwaySteps(pathway.id, locale).length,
+      directionIds: resolvePathwayDirectionIds(pathway.id, this.directionPathwayMappings),
+      primaryDirectionId: resolvePrimaryDirectionId(pathway.id, this.directionPathwayMappings),
+      prerequisitePathwayIds: pathway.prerequisites,
+      catalogOrder: catalogOrder.get(pathway.id) ?? Number.MAX_SAFE_INTEGER,
+    }));
+
+    return sortPathwayLibraryEntries(entries);
+  }
+
+  resolveDefaultEntryStepId(pathwayId: string): string | undefined {
+    const pathway = this.catalogPathways.find((entry) => entry.id === pathwayId);
+    if (!pathway) return undefined;
+    return resolveEntryStepId(pathway, undefined);
   }
 }
 

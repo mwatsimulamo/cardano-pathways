@@ -1,0 +1,4 @@
+﻿id: pick-a-project
+pathwayId: contribute-to-cardano-open-source
+resourceIds: [github-cips]
+nextStepId: contribution-workflow

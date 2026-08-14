@@ -18,22 +18,55 @@
     "resources": "Resources",
     "language": "Language",
     "switchToDark": "Switch to dark mode",
-    "switchToLight": "Switch to light mode"
+    "switchToLight": "Switch to light mode",
+    "faq": "FAQ"
   },
   "home": {
     "heroEyebrow": "Find your path in the Cardano ecosystem",
-    "introTitleLead": "What do you want to",
-    "introTitleHighlight": "achieve?",
-    "introTitle": "What do you want to achieve?",
+    "introTitleLead": "What would you like to",
+    "introTitleHighlight": "achieve with Cardano?",
+    "introTitle": "What would you like to achieve with Cardano?",
     "whatWouldYouLike": "What would you like to do?",
-    "heroDescription": "<bold>Cardano Pathways</bold> helps you navigate the ecosystem based on what you want to achieve. Choose a direction below to begin your journey.",
-    "howItWorks": "How it works",
+    "heroDescription": "<bold>Cardano Pathways</bold> helps you find step-by-step journeys based on what you want to do in the Cardano ecosystem.",
+    "heroEcosystemAlt": "An illustrated map of islands connected by pathways across the Cardano ecosystem, showing many possible directions to explore.",
+    "howItWorksHeading": "How it works",
+    "howItWorksSteps": {
+      "goal": {
+        "title": "Tell us your goal",
+        "description": "What do you want to achieve in Cardano?"
+      },
+      "context": {
+        "title": "Tell us where you are",
+        "description": "Your familiarity, experience or intended contribution can help refine the guidance when relevant."
+      },
+      "direction": {
+        "title": "Get the right direction or pathway",
+        "description": "Cardano Pathways uses that context to guide you without inventing pathways that do not exist."
+      },
+      "forward": {
+        "title": "Learn, act and move forward",
+        "description": "Follow the steps, use verified resources and discover what comes next."
+      }
+    },
+    "explorePathwaysHeading": "Explore pathways",
+    "explorePathwaysDescription": "Follow step-by-step journeys based on what you want to do in Cardano.",
+    "browseAllPathways": "Browse all pathways",
+    "newToCardanoEyebrow": "New to Cardano?",
+    "newToCardanoTitle": "Start with the foundations.",
+    "newToCardanoDescription": "Explore Cardano helps you understand the ecosystem before deciding where you want to go.",
+    "findDirectionHeading": "Find your direction",
+    "findDirectionDescription": "Browse the ecosystem by area when you want a broader view.",
+    "directionPathwaysCount": "{{count}} pathways",
+    "directionExploreResources": "Explore resources",
+    "directionComingSoon": "Coming soon",
+    "contributeTeaserEyebrow": "Cardano Pathways is community-built",
+    "contributeTeaserTitle": "Help improve pathways, resources and translations.",
+    "contributeTeaserDescription": "Contributions are reviewed openly on GitHub before they go live.",
+    "contributeTeaserLink": "Learn how to contribute",
+    "contributeTeaserExploreLink": "Explore ways to contribute",
     "introDescription": "Choose a direction below to begin your journey.",
     "intentLabel": "Another way to find your path",
     "intentPlaceholder": "Search or type what you want to achieve...",
-    "intentComingSoon": "Coming soon",
-    "intentFootnote": "Natural language navigation will be available soon. Use the explore section below to begin.",
-    "intentUpcoming": "Natural language navigation will be available soon.",
     "exploreByGoal": "Explore by goal",
     "exploreDescription": "Each direction opens a guided pathway with clear steps and trusted resources from the Cardano ecosystem.",
     "goalsHeading": "Choose a direction",
@@ -60,6 +93,9 @@
     "sectionHelp": "Describe your goal in your own words, or let us guide you through a few quick questions.",
     "intentPlaceholder": "Search or type what you want to achieve...",
     "intentHint": "Type a goal and press Enter to see a recommendation.",
+    "interpreting": "Understanding what you're looking for...",
+    "interpretationUnavailableTitle": "We couldn't interpret that request right now",
+    "interpretationUnavailableBody": "Try the guided finder, rephrase your goal, or browse all pathways.",
     "submitIntent": "Search",
     "helpMeFindPathway": "Not sure? Help me find my pathway",
     "panelSuggestedTitle": "Your suggested path",
@@ -78,7 +114,20 @@
     "guidedFinish": "See recommendation",
     "resultAvailable": "A pathway recommendation is available.",
     "resultIntentOnly": "Your goal was recognized; a dedicated pathway is not available yet.",
-    "resultUnknown": "We could not match your goal."
+    "resultUnknown": "We could not match your goal.",
+    "interpretation": {
+      "buildWeb2": "We understood that you want to build on Cardano and already have Web development experience.",
+      "buildCardanoSmartContracts": "We understood that you already develop on Cardano and want to go deeper into smart contracts.",
+      "buildCardano": "We understood that you want to build on Cardano with existing Cardano development experience.",
+      "buildGeneric": "We understood that you want to build on Cardano.",
+      "stakeUser": "We understood that you already use Cardano and want to learn about staking.",
+      "stakeNew": "We understood that you are new to staking and want to learn how it works.",
+      "govern": "We understood that you want to participate in Cardano governance.",
+      "contentCreator": "We understood that you create content and want to contribute to Cardano.",
+      "learn": "We understood that you want to learn the foundations of Cardano.",
+      "infrastructure": "We understood that you are interested in running Cardano infrastructure.",
+      "generic": "We understood your goal in the Cardano ecosystem."
+    }
   },
   "direction": {
     "foundationsKnown": "You know the foundations",
@@ -111,7 +160,47 @@
     "returnHome": "Return to explore",
     "entry": {
       "default": "Start from the beginning"
-    }
+    },
+    "outcomeWhereNext": "What should you do next?",
+    "outcomeChooseHint": "Choose a direction, another pathway, or explore verified resources.",
+    "outcomeSuggestedPathways": "Suggested pathways",
+    "outcomeSuggestedDirections": "Choose a direction",
+    "outcomeEcosystemResources": "Verified resources to continue",
+    "specializationQuestion": "Choose your track",
+    "specializationHint": "Your choice routes you to a pathway or verified ecosystem resources.",
+    "prerequisiteGuidanceTitle": "Recommended before this pathway",
+    "prerequisiteGuidanceHint": "These are suggestions, not requirements. Experienced users can continue directly when their context supports it.",
+    "expectedOutcome": "Expected outcome"
+  },
+  "pathwayLibrary": {
+    "eyebrow": "Pathways",
+    "title": "Find your pathway",
+    "description": "Explore step-by-step pathways designed to help you learn, use, build, govern, create, and contribute across the Cardano ecosystem.",
+    "searchLabel": "Search pathways",
+    "searchPlaceholder": "Search pathways...",
+    "filtersLabel": "Filter pathways",
+    "filter": {
+      "all": "All",
+      "foundation": "Foundation"
+    },
+    "kind": {
+      "foundation": "Foundation",
+      "action": "Action",
+      "specialization": "Specialization"
+    },
+    "steps": "Steps",
+    "recommendedAfter": "Recommended after",
+    "explorePathway": "Explore pathway",
+    "resultCount": "{{count}} pathways",
+    "emptyTitle": "No pathway matches this search yet.",
+    "emptyBody": "Try another term, browse all pathways, or use the Guided Finder if you want help choosing.",
+    "clearSearch": "Clear search",
+    "openGuidedFinder": "Use Guided Finder",
+    "browseAll": "Browse all pathways",
+    "browseAllPathways": "Browse all pathways",
+    "seeAllPathways": "See all pathways",
+    "guidanceNote": "Not sure which pathway fits?",
+    "needGuidance": "Use Guided Finder"
   },
   "resource": {
     "publishedBy": "Published by",
@@ -134,13 +223,14 @@
     "navigateHeading": "Navigate",
     "communityHeading": "Community",
     "aboutHeading": "About",
-    "legalHeading": "Legal",
     "allPathways": "All pathways",
     "resources": "Resources",
     "reportIssue": "Report an issue",
     "openSource": "Open source",
     "independence": "Cardano Pathways is an independent open source project. It is not an official Cardano Foundation product.",
-    "license": "MIT License",
+    "faq": "FAQ",
+    "contactHeading": "Connect",
+    "contactDescription": "Questions, ideas, or feedback? Reach out.",
     "stayInLoop": "NEWSLETTER",
     "newsletterDescription": "Receive occasional emails about new pathways, curated ecosystem resources, community contributions, and project updates from the open Cardano Pathways team.",
     "newsletterPlaceholder": "Your email address",
@@ -150,5 +240,148 @@
     "socialX": "X",
     "socialMail": "Email",
     "socialGithub": "GitHub"
+  },
+  "faq": {
+    "title": "FAQ",
+    "intro": "Frequently asked questions about Cardano Pathways.",
+    "items": {
+      "whatIs": {
+        "question": "What is Cardano Pathways?",
+        "answer": "Cardano Pathways helps you navigate the Cardano ecosystem through structured, step-by-step pathways and trusted resources. Each pathway guides you toward a clear outcome with curated links from the catalog."
+      },
+      "replaceResources": {
+        "question": "Does Cardano Pathways replace existing Cardano learning resources?",
+        "answer": "No. Cardano Pathways is designed to help you navigate them. It organizes trusted resources into clear, step-by-step pathways so you can understand where to start, what to explore next, and find the right resources for your goal."
+      },
+      "whichPathway": {
+        "question": "Which pathway should I start with?",
+        "answer": "If you want guidance, use the <guidedFinder>Guided Finder</guidedFinder> on the home page. If you prefer to choose freely, browse <pathways>/pathways</pathways> and filter by direction or search by goal."
+      },
+      "newToCardano": {
+        "question": "I'm new to Cardano. Where should I start?",
+        "answer": "<foundation>Explore Cardano</foundation> is the recommended foundation pathway—it helps you understand the ecosystem before choosing a direction. It is guidance, not a mandatory gate: you can open any published pathway directly if your context allows."
+      },
+      "directionVsPathway": {
+        "question": "What is the difference between a Direction and a Pathway?",
+        "answer": "A direction is a broad area of the ecosystem—such as Use, Build, Govern, or Contribute. A pathway is a concrete step-by-step journey toward a specific outcome within that space."
+      },
+      "openDirectly": {
+        "question": "Can I open any pathway directly?",
+        "answer": "Yes. All published pathways are freely accessible. Prerequisites shown on a pathway are recommendations to help you prepare—not restrictions that block access."
+      },
+      "resourceSelection": {
+        "question": "How are resources selected?",
+        "answer": "Resources come from the Git-first catalog and carry review metadata. Content is validated against project rules before publication, so pathways surface useful, trustworthy links—but not every external site is an official Cardano product unless the catalog metadata says so."
+      },
+      "missingPathway": {
+        "question": "What if the pathway I need does not exist yet?",
+        "answer": "Some directions may offer verified ecosystem resources or guidance before a full pathway is published. You can also <contribute>contribute</contribute> a pathway proposal, suggest a resource, or improve existing content on GitHub."
+      },
+      "contribute": {
+        "question": "Can I contribute to Cardano Pathways?",
+        "answer": "Yes. Visit the <contribute>Contribute</contribute> section to learn how to propose pathways, add resources, translate content, and submit improvements through the open review process on GitHub."
+      },
+      "contributeBenefits": {
+        "question": "What do I gain by contributing?",
+        "answer": "<p>Contributing to Cardano Pathways is an opportunity to create visible impact across the Cardano ecosystem. Your contributions can help others find better resources, learn faster, and discover meaningful ways to participate.</p><p>You can also build practical open-source experience, strengthen your contribution history on GitHub, collaborate with other contributors, and receive recognition for meaningful contributions to the project.</p><p>Cardano Pathways does not promise financial rewards for contributions unless a specific contribution program explicitly states otherwise.</p>"
+      },
+      "officialProduct": {
+        "question": "Is Cardano Pathways an official Cardano product?",
+        "answer": "No. Cardano Pathways is an independent, community-built open source project. It is not an official product of the Cardano Foundation, IOG, Intersect, or other ecosystem entities unless explicitly stated in catalog metadata for a specific resource."
+      }
+    }
+  },
+  "contributePage": {
+    "title": "Contribute to Cardano Pathways",
+    "intro": "Cardano Pathways is open source and community-driven. Anyone can help make Cardano easier to navigate by improving pathways, reviewing resources, translating content, reporting outdated information, or proposing new learning journeys.",
+    "areasHeading": "What can you contribute?",
+    "areas": {
+      "pathways": {
+        "title": "Pathways",
+        "description": "Propose a new pathway or improve an existing journey.",
+        "guideLink": "Read the pathways guide",
+        "actionLink": "Propose a pathway"
+      },
+      "resources": {
+        "title": "Resources",
+        "description": "Suggest useful Cardano resources, improve existing references, or report resources that are outdated or no longer relevant.",
+        "guideLink": "Read the resources guide",
+        "actionLink": "Suggest a resource"
+      },
+      "translations": {
+        "title": "Translations",
+        "description": "Help make Cardano Pathways accessible to more communities by improving or adding translations.",
+        "guideLink": "Read the translations guide",
+        "actionLink": "Open a translation issue"
+      },
+      "content": {
+        "title": "Content",
+        "description": "Improve explanations, pathway steps, clarity, accuracy, or educational content.",
+        "guideLink": "Read the content style guide",
+        "actionLink": "Read the contribution guide"
+      },
+      "issues": {
+        "title": "Issues & feedback",
+        "description": "Report bugs, missing information, confusing experiences, or ideas that could improve Cardano Pathways.",
+        "guideLink": "Read the review process",
+        "actionLink": "Open an issue"
+      }
+    },
+    "howHeading": "How to contribute",
+    "steps": {
+      "choose": {
+        "title": "Choose what to improve",
+        "description": "Find a pathway, resource, translation, content area, or issue where you can help."
+      },
+      "guide": {
+        "title": "Follow the contribution guide",
+        "description": "Read the relevant guidelines so your contribution fits the project's structure and quality standards."
+      },
+      "submit": {
+        "title": "Submit your contribution",
+        "description": "Use the appropriate GitHub issue or pull request to propose your change."
+      },
+      "review": {
+        "title": "Review & validation",
+        "description": "Contributions go through automated content checks and maintainer review to help keep Cardano Pathways consistent and trustworthy."
+      }
+    },
+    "benefitsHeading": "What do I gain by contributing?",
+    "benefitsEyebrow": "Contributor value",
+    "benefitsIntro1": "Contributing to Cardano Pathways is an opportunity to create visible impact across the Cardano ecosystem. Your contributions can help others find better resources, learn faster, and discover meaningful ways to participate.",
+    "benefitsIntro2": "You can also build practical open-source experience, strengthen your contribution history on GitHub, collaborate with other contributors, and receive recognition for meaningful contributions to the project.",
+    "benefitsIntro3": "Cardano Pathways does not promise financial rewards for contributions unless a specific contribution program explicitly states otherwise.",
+    "benefits": {
+      "impact": {
+        "title": "Impact",
+        "description": "Help other people navigate and participate in Cardano more effectively."
+      },
+      "experience": {
+        "title": "Experience",
+        "description": "Gain practical experience contributing to a real open-source project."
+      },
+      "history": {
+        "title": "Contribution history",
+        "description": "Build verifiable contributions through GitHub."
+      },
+      "recognition": {
+        "title": "Recognition",
+        "description": "Meaningful contributions can be surfaced through Cardano Pathways' community contribution and spotlight experiences."
+      }
+    },
+    "communityHeading": "Community contributions",
+    "communityEyebrow": "Open source community",
+    "communityDescription": "See the people and contributions helping Cardano Pathways grow.",
+    "communitySpotlightHeading": "Community spotlight",
+    "communityEmpty": "Spotlight entries will appear here when meaningful contributions are ready to highlight. Until then, explore real activity on GitHub.",
+    "communityLinksLabel": "GitHub community activity",
+    "viewContributors": "View contributors",
+    "viewContributions": "View contributions",
+    "viewOpenIssues": "View open issues",
+    "spotlightViewContribution": "View contribution",
+    "ctaHeading": "Ready to contribute?",
+    "ctaDescription": "Choose an area where you can help, or explore the contribution guide to get started.",
+    "ctaPrimary": "Read the contribution guide",
+    "ctaSecondary": "View GitHub repository"
   }
 }

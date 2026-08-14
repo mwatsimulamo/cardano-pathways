@@ -33,12 +33,12 @@ describe("GitContentRepository", () => {
     }
   });
 
-  it("loads discovery intents and staking has no published pathway", () => {
+  it("loads discovery intents and staking maps to get-started-with-ada", () => {
     const intents = contentRepository.getDiscoveryIntents();
     expect(intents.map((i) => i.id)).toContain("staking");
 
     const mapping = contentRepository.getIntentPathwayMap().find((m) => m.intentId === "staking");
-    expect(mapping?.pathwayIds).toHaveLength(0);
+    expect(mapping?.pathwayIds).toContain("get-started-with-ada");
     expect(mapping?.fallbackPathwayId).toBe("explore-cardano");
   });
 
@@ -90,12 +90,42 @@ describe("GitContentRepository", () => {
     expect(contentRepository.resolveDirectionResourceIds("govern").length).toBeGreaterThan(0);
   });
 
-  it("resolves build web2 route when devExperience is set", () => {
-    const general = contentRepository.resolveDirectionResourceIds("build");
+  it("resolves build general route as ecosystem fallback", () => {
+    const build = contentRepository.resolveDirectionResourceIds("build");
+    expect(build.length).toBeGreaterThan(0);
+    expect(build).toContain("devportal-get-started");
     const web2 = contentRepository.resolveDirectionResourceIds("build", undefined, "web2");
-    expect(web2.length).toBeGreaterThan(0);
-    expect(web2).not.toEqual(general);
-    expect(web2[0]).toBe("cardano-org-developers");
+    expect(web2).toEqual(build);
+  });
+
+  it("loads three action pathways with step-level resources", () => {
+    const ada = contentRepository.getPathway("get-started-with-ada", "en");
+    expect(ada?.kind).toBe("action");
+    const adaSteps = contentRepository.getPathwaySteps("get-started-with-ada", "en");
+    expect(adaSteps).toHaveLength(6);
+    expect(contentRepository.getStep("get-started-with-ada", "wallet-safety", "en")?.resourceIds).toContain(
+      "docs-cardano-keys",
+    );
+  });
+
+  it("resolves conditional entry steps for build pathway", () => {
+    expect(contentRepository.resolveEntryStepId("start-building-on-cardano")).toBe("developer-landscape");
+    expect(
+      contentRepository.resolveEntryStepId("start-building-on-cardano", { devExperience: "web2" }),
+    ).toBe("set-up-environment");
+  });
+
+  it("loads pathway outcomes with valid direction references", () => {
+    const outcome = contentRepository.getPathwayOutcome("get-started-with-ada");
+    expect(outcome?.suggestedDirectionIds).toContain("build");
+    expect(outcome?.ecosystemFallbackDirectionId).toBe("use");
+  });
+
+  it("maps use direction to stake-ada and get-started-with-ada pathways", () => {
+    expect(contentRepository.resolveDirectionPathwayIds("use")).toEqual([
+      "stake-ada",
+      "get-started-with-ada",
+    ]);
   });
 
   it("resolves contribute content-creator role route", () => {

@@ -1,0 +1,68 @@
+name: Resource suggestion
+description: Suggest or update a catalog resource
+title: "[Resource] "
+labels: ["resource", "content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        See [docs/contributing/resources.md](https://github.com/mwatsimulamo/cardano-pathways/blob/main/docs/contributing/resources.md) for quality and metadata requirements.
+
+  - type: input
+    id: url
+    attributes:
+      label: Resource URL (HTTPS)
+    validations:
+      required: true
+
+  - type: input
+    id: publisher
+    attributes:
+      label: Publisher name
+    validations:
+      required: true
+
+  - type: dropdown
+    id: publisher-type
+    attributes:
+      label: Publisher type
+      options:
+        - cardano-organization
+        - ecosystem-project
+        - community-initiative
+        - individual
+    validations:
+      required: true
+
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Why does this resource help at this point?
+      description: Which step or direction route should it appear on, and why?
+    validations:
+      required: true
+
+  - type: textarea
+    id: trust
+    attributes:
+      label: Why is this trustworthy enough?
+      description: Provenance, maintainer activity, official status (only if evidenced).
+    validations:
+      required: true
+
+  - type: dropdown
+    id: change-type
+    attributes:
+      label: Contribution type
+      options:
+        - Add new resource
+        - Update existing resource
+        - Mark resource as archived / outdated
+    validations:
+      required: true
+
+  - type: input
+    id: existing-id
+    attributes:
+      label: Existing resource ID (if updating)
+      description: Leave blank for new resources.

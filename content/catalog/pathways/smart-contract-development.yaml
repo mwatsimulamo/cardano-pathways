@@ -1,0 +1,23 @@
+﻿id: smart-contract-development
+slug: smart-contract-development
+goalIds: []
+stepOrder:
+  - eutxo-and-validators
+  - plutus-landscape
+  - set-up-contract-environment
+  - first-meaningful-action
+  - smart-contract-next-steps
+entryPoints:
+  - id: entry-default
+    stepId: eutxo-and-validators
+    labelKey: entry.default
+    condition: default
+  - id: entry-cardano
+    stepId: set-up-contract-environment
+    labelKey: entry.cardano
+    condition: devExperience:cardano
+prerequisites:
+  - start-building-on-cardano
+status: published
+kind: specialization
+lastReviewedAt: "2026-08-13"

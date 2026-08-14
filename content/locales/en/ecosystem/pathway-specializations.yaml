@@ -1,0 +1,9 @@
+choices:
+  buildTrack:
+    question: Which build track do you want to prioritize now?
+    hint: This shapes your next step. You can change direction later.
+    options:
+      smart-contracts: Smart contracts
+      open-source: Open-source contribution
+      dapp: Build a Cardano dApp
+      not-sure: Not sure yet

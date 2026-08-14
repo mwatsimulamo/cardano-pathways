@@ -1,0 +1,6 @@
+id: how-cardano-differs
+pathwayId: start-building-on-cardano
+resourceIds:
+  - devportal-smart-contracts-overview
+  - docs-cardano-explainer
+nextStepId: choose-your-track

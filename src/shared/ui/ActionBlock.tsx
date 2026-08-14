@@ -1,4 +1,4 @@
-import { RotateCw } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 interface ActionBlockProps {
   title: string;
@@ -7,21 +7,21 @@ interface ActionBlockProps {
 
 export function ActionBlock({ title, action }: ActionBlockProps) {
   return (
-    <section aria-labelledby="action-heading" className="mt-8">
+    <section aria-labelledby="action-heading" className="mt-10">
       <h3 id="action-heading" className="type-item-title text-[var(--color-text-primary)]">
         {title}
       </h3>
       <div
         role="note"
-        className="surface-card mt-3 flex items-start gap-4 border-l-4 border-l-[var(--color-brand)] p-5"
+        className="mt-4 flex items-start gap-4 rounded-[var(--radius-lg)] bg-[var(--color-paper)] px-5 py-5 sm:px-6"
       >
         <span
           aria-hidden="true"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-brand-muted)] text-[var(--color-brand)]"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-brand)] text-[var(--color-on-brand)]"
         >
-          <RotateCw size={18} />
+          <ArrowRight size={18} />
         </span>
-        <p className="type-support m-0 pt-1.5 text-[var(--color-text-primary)]">{action}</p>
+        <p className="type-body m-0 pt-1.5 font-medium text-[var(--color-text-primary)]">{action}</p>
       </div>
     </section>
   );

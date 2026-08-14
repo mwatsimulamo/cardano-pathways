@@ -1,10 +1,10 @@
 reasons:
   understand_default: Recommande parce que vous voulez comprendre Cardano et poser des bases solides.
   understand_new: Recommande parce que vous debutez sur Cardano et souhaitez une introduction guidee.
-  wallets_unavailable: Nous comprenons que vous voulez en savoir plus sur les portefeuilles, mais un parcours dedie a cet objectif n'est pas encore disponible.
-  staking_unavailable: Nous comprenons que vous voulez en savoir plus sur le staking, mais un parcours dedie a cet objectif n'est pas encore disponible.
-  build_unavailable: Nous comprenons que vous voulez developper sur Cardano, mais un parcours dedie a cet objectif n'est pas encore disponible.
-  governance_unavailable: Nous comprenons que vous voulez en savoir plus sur la gouvernance, mais un parcours dedie a cet objectif n'est pas encore disponible.
+  wallets_unavailable: Vous voulez utiliser des portefeuilles et l'ADA. Commencez par Explorer Cardano si vous debutez, ou par Commencer avec l'ADA apres le parcours fondation.
+  staking_unavailable: Vous voulez en savoir plus sur le staking. Commencez par Explorer Cardano si vous debutez, ou par Commencer avec l'ADA apres le parcours fondation.
+  build_unavailable: Vous voulez developper sur Cardano. Commencez par Explorer Cardano si vous debutez, ou par Commencer a developper sur Cardano lorsque vous etes pret.
+  governance_unavailable: Vous voulez en savoir plus sur la gouvernance. Commencez par Explorer Cardano si vous debutez, ou par Commencer avec la gouvernance Cardano lorsque vous etes pret.
   infrastructure_unavailable: Nous comprenons que vous voulez en savoir plus sur l'infrastructure, mais un parcours dedie a cet objectif n'est pas encore disponible.
   contribute_unavailable: Nous comprenons que vous voulez contribuer, mais un parcours dedie a cet objectif n'est pas encore disponible.
   unsure_explore: Une introduction guidee peut vous aider a choisir votre prochaine etape dans l'ecosysteme.

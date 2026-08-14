@@ -25,53 +25,48 @@ function SocialPlaceholder({ kind, label }: { kind: "x" | "mail" | "github"; lab
 export function Footer() {
   const { t } = useTranslation();
 
-  const linkClass = "type-body text-white/80 no-underline hover:text-white";
+  const linkClass = "footer-nav-link type-body text-white/80 no-underline hover:text-white";
 
   return (
     <footer className="footer-surface relative z-0 mt-auto">
-      <div className="footer-links layout-page px-4 pb-12 sm:px-8">
-        <div className="grid gap-10 lg:grid-cols-[1.35fr_repeat(3,minmax(0,1fr))] lg:gap-8">
-          <div>
+      <div className="footer-links layout-page px-4 sm:px-8">
+        <div className="footer-grid">
+          <div className="footer-brand">
             <Wordmark inverted />
-            <p className="footer-tagline mt-4 text-white/75">{t("footer.tagline")}</p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <SocialPlaceholder kind="x" label={t("footer.socialX")} />
-              <SocialPlaceholder kind="mail" label={t("footer.socialMail")} />
-              <SocialPlaceholder kind="github" label={t("footer.socialGithub")} />
-            </div>
+            <p className="footer-tagline mt-5 text-white/75">{t("footer.tagline")}</p>
           </div>
 
-          <nav aria-label={t("footer.navigateHeading")}>
-            <p className="type-meta text-white/55">{t("footer.navigateHeading")}</p>
-            <ul className="mt-3 space-y-2 p-0 list-none">
+          <nav aria-label={t("footer.navigateHeading")} className="footer-nav-block">
+            <p className="footer-block-heading">{t("footer.navigateHeading")}</p>
+            <ul className="footer-nav-list mt-4 space-y-2.5 p-0 list-none">
               <li>
                 <Link to="/" className={linkClass}>
-                  {t("nav.explore")}
+                  {t("nav.home")}
                 </Link>
               </li>
               <li>
-                <Link to="/pathways/explore-cardano" className={linkClass}>
+                <Link to="/pathways" className={linkClass}>
                   {t("nav.pathways")}
                 </Link>
               </li>
               <li>
-                <Link to="/#contribute" className={linkClass}>
+                <Link to="/contribute" className={linkClass}>
                   {t("nav.contribute")}
                 </Link>
               </li>
             </ul>
           </nav>
 
-          <nav aria-label={t("footer.aboutHeading")}>
-            <p className="type-meta text-white/55">{t("footer.aboutHeading")}</p>
-            <ul className="mt-3 space-y-2 p-0 list-none">
+          <nav aria-label={t("footer.aboutHeading")} className="footer-nav-block">
+            <p className="footer-block-heading">{t("footer.aboutHeading")}</p>
+            <ul className="footer-nav-list mt-4 space-y-2.5 p-0 list-none">
               <li>
-                <Link to="/#contribute" className={linkClass}>
+                <Link to="/contribute" className={linkClass}>
                   {t("footer.openSource")}
                 </Link>
               </li>
               <li>
-                <Link to="/#contribute" className={linkClass}>
+                <Link to="/contribute" className={linkClass}>
                   {t("nav.contribute")}
                 </Link>
               </li>
@@ -81,17 +76,20 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label={t("footer.legalHeading")}>
-            <p className="type-meta text-white/55">{t("footer.legalHeading")}</p>
-            <ul className="mt-3 space-y-2 p-0 list-none">
-              <li>
-                <span className="type-body text-white/75">{t("footer.license")}</span>
-              </li>
-            </ul>
-          </nav>
+          <div className="footer-contact-block">
+            <p className="footer-block-heading">{t("footer.contactHeading")}</p>
+            <p className="footer-contact-description type-support mt-4 text-white/70">
+              {t("footer.contactDescription")}
+            </p>
+            <div className="footer-contact-social mt-5 flex flex-wrap gap-2.5">
+              <SocialPlaceholder kind="x" label={t("footer.socialX")} />
+              <SocialPlaceholder kind="mail" label={t("footer.socialMail")} />
+              <SocialPlaceholder kind="github" label={t("footer.socialGithub")} />
+            </div>
+          </div>
         </div>
 
-        <div className="footer-legal-notice mt-10 border-t border-white/15 pt-6 text-center">
+        <div className="footer-legal-notice mt-8 border-t border-white/15 pt-6 text-center sm:mt-9 sm:pt-7">
           <p className="type-support text-white/65">{t("footer.independence")}</p>
           <p className="footer-copyright mt-3 text-white/45">{t("footer.copyright")}</p>
         </div>

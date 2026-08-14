@@ -1,22 +1,19 @@
-import type { MatchedIntent, NavigationResult, SupportedLocale } from "../../../content/schemas/content";
-import { intentMatcher } from "@/domain/navigation/intent-matcher";
+import type { SupportedLocale } from "../../../content/schemas/content";
+import type { InterpretationResult } from "../../../content/schemas/interpretation";
 
 export interface IntentInterpreter {
-  interpretIntent(input: string, locale: SupportedLocale): Promise<MatchedIntent | null>;
-  enhanceNavigation(input: string, base: NavigationResult): Promise<NavigationResult>;
+  interpret(input: string, locale: SupportedLocale): Promise<InterpretationResult>;
 }
 
-/**
- * Sprint 2: delegates to deterministic catalog matchers. Sprint 3+ may plug an LLM here.
- */
-export class NoOpIntentInterpreter implements IntentInterpreter {
-  async interpretIntent(input: string, locale: SupportedLocale): Promise<MatchedIntent | null> {
-    return intentMatcher.matchIntent(input, locale);
-  }
-
-  async enhanceNavigation(_input: string, base: NavigationResult): Promise<NavigationResult> {
-    return base;
-  }
-}
-
-export const intentInterpreter = new NoOpIntentInterpreter();
+export { productionIntentInterpreter as intentInterpreter, ProductionIntentInterpreter, productionIntentInterpreter } from "./production-intent-interpreter";
+export { HttpIntentInterpreter, HttpInterpretationError, httpIntentInterpreter } from "./http-intent-interpreter";
+export { HybridIntentInterpreter, hybridIntentInterpreter } from "./hybrid-intent-interpreter";
+export { MockIntentInterpreter, mockIntentInterpreter } from "./mock-intent-interpreter";
+export { NoOpIntentInterpreter, noOpIntentInterpreter } from "./noop-intent-interpreter";
+export { logInterpretationDiagnostic } from "./interpretation-diagnostics";
+export {
+  validateInterpretationResult,
+  createFallbackInterpretation,
+  createNonCardanoInterpretation,
+  createProviderUnavailableInterpretation,
+} from "./validate-interpretation";

@@ -3,16 +3,21 @@ mappings:
     pathwayIds:
       - explore-cardano
   - intentId: wallets
-    pathwayIds: []
+    pathwayIds:
+      - get-started-with-ada
     fallbackPathwayId: explore-cardano
   - intentId: staking
-    pathwayIds: []
+    pathwayIds:
+      - stake-ada
+      - get-started-with-ada
     fallbackPathwayId: explore-cardano
   - intentId: build
-    pathwayIds: []
+    pathwayIds:
+      - start-building-on-cardano
     fallbackPathwayId: explore-cardano
   - intentId: governance
-    pathwayIds: []
+    pathwayIds:
+      - get-started-with-cardano-governance
     fallbackPathwayId: explore-cardano
   - intentId: infrastructure
     pathwayIds: []

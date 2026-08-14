@@ -110,3 +110,47 @@ resources:
   - id: crowdin-cardano-org
     title: cardano.org sur Crowdin
     description: Traduire des chaînes dans l'éditeur Crowdin pour la localisation.
+
+  - id: docs-cardano-wallet-types
+    title: Types de portefeuilles
+    description: Vue d'ensemble officielle des types de portefeuilles, des clés privées et des pratiques de sécurité essentielles.
+
+  - id: docs-cardano-keys
+    title: Clés Cardano
+    description: Lien entre clés de paiement, clés de staking et adresses, et importance de protéger vos clés.
+
+  - id: devportal-your-first-dapp
+    title: Votre première dApp
+    description: Curriculum du developer portal pour construire votre première dApp Cardano.
+
+  - id: devportal-connect-wallet
+    title: Connecter un wallet
+    description: Guide officiel pour connecter des wallets dans les intégrations dApp.
+
+  - id: devportal-transaction-building
+    title: Construction de transactions
+    description: Fondamentaux de la construction de transactions Cardano dans le curriculum développeur.
+
+  - id: docs-cardano-delegation
+    title: Délégation sur Cardano
+    description: Explication officielle de la délégation tout en gardant la garde.
+
+  - id: docs-cardano-how-to-delegate
+    title: Comment déléguer
+    description: Guide pratique de délégation dans la documentation officielle Cardano.
+
+  - id: docs-cardano-stake-pools
+    title: Stake pools
+    description: Rôle des stake pools et critères à considérer lors de la recherche.
+
+  - id: devportal-curriculum-smart-contracts
+    title: Curriculum smart contracts
+    description: Aperçu du parcours smart contracts sur le developer portal.
+
+  - id: devportal-drep-delegation
+    title: DRep et délégation
+    description: Place de la délégation DRep dans la gouvernance Cardano.
+
+  - id: docs-govtool-delegate-drep
+    title: Déléguer à un DRep
+    description: Documentation GovTool pour déléguer son pouvoir de vote à un DRep.

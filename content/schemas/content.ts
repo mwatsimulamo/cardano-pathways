@@ -68,7 +68,7 @@ export const catalogPathwaySchema = z.object({
   prerequisites: z.array(z.string()).default([]),
   status: z.enum(["published", "draft", "archived"]).default("published"),
   lastReviewedAt: z.string(),
-  kind: z.enum(["foundation", "learning", "action"]).default("learning"),
+  kind: z.enum(["foundation", "learning", "action", "specialization"]).default("learning"),
 });
 
 /** Step → catalog resource links (IDs only; canonical metadata lives in resources.yaml). */
@@ -94,6 +94,7 @@ export const localePathwaySchema = z.object({
   title: z.string(),
   description: z.string(),
   audience: z.string(),
+  expectedOutcome: z.string().optional(),
 });
 
 export const stepFrontmatterSchema = z.object({
@@ -178,6 +179,58 @@ export const catalogDirectionPathwaysSchema = z.object({
   mappings: z.array(directionPathwayMappingSchema),
 });
 
+export const pathwayOutcomeSchema = z.object({
+  pathwayId: z.string(),
+  suggestedPathwayIds: z.array(z.string()).default([]),
+  suggestedDirectionIds: z.array(z.string()).default([]),
+  ecosystemFallbackDirectionId: z.string().optional(),
+});
+
+export const catalogPathwayOutcomesSchema = z.object({
+  outcomes: z.array(pathwayOutcomeSchema),
+});
+
+const pathwayEntryConditionSchema = z.object({
+  specializationTrack: z.string().optional(),
+  intentId: z.string().optional(),
+  directionId: z.string().optional(),
+  roleId: z.string().optional(),
+  roleIdIn: z.array(z.string()).optional(),
+  familiarityIn: z.array(z.enum(["new", "basic", "user", "contributor"])).optional(),
+  devExperienceIn: z.array(devExperienceSchema).optional(),
+  devExperience: devExperienceSchema.optional(),
+  completedFoundation: z.boolean().optional(),
+  requiresRole: z.boolean().optional(),
+});
+
+export const pathwayEntryRuleSchema = z.object({
+  pathwayId: z.string(),
+  anyOf: z.array(pathwayEntryConditionSchema).optional(),
+  always: z.boolean().optional(),
+});
+
+export const catalogPathwayEntryRulesSchema = z.object({
+  rules: z.array(pathwayEntryRuleSchema),
+});
+
+export const specializationOptionSchema = z.object({
+  id: z.string(),
+  pathwayId: z.string().optional(),
+  ecosystemResourceIds: z.array(z.string()).default([]),
+  fallbackDirectionId: z.string().optional(),
+});
+
+export const pathwaySpecializationChoiceSchema = z.object({
+  pathwayId: z.string(),
+  stepId: z.string(),
+  questionId: z.string(),
+  options: z.array(specializationOptionSchema),
+});
+
+export const catalogPathwaySpecializationsSchema = z.object({
+  choices: z.array(pathwaySpecializationChoiceSchema),
+});
+
 export const intentDirectionMappingSchema = z.object({
   intentId: z.string(),
   directionId: z.string().nullable(),
@@ -191,6 +244,7 @@ export const catalogRoleOptionsSchema = z.object({
   contributeRole: z.record(z.object({ roleId: z.string() })).optional(),
 });
 
+export type PathwayOutcome = z.infer<typeof pathwayOutcomeSchema>;
 export type DirectionResourceRoute = z.infer<typeof directionResourceRouteSchema>;
 export type CatalogDirection = z.infer<typeof catalogDirectionSchema>;
 export type MatchLevel = "high" | "medium" | "low" | "none";
@@ -213,6 +267,7 @@ export interface UserContext {
   directionId?: string;
   roleId?: string;
   completedFoundation?: boolean;
+  specializationTrack?: string;
 }
 
 export interface PathwayRecommendation {
@@ -226,6 +281,7 @@ export interface PathwayRecommendation {
   reasonKey: string;
   status: RecommendationStatus;
   entryStepId?: string;
+  recommendedPrerequisiteIds?: string[];
 }
 
 export type PublisherType = z.infer<typeof publisherTypeSchema>;
@@ -271,6 +327,7 @@ export interface ResolvedPathway extends CatalogPathway {
   title: string;
   description: string;
   audience: string;
+  expectedOutcome?: string;
 }
 
 export interface NavigationResult {

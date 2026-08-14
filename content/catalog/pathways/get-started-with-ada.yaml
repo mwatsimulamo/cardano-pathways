@@ -1,0 +1,19 @@
+id: get-started-with-ada
+slug: get-started-with-ada
+goalIds: []
+stepOrder:
+  - ada-role
+  - choose-wallet
+  - wallet-safety
+  - receive-and-use
+  - staking-basics
+  - use-next-steps
+entryPoints:
+  - id: default
+    stepId: ada-role
+    labelKey: entry.default
+prerequisites:
+  - explore-cardano
+status: published
+kind: action
+lastReviewedAt: "2026-08-13"

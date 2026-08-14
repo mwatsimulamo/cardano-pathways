@@ -2,16 +2,36 @@ mappings:
   - directionId: learn
     pathwayIds: []
   - directionId: use
-    pathwayIds: []
+    pathwayIds:
+      - stake-ada
+      - get-started-with-ada
   - directionId: build
-    pathwayIds: []
+    pathwayIds:
+      - smart-contract-development
+      - contribute-to-cardano-open-source
+      - start-building-on-cardano
   - directionId: govern
-    pathwayIds: []
+    pathwayIds:
+      - delegate-governance-power
+      - get-started-with-cardano-governance
   - directionId: create
-    pathwayIds: []
+    pathwayIds:
+      - create-content-for-cardano
   - directionId: run
     pathwayIds: []
   - directionId: contribute
     pathwayIds: []
+  - directionId: contribute
+    roleId: content-creator
+    pathwayIds:
+      - create-content-for-cardano
+  - directionId: contribute
+    roleId: developer
+    pathwayIds:
+      - contribute-to-cardano-open-source
+  - directionId: contribute
+    roleId: open-source-contributor
+    pathwayIds:
+      - contribute-to-cardano-open-source
   - directionId: connect
     pathwayIds: []

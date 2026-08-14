@@ -1,12 +1,14 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import type { PathwayRecommendation, ResolvedPathway, ResolvedResource } from "../../../content/schemas/content";
+import { contentRepository } from "@/integrations/git-content/loader";
 import { StepResourceCard } from "@/shared/ui/StepResourceCard";
 
 interface RecommendationPanelProps {
   recommendation: PathwayRecommendation;
   reasonText: string;
   fallbackHint: string;
+  interpretationSummary?: string;
   pathway: ResolvedPathway | null;
   fallbackPathway: ResolvedPathway | null;
   ecosystemResources?: ResolvedResource[];
@@ -14,10 +16,15 @@ interface RecommendationPanelProps {
   onOpenGuided: () => void;
 }
 
+function pathwayHref(slug: string, entryStepId?: string): string {
+  return entryStepId ? `/pathways/${slug}/${entryStepId}` : `/pathways/${slug}`;
+}
+
 export function RecommendationPanel({
   recommendation,
   reasonText,
   fallbackHint,
+  interpretationSummary,
   pathway,
   fallbackPathway,
   ecosystemResources = [],
@@ -27,10 +34,14 @@ export function RecommendationPanel({
   const { t } = useTranslation();
 
   if (recommendation.status === "available" && pathway) {
-    const href = `/pathways/${pathway.slug}`;
+    const href = pathwayHref(
+      pathway.slug,
+      recommendation.entryStepId ??
+        contentRepository.resolveEntryStepId(pathway.id, { completedFoundation: true }),
+    );
     return (
       <div
-        className="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)] p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
+        className="discovery-panel"
         role="region"
         aria-live="polite"
         aria-labelledby="discovery-rec-title"
@@ -38,13 +49,19 @@ export function RecommendationPanel({
         <h3 id="discovery-rec-title" className="type-body font-bold text-[var(--color-text-primary)]">
           {t("discovery.panelSuggestedTitle")}
         </h3>
+        {interpretationSummary ? (
+          <p className="type-body mt-2 text-[var(--color-text-secondary)]">{interpretationSummary}</p>
+        ) : null}
         <p className="type-body mt-2 text-[var(--color-text-secondary)]">{reasonText}</p>
         <p className="type-body mt-3 font-semibold text-[var(--color-text-primary)]">{pathway.title}</p>
-        <p className="mt-6">
+        <div className="mt-6 flex flex-wrap items-center gap-4">
           <Link to={href} className="btn-primary inline-flex">
             {t("discovery.startPathway")}
           </Link>
-        </p>
+          <Link to="/pathways" className="type-body font-semibold text-[var(--color-brand)] underline-offset-2 hover:underline">
+            {t("pathwayLibrary.seeAllPathways")}
+          </Link>
+        </div>
       </div>
     );
   }
@@ -52,7 +69,7 @@ export function RecommendationPanel({
   if (recommendation.status === "direction_route" && ecosystemResources.length > 0) {
     return (
       <div
-        className="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)] p-6"
+        className="discovery-panel"
         role="region"
         aria-live="polite"
         aria-labelledby="discovery-rec-direction-title"
@@ -60,11 +77,14 @@ export function RecommendationPanel({
         <h3 id="discovery-rec-direction-title" className="type-body font-bold text-[var(--color-text-primary)]">
           {t("direction.panelRouteTitle")}
         </h3>
+        {interpretationSummary ? (
+          <p className="type-body mt-2 text-[var(--color-text-secondary)]">{interpretationSummary}</p>
+        ) : null}
         <p className="type-body mt-2 text-[var(--color-text-secondary)]">{reasonText}</p>
         <ul className="mt-5 grid gap-4 p-0 list-none sm:grid-cols-2">
           {ecosystemResources.map((resource) => (
             <li key={resource.id} className="min-h-full">
-              <StepResourceCard resource={resource} />
+              <StepResourceCard resource={resource} variant="row" />
             </li>
           ))}
         </ul>
@@ -75,7 +95,7 @@ export function RecommendationPanel({
   if (recommendation.status === "direction_pending") {
     return (
       <div
-        className="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)] p-6"
+        className="discovery-panel"
         role="region"
         aria-live="polite"
         aria-labelledby="discovery-rec-pending-title"
@@ -96,7 +116,7 @@ export function RecommendationPanel({
   if (recommendation.status === "intent_only") {
     return (
       <div
-        className="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)] p-6"
+        className="discovery-panel"
         role="region"
         aria-live="polite"
         aria-labelledby="discovery-rec-intent-title"
@@ -129,7 +149,7 @@ export function RecommendationPanel({
 
   return (
     <div
-      className="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)] p-6"
+      className="discovery-panel"
       role="region"
       aria-live="polite"
       aria-labelledby="discovery-rec-unknown-title"

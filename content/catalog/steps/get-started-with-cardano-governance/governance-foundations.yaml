@@ -1,0 +1,5 @@
+id: governance-foundations
+pathwayId: get-started-with-cardano-governance
+resourceIds:
+  - devportal-governance-model
+nextStepId: participation-landscape

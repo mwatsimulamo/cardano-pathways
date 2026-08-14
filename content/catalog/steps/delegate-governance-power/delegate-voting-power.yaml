@@ -1,0 +1,4 @@
+﻿id: delegate-voting-power
+pathwayId: delegate-governance-power
+resourceIds: [docs-govtool-delegate-drep]
+nextStepId: delegate-next-steps

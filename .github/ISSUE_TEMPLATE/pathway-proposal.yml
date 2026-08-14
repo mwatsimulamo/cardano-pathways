@@ -1,0 +1,75 @@
+name: Pathway proposal
+description: Propose a new structured pathway (discuss before large PRs)
+title: "[Pathway proposal] "
+labels: ["pathway", "content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for **new canonical pathways**. Small fixes to existing pathways can go straight to a PR.
+        Read [docs/contributing/pathways.md](https://github.com/mwatsimulamo/cardano-pathways/blob/main/docs/contributing/pathways.md) first.
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: User objective
+      description: What clear goal does this pathway solve?
+      placeholder: e.g. Help a wallet holder delegate governance voting power safely and understand DRep options.
+    validations:
+      required: true
+
+  - type: textarea
+    id: audience
+    attributes:
+      label: Target audience
+      description: Who is this for? What do they already know?
+    validations:
+      required: true
+
+  - type: textarea
+    id: why-pathway
+    attributes:
+      label: Why a pathway instead of an ecosystem route?
+      description: Why is structured step-by-step guidance necessary?
+    validations:
+      required: true
+
+  - type: textarea
+    id: journey
+    attributes:
+      label: Proposed journey (steps outline)
+      description: Rough step sequence and actions at each step.
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected outcome
+      description: What should the user be able to do or understand afterward?
+    validations:
+      required: true
+
+  - type: textarea
+    id: resources
+    attributes:
+      label: Known verified resources
+      description: URLs you have checked (HTTPS, publisher, purpose at each step).
+    validations:
+      required: true
+
+  - type: textarea
+    id: next-steps
+    attributes:
+      label: Where should the user go next?
+      description: Suggested pathways, directions, or ecosystem routes after completion.
+    validations:
+      required: true
+
+  - type: textarea
+    id: duplication
+    attributes:
+      label: Overlap with existing pathways
+      description: Does an existing pathway or route already cover this? If partial overlap, explain the difference.
+    validations:
+      required: true

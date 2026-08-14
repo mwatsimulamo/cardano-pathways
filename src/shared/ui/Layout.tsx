@@ -16,7 +16,7 @@ export function Layout({ children }: LayoutProps) {
       <Header />
       <main
         id="main-content"
-        className="surface-canvas flex-1 pb-[calc(var(--subscribe-overlap-half)+var(--subscribe-seam-offset))]"
+        className="surface-canvas flex-1 pb-[calc(var(--subscribe-overlap-half)+var(--subscribe-content-gap)+var(--subscribe-seam-offset))]"
       >
         {children}
       </main>

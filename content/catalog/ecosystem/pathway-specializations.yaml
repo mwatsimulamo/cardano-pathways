@@ -1,0 +1,16 @@
+choices:
+  - pathwayId: start-building-on-cardano
+    stepId: choose-your-track
+    questionId: buildTrack
+    options:
+      - id: smart-contracts
+        pathwayId: smart-contract-development
+      - id: open-source
+        pathwayId: contribute-to-cardano-open-source
+      - id: dapp
+        ecosystemResourceIds:
+          - devportal-your-first-dapp
+          - devportal-connect-wallet
+          - devportal-transaction-building
+      - id: not-sure
+        fallbackDirectionId: build

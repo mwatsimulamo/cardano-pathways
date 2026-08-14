@@ -1,16 +1,15 @@
-import { type ReactNode, useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { IntentField } from "@/shared/ui/IntentField";
-import { HeroEyebrowReveal } from "@/shared/ui/HeroEyebrowReveal";
+import { Section } from "@/shared/ui/Section";
+import { HomeHeroBanner } from "@/features/home/HomeHeroBanner";
 import { GuidedPathwayFinder } from "./GuidedPathwayFinder";
 import { RecommendationPanel } from "./RecommendationPanel";
+import { InterpretationFallbackPanel } from "./InterpretationFallbackPanel";
+import { ClarificationPanel } from "./ClarificationPanel";
 import { useDiscoveryRecommendation } from "./useDiscoveryRecommendation";
 
-interface DiscoverySectionProps {
-  goalsSlot: ReactNode;
-}
-
-export function DiscoverySection({ goalsSlot }: DiscoverySectionProps) {
+export function DiscoverySection() {
   const { t } = useTranslation();
   const [intentValue, setIntentValue] = useState("");
   const [guidedOpen, setGuidedOpen] = useState(false);
@@ -19,7 +18,12 @@ export function DiscoverySection({ goalsSlot }: DiscoverySectionProps) {
     recommendation,
     reasonText,
     fallbackHint,
+    interpretationSummary,
+    interpreting,
+    clarification,
+    providerUnavailable,
     submitIntent,
+    submitClarification,
     submitGuided,
     clearRecommendation,
     pathwayForRecommendation,
@@ -28,9 +32,9 @@ export function DiscoverySection({ goalsSlot }: DiscoverySectionProps) {
     locale,
   } = useDiscoveryRecommendation();
 
-  const handleIntentSubmit = () => {
-    if (!intentValue.trim()) return;
-    submitIntent(intentValue);
+  const handleIntentSubmit = async () => {
+    if (!intentValue.trim() || interpreting) return;
+    await submitIntent(intentValue);
   };
 
   const handleTryAgain = () => {
@@ -38,77 +42,111 @@ export function DiscoverySection({ goalsSlot }: DiscoverySectionProps) {
     setIntentValue("");
   };
 
+  const hasResultPanels =
+    interpreting ||
+    clarification ||
+    providerUnavailable ||
+    (recommendation && !clarification && !providerUnavailable);
+
   return (
-    <section
-      id="discovery"
-      aria-labelledby="discovery-heading"
-      className="surface-canvas border-t border-[var(--color-border)]"
-    >
-      <div className="layout-page page-section px-4 sm:px-8">
-        <div className="hero-eyebrow-wrap mx-auto max-w-2xl text-center">
-          <HeroEyebrowReveal />
-        </div>
+    <>
+      <HomeHeroBanner>
+        <div className="home-hero-banner__copy" aria-labelledby="discovery-heading">
+          <p className="section-eyebrow text-[var(--color-accent)]">{t("home.heroEyebrow")}</p>
 
-        <h2
-          id="discovery-heading"
-          className="type-section-title mx-auto mt-6 max-w-2xl text-center text-[var(--color-text-primary)]"
-        >
-          {t("discovery.sectionTitle")}
-        </h2>
-        <p className="type-support mx-auto mt-3 max-w-2xl text-center text-[var(--color-text-secondary)]">
-          {t("discovery.sectionHelp")}
-        </p>
+          <h1 id="discovery-heading" className="type-display home-hero-title mt-4 text-white">
+            {t("home.introTitleLead")}{" "}
+            <span className="text-[var(--color-accent)]">{t("home.introTitleHighlight")}</span>
+          </h1>
 
-        <div className="intent-field-discovery mx-auto mt-8 w-full max-w-2xl">
-          <IntentField
-            value={intentValue}
-            onChange={setIntentValue}
-            onSubmit={handleIntentSubmit}
-            resultSummary={
-              recommendation
-                ? recommendation.status === "available"
-                  ? t("discovery.resultAvailable")
-                  : recommendation.status === "direction_route"
-                    ? t("direction.resultRoute")
-                    : recommendation.status === "direction_pending"
-                      ? t("direction.resultPending")
-                      : recommendation.status === "intent_only"
-                        ? t("discovery.resultIntentOnly")
-                        : t("discovery.resultUnknown")
-                : undefined
-            }
-          />
-        </div>
+          <p className="home-hero-banner__lead mt-5 text-white/90">
+            <Trans
+              i18nKey="home.heroDescription"
+              components={{
+                bold: <strong className="font-bold text-white" />,
+              }}
+            />
+          </p>
 
-        <p className="mx-auto mt-4 max-w-2xl text-center">
-          <button
-            type="button"
-            className="type-body font-semibold text-[var(--color-brand)] underline-offset-2 hover:underline"
-            onClick={() => setGuidedOpen(true)}
-          >
-            {t("discovery.helpMeFindPathway")}
-          </button>
-        </p>
-
-        {recommendation && (
-          <div className="mx-auto max-w-2xl">
-            <RecommendationPanel
-              recommendation={recommendation}
-              reasonText={reasonText}
-              fallbackHint={fallbackHint}
-              pathway={pathwayForRecommendation}
-              fallbackPathway={fallbackPathway}
-              ecosystemResources={ecosystemResources}
-              onTryAgain={handleTryAgain}
-              onOpenGuided={() => setGuidedOpen(true)}
+          <div className="intent-field-hero mt-8 w-full">
+            <IntentField
+              value={intentValue}
+              onChange={setIntentValue}
+              onSubmit={handleIntentSubmit}
+              interpreting={interpreting}
+              showProminentSubmit
+              resultSummary={
+                interpreting
+                  ? undefined
+                  : recommendation
+                    ? recommendation.status === "available"
+                      ? t("discovery.resultAvailable")
+                      : recommendation.status === "direction_route"
+                        ? t("direction.resultRoute")
+                        : recommendation.status === "direction_pending"
+                          ? t("direction.resultPending")
+                          : recommendation.status === "intent_only"
+                            ? t("discovery.resultIntentOnly")
+                            : t("discovery.resultUnknown")
+                    : undefined
+              }
             />
           </div>
-        )}
 
-        <div id="discovery-goals" className="mt-10 space-y-10">
-          {goalsSlot}
+          <div className="home-hero-secondary mt-6">
+            <span className="type-support text-white/70">{t("discovery.sectionHelp")}</span>
+            <button
+              type="button"
+              className="type-body font-bold text-white underline-offset-2 hover:underline"
+              onClick={() => setGuidedOpen(true)}
+            >
+              {t("discovery.helpMeFindPathway")} →
+            </button>
+          </div>
         </div>
-      </div>
+      </HomeHeroBanner>
+
+      {hasResultPanels && (
+        <Section variant="canvas" className="home-hero-results" aria-live="polite">
+          <div className="layout-page px-4 py-8 sm:px-8 sm:py-10">
+            <div className="mx-auto max-w-2xl">
+              {interpreting && (
+                <p className="type-support text-[var(--color-text-muted)]">{t("discovery.interpreting")}</p>
+              )}
+
+              {clarification && !interpreting && (
+                <ClarificationPanel
+                  prompt={clarification}
+                  onAnswer={(questionId, answer) => submitClarification(questionId, answer)}
+                  onOpenGuided={() => setGuidedOpen(true)}
+                  onTryAgain={handleTryAgain}
+                />
+              )}
+
+              {providerUnavailable && !interpreting && (
+                <InterpretationFallbackPanel
+                  onOpenGuided={() => setGuidedOpen(true)}
+                  onTryAgain={handleTryAgain}
+                />
+              )}
+
+              {recommendation && !clarification && !providerUnavailable && (
+                <RecommendationPanel
+                  recommendation={recommendation}
+                  reasonText={reasonText}
+                  fallbackHint={fallbackHint}
+                  interpretationSummary={interpretationSummary}
+                  pathway={pathwayForRecommendation}
+                  fallbackPathway={fallbackPathway}
+                  ecosystemResources={ecosystemResources}
+                  onTryAgain={handleTryAgain}
+                  onOpenGuided={() => setGuidedOpen(true)}
+                />
+              )}
+            </div>
+          </div>
+        </Section>
+      )}
 
       <GuidedPathwayFinder
         open={guidedOpen}
@@ -119,6 +157,6 @@ export function DiscoverySection({ goalsSlot }: DiscoverySectionProps) {
           setGuidedOpen(false);
         }}
       />
-    </section>
+    </>
   );
 }

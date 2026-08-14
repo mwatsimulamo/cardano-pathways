@@ -1,0 +1,18 @@
+﻿id: contribute-to-cardano-open-source
+slug: contribute-to-cardano-open-source
+goalIds: []
+stepOrder:
+  - oss-ecosystem-map
+  - pick-a-project
+  - contribution-workflow
+  - first-contribution-step
+  - oss-next-steps
+entryPoints:
+  - id: default
+    stepId: oss-ecosystem-map
+    labelKey: entry.default
+prerequisites:
+  - start-building-on-cardano
+status: published
+kind: specialization
+lastReviewedAt: "2026-08-13"

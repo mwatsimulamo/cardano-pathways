@@ -1,0 +1,10 @@
+name: config.yml
+description: Issue template chooser
+blank_issues_enabled: true
+contact_links:
+  - name: Contribution guide
+    url: https://github.com/mwatsimulamo/cardano-pathways/blob/main/CONTRIBUTING.md
+    about: How to contribute pathways, resources, translations, and code
+  - name: Content style guide
+    url: https://github.com/mwatsimulamo/cardano-pathways/blob/main/docs/contributing/content-style.md
+    about: Editorial tone, neutrality, and financial/governance rules

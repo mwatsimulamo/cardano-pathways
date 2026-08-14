@@ -1,0 +1,33 @@
+name: Translation
+description: Coordinate or request a translation contribution
+title: "[Translation] "
+labels: ["translation", "content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Translation PRs are welcome. See [docs/contributing/translations.md](https://github.com/mwatsimulamo/cardano-pathways/blob/main/docs/contributing/translations.md).
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Target language
+      options:
+        - fr
+        - other (describe below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Which pathways, UI areas, or files will you translate?
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Coordination, terminology choices, or help needed from maintainers.

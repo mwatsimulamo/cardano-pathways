@@ -10,7 +10,7 @@ describe("HomePage", () => {
     cleanup();
   });
 
-  it("renders intro and explore goal", async () => {
+  it("renders hero and featured pathways", async () => {
     await i18n.changeLanguage("en");
 
     render(
@@ -21,7 +21,11 @@ describe("HomePage", () => {
       </I18nextProvider>,
     );
 
-    expect(screen.getByRole("heading", { level: 1, name: /what do you want to achieve/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 1, name: /what would you like to achieve with cardano/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: /explore pathways/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /get started with ada/i })).toBeInTheDocument();
     expect(screen.getAllByText("Explore Cardano").length).toBeGreaterThan(0);
   });
 
@@ -36,7 +40,13 @@ describe("HomePage", () => {
       </I18nextProvider>,
     );
 
-    expect(screen.getByRole("heading", { level: 1, name: /que voulez-vous accomplir/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: /que souhaitez-vous accomplir avec cardano/i,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: /explorer les parcours/i })).toBeInTheDocument();
     expect(screen.getAllByText("Explorer Cardano").length).toBeGreaterThan(0);
 
     await i18n.changeLanguage("en");

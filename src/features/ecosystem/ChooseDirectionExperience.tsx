@@ -3,18 +3,24 @@ import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { contentRepository } from "@/integrations/git-content/loader";
 import { pathwayMatcher } from "@/domain/navigation/pathway-matcher";
-import type { PathwayRecommendation, SupportedLocale } from "../../../content/schemas/content";
+import type { PathwayRecommendation, SupportedLocale, UserContext } from "../../../content/schemas/content";
 import { StepResourceCard } from "@/shared/ui/StepResourceCard";
 
 interface ChooseDirectionExperienceProps {
   locale: SupportedLocale;
   completedFoundation?: boolean;
+  userContext?: UserContext;
   onRecommendation: (recommendation: PathwayRecommendation) => void;
+}
+
+function pathwayHref(slug: string, entryStepId?: string): string {
+  return entryStepId ? `/pathways/${slug}/${entryStepId}` : `/pathways/${slug}`;
 }
 
 export function ChooseDirectionExperience({
   locale,
   completedFoundation = false,
+  userContext: extraContext,
   onRecommendation,
 }: ChooseDirectionExperienceProps) {
   const { t } = useTranslation();
@@ -30,6 +36,7 @@ export function ChooseDirectionExperience({
       locale,
       matchedIntent: null,
       userContext: {
+        ...extraContext,
         directionId,
         completedFoundation: completedFoundation ?? true,
       },
@@ -105,7 +112,16 @@ export function DirectionOutcomePanel({ recommendation, locale }: DirectionOutco
       <div className="mt-8 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)] p-6" role="status">
         <p className="type-body text-[var(--color-text-secondary)]">{reasonText}</p>
         <p className="type-body mt-2 font-bold text-[var(--color-text-primary)]">{pathway.title}</p>
-        <Link to={`/pathways/${pathway.slug}`} className="btn-primary mt-4 inline-flex">
+        <Link
+          to={pathwayHref(
+            pathway.slug,
+            recommendation.entryStepId ??
+              contentRepository.resolveEntryStepId(recommendation.pathwayId, {
+                completedFoundation: true,
+              }),
+          )}
+          className="btn-primary mt-4 inline-flex"
+        >
           {t("discovery.startPathway")}
         </Link>
       </div>

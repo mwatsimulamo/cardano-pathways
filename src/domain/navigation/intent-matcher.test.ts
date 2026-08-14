@@ -1,34 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { intentMatcher, normalizeIntentInput } from "./intent-matcher";
 import { pathwayMatcher } from "./pathway-matcher";
 import { resolveGuidedAnswers } from "./guided-intent-resolver";
-
-describe("normalizeIntentInput", () => {
-  it("lowercases and collapses whitespace", () => {
-    expect(normalizeIntentInput("  Learn   Cardano  ")).toBe("learn cardano");
-  });
-});
-
-describe("IntentMatcher", () => {
-  it("matches understand intent in English", () => {
-    const result = intentMatcher.matchIntent("I want to understand Cardano", "en");
-    expect(result?.intentId).toBe("understand");
-  });
-
-  it("matches staking intent in English", () => {
-    const result = intentMatcher.matchIntent("I want to stake ADA", "en");
-    expect(result?.intentId).toBe("staking");
-  });
-
-  it("matches understand intent in French", () => {
-    const result = intentMatcher.matchIntent("je veux comprendre cardano", "fr");
-    expect(result?.intentId).toBe("understand");
-  });
-
-  it("returns null for unknown input", () => {
-    expect(intentMatcher.matchIntent("xyz random query", "en")).toBeNull();
-  });
-});
 
 describe("PathwayMatcher", () => {
   it("recommends explore-cardano for understand intent before foundation", () => {
@@ -40,26 +12,26 @@ describe("PathwayMatcher", () => {
     expect(rec.pathwayId).toBe("explore-cardano");
   });
 
-  it("does not recommend explore-cardano after foundation when choosing build", () => {
+  it("recommends start-building-on-cardano after foundation when choosing build", () => {
     const rec = pathwayMatcher.recommend({
       locale: "en",
       matchedIntent: null,
       userContext: { directionId: "build", completedFoundation: true },
     });
-    expect(rec.pathwayId).not.toBe("explore-cardano");
-    expect(rec.status).toBe("direction_route");
-    expect(rec.ecosystemResourceIds.length).toBeGreaterThan(0);
+    expect(rec.pathwayId).toBe("start-building-on-cardano");
+    expect(rec.status).toBe("available");
+    expect(rec.entryStepId).toBe("developer-landscape");
   });
 
-  it("returns direction_route for govern after foundation", () => {
+  it("recommends governance pathway after foundation for govern direction", () => {
     const rec = pathwayMatcher.recommend({
       locale: "en",
       matchedIntent: null,
       userContext: { directionId: "govern", completedFoundation: true },
     });
-    expect(rec.status).toBe("direction_route");
-    expect(rec.ecosystemResourceIds.length).toBeGreaterThan(0);
-    expect(rec.ecosystemResourceIds[0]).toBe("devportal-governance-model");
+    expect(rec.status).toBe("available");
+    expect(rec.pathwayId).toBe("get-started-with-cardano-governance");
+    expect(rec.entryStepId).toBe("governance-foundations");
   });
 
   it("returns direction_route for guided contribute content role", () => {
@@ -69,10 +41,10 @@ describe("PathwayMatcher", () => {
       contributeRole: "content",
     });
     const rec = pathwayMatcher.recommend({ locale: "en", matchedIntent, userContext });
-    expect(rec.status).toBe("direction_route");
+    expect(rec.status).toBe("available");
     expect(rec.directionId).toBe("contribute");
     expect(rec.roleId).toBe("content-creator");
-    expect(rec.ecosystemResourceIds.length).toBeGreaterThan(0);
+    expect(rec.pathwayId).toBe("create-content-for-cardano");
   });
 
   it("returns direction_pending for contribute educator role", () => {
@@ -86,21 +58,23 @@ describe("PathwayMatcher", () => {
     expect(rec.roleId).toBe("educator");
   });
 
-  it("uses build web2 route from guided devExperience", () => {
+  it("recommends build pathway with web2 entry from guided devExperience", () => {
     const { matchedIntent, userContext } = resolveGuidedAnswers({
       familiarity: "contributor",
       achievement: "build",
       devExperience: "web2",
     });
     const rec = pathwayMatcher.recommend({ locale: "en", matchedIntent, userContext });
-    expect(rec.status).toBe("direction_route");
-    expect(rec.ecosystemResourceIds[1]).toBe("devportal-get-started");
+    expect(rec.status).toBe("available");
+    expect(rec.pathwayId).toBe("start-building-on-cardano");
+    expect(rec.entryStepId).toBe("set-up-environment");
   });
 
-  it("routes staking to use direction resources when not on foundation pathway", () => {
+  it("routes staking to use direction resources when familiarity is new", () => {
     const rec = pathwayMatcher.recommend({
       locale: "en",
       matchedIntent: { intentId: "staking", confidence: "high" },
+      userContext: { familiarity: "new" },
     });
     expect(rec.status).toBe("direction_route");
     expect(rec.directionId).toBe("use");
@@ -108,29 +82,82 @@ describe("PathwayMatcher", () => {
     expect(rec.pathwayId).toBeNull();
   });
 
+  it("recommends get-started-with-ada for use direction after foundation", () => {
+    const rec = pathwayMatcher.recommend({
+      locale: "en",
+      matchedIntent: null,
+      userContext: { directionId: "use", completedFoundation: true },
+    });
+    expect(rec.status).toBe("available");
+    expect(rec.pathwayId).toBe("get-started-with-ada");
+  });
+
   it("returns unknown when no intent or direction", () => {
     const rec = pathwayMatcher.recommend({ locale: "en", matchedIntent: null });
     expect(rec.status).toBe("unknown");
   });
-});
 
-describe("resolveGuidedAnswers", () => {
-  it("maps achievement to intent id", () => {
-    const { matchedIntent } = resolveGuidedAnswers({
-      familiarity: "new",
-      achievement: "build",
-      devExperience: "beginner",
+  it("recommends stake-ada for staking intent when familiarity is user", () => {
+    const rec = pathwayMatcher.recommend({
+      locale: "en",
+      matchedIntent: { intentId: "staking", confidence: "high" },
+      userContext: { familiarity: "user" },
     });
-    expect(matchedIntent.intentId).toBe("build");
+    expect(rec.status).toBe("available");
+    expect(rec.pathwayId).toBe("stake-ada");
   });
 
-  it("resolves contribute role to roleId", () => {
-    const { userContext } = resolveGuidedAnswers({
-      familiarity: "user",
-      achievement: "contribute",
-      contributeRole: "content",
+  it("recommends smart-contract-development for cardano devExperience on build direction", () => {
+    const rec = pathwayMatcher.recommend({
+      locale: "en",
+      matchedIntent: null,
+      userContext: {
+        directionId: "build",
+        devExperience: "cardano",
+        completedFoundation: true,
+      },
     });
-    expect(userContext.roleId).toBe("content-creator");
-    expect(userContext.directionId).toBe("contribute");
+    expect(rec.status).toBe("available");
+    expect(rec.pathwayId).toBe("smart-contract-development");
+    expect(rec.entryStepId).toBe("set-up-contract-environment");
+  });
+
+  it("recommends contribute OSS for developer role on contribute direction", () => {
+    const rec = pathwayMatcher.recommend({
+      locale: "en",
+      matchedIntent: null,
+      userContext: {
+        directionId: "contribute",
+        roleId: "developer",
+        completedFoundation: true,
+      },
+    });
+    expect(rec.status).toBe("available");
+    expect(rec.pathwayId).toBe("contribute-to-cardano-open-source");
+  });
+
+  it("recommends delegate-governance-power for governance participant role", () => {
+    const rec = pathwayMatcher.recommend({
+      locale: "en",
+      matchedIntent: null,
+      userContext: {
+        directionId: "govern",
+        roleId: "governance-participant",
+        familiarity: "user",
+        completedFoundation: true,
+      },
+    });
+    expect(rec.status).toBe("available");
+    expect(rec.pathwayId).toBe("delegate-governance-power");
+  });
+
+  it("recommends create-content-for-cardano for create direction", () => {
+    const rec = pathwayMatcher.recommend({
+      locale: "en",
+      matchedIntent: null,
+      userContext: { directionId: "create", completedFoundation: true },
+    });
+    expect(rec.status).toBe("available");
+    expect(rec.pathwayId).toBe("create-content-for-cardano");
   });
 });

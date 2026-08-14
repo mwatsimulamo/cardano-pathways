@@ -1,0 +1,6 @@
+id: wallet-safety
+pathwayId: get-started-with-ada
+resourceIds:
+  - docs-cardano-wallet-types
+  - docs-cardano-keys
+nextStepId: receive-and-use

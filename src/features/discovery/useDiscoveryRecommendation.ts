@@ -1,19 +1,90 @@
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import type {
+  ClarificationQuestionId,
+  InterpretationResult,
+} from "../../../content/schemas/interpretation";
 import type { PathwayRecommendation, SupportedLocale } from "../../../content/schemas/content";
 import { contentRepository } from "@/integrations/git-content/loader";
 import {
-  intentMatcher,
   pathwayMatcher,
-  resolveGuidedAnswers,
+  mergeUserContext,
+  saveUserContext,
   type GuidedAnswers,
+  resolveGuidedAnswers,
 } from "@/domain/navigation";
+import { normalizeInterpretation } from "@/domain/navigation/normalize-interpretation";
+import { mergeClarificationAnswer } from "@/domain/navigation/merge-clarification-answer";
+import { getInterpretationSummaryKey } from "@/domain/navigation/get-interpretation-summary-key";
+import { getClarificationPrompt, type ClarificationPrompt } from "@/domain/navigation/clarification-prompt";
+import { productionIntentInterpreter as intentInterpreter } from "@/integrations/ai-providers/production-intent-interpreter";
+import { NATURAL_LANGUAGE_INPUT_MAX_LENGTH } from "../../../content/schemas/interpretation";
+
+function applyInterpretation(
+  result: InterpretationResult,
+  locale: SupportedLocale,
+): {
+  recommendation: PathwayRecommendation | null;
+  interpretationSummary: string | null;
+  clarification: ClarificationPrompt | null;
+  pendingInterpretation: InterpretationResult | null;
+  providerUnavailable: boolean;
+} {
+  if (result.providerUnavailable) {
+    return {
+      recommendation: null,
+      interpretationSummary: null,
+      clarification: null,
+      pendingInterpretation: null,
+      providerUnavailable: true,
+    };
+  }
+
+  if (result.nonCardano) {
+    return {
+      recommendation: pathwayMatcher.recommend({ locale, matchedIntent: null }),
+      interpretationSummary: null,
+      clarification: null,
+      pendingInterpretation: null,
+      providerUnavailable: false,
+    };
+  }
+
+  if (result.needsClarification) {
+    return {
+      recommendation: null,
+      interpretationSummary: null,
+      clarification: getClarificationPrompt(result.needsClarification.questionId, locale),
+      pendingInterpretation: result,
+      providerUnavailable: false,
+    };
+  }
+
+  const { matchedIntent, userContext } = normalizeInterpretation(result);
+  const mergedContext = mergeUserContext(userContext);
+  saveUserContext(mergedContext);
+  const recommendation = pathwayMatcher.recommend({ locale, matchedIntent, userContext: mergedContext });
+  const summaryKey = getInterpretationSummaryKey(result);
+
+  return {
+    recommendation,
+    interpretationSummary: summaryKey,
+    clarification: null,
+    pendingInterpretation: null,
+    providerUnavailable: false,
+  };
+}
 
 export function useDiscoveryRecommendation() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const locale = i18n.language as SupportedLocale;
 
   const [recommendation, setRecommendation] = useState<PathwayRecommendation | null>(null);
+  const [interpretationSummaryKey, setInterpretationSummaryKey] = useState<string | null>(null);
+  const [interpreting, setInterpreting] = useState(false);
+  const [clarification, setClarification] = useState<ClarificationPrompt | null>(null);
+  const [pendingInterpretation, setPendingInterpretation] = useState<InterpretationResult | null>(null);
+  const [providerUnavailable, setProviderUnavailable] = useState(false);
 
   const copy = useMemo(
     () => contentRepository.getRecommendationCopy(locale) ?? { reasons: {}, fallbackHint: "" },
@@ -23,6 +94,11 @@ export function useDiscoveryRecommendation() {
     () => contentRepository.getEcosystemOutcomeCopy(locale),
     [locale],
   );
+
+  const interpretationSummary = useMemo(() => {
+    if (!interpretationSummaryKey) return "";
+    return t(interpretationSummaryKey);
+  }, [interpretationSummaryKey, t]);
 
   const reasonText = useMemo(() => {
     if (!recommendation) return "";
@@ -41,29 +117,71 @@ export function useDiscoveryRecommendation() {
     return copy.reasons[recommendation.reasonKey] ?? "";
   }, [recommendation, copy, ecosystemCopy]);
 
-  const submitIntent = useCallback(
-    (input: string) => {
-      const matched = intentMatcher.matchIntent(input, locale);
-      const rec = pathwayMatcher.recommend({ locale, matchedIntent: matched });
-      setRecommendation(rec);
-      return rec;
+  const clearRecommendation = useCallback(() => {
+    setRecommendation(null);
+    setInterpretationSummaryKey(null);
+    setClarification(null);
+    setPendingInterpretation(null);
+    setProviderUnavailable(false);
+  }, []);
+
+  const submitInterpretationResult = useCallback(
+    (result: InterpretationResult) => {
+      const outcome = applyInterpretation(result, locale);
+      setRecommendation(outcome.recommendation);
+      setInterpretationSummaryKey(outcome.interpretationSummary);
+      setClarification(outcome.clarification);
+      setPendingInterpretation(outcome.pendingInterpretation);
+      setProviderUnavailable(outcome.providerUnavailable);
+      return outcome.recommendation;
     },
     [locale],
+  );
+
+  const submitIntent = useCallback(
+    async (input: string) => {
+      const trimmed = input.trim().slice(0, NATURAL_LANGUAGE_INPUT_MAX_LENGTH);
+      if (!trimmed) return null;
+
+      setInterpreting(true);
+      setClarification(null);
+      setPendingInterpretation(null);
+      setProviderUnavailable(false);
+
+      try {
+        const result = await intentInterpreter.interpret(trimmed, locale);
+        return submitInterpretationResult(result);
+      } finally {
+        setInterpreting(false);
+      }
+    },
+    [locale, submitInterpretationResult],
+  );
+
+  const submitClarification = useCallback(
+    (questionId: ClarificationQuestionId, answer: string) => {
+      if (!pendingInterpretation) return null;
+      const merged = mergeClarificationAnswer(pendingInterpretation, questionId, answer);
+      return submitInterpretationResult(merged);
+    },
+    [pendingInterpretation, submitInterpretationResult],
   );
 
   const submitGuided = useCallback(
     (answers: GuidedAnswers) => {
       const { matchedIntent, userContext } = resolveGuidedAnswers(answers);
-      const rec = pathwayMatcher.recommend({ locale, matchedIntent, userContext });
+      const mergedContext = mergeUserContext(userContext);
+      saveUserContext(mergedContext);
+      const rec = pathwayMatcher.recommend({ locale, matchedIntent, userContext: mergedContext });
       setRecommendation(rec);
+      setInterpretationSummaryKey(null);
+      setClarification(null);
+      setPendingInterpretation(null);
+      setProviderUnavailable(false);
       return rec;
     },
     [locale],
   );
-
-  const clearRecommendation = useCallback(() => {
-    setRecommendation(null);
-  }, []);
 
   const pathwayForRecommendation = useMemo(() => {
     if (!recommendation?.pathwayId) return null;
@@ -84,7 +202,12 @@ export function useDiscoveryRecommendation() {
     recommendation,
     reasonText,
     fallbackHint: copy.fallbackHint,
+    interpretationSummary,
+    interpreting,
+    clarification,
+    providerUnavailable,
     submitIntent,
+    submitClarification,
     submitGuided,
     clearRecommendation,
     pathwayForRecommendation,

@@ -1,0 +1,136 @@
+# Contributing pathways
+
+A pathway is structured guidance for a **clear user objective**. A topic does not automatically deserve a pathway — prefer an [ecosystem route](../architecture/overview.md) when a short ordered resource list is enough.
+
+## When to propose a pathway
+
+Propose a pathway when structured steps add meaningful value: the user needs orientation, sequencing, and verified resources to reach a defined outcome.
+
+Prefer an **ecosystem route** (`content/catalog/ecosystem/direction-resources.yaml`) when:
+
+- The journey is mainly “read these official docs in order”
+- There is no distinct step-by-step learner journey
+- Example: *Build a Cardano dApp* remains a developer-portal curriculum route, not a full pathway
+
+## Before implementation — answer these questions
+
+1. What user objective does this pathway solve?
+2. Who is it for?
+3. Why is structured guidance necessary?
+4. What should the user be able to do or understand afterward?
+5. What verified resources support the journey?
+6. Where should the user go next?
+
+Open a [pathway proposal issue](https://github.com/mwatsimulamo/cardano-pathways/issues/new?template=pathway-proposal.yml) for significant new pathways. Small improvements to existing pathways can go directly to a PR.
+
+## Recommended workflow
+
+```
+Issue / proposal (significant pathways)
+        ↓
+Discussion and scope acceptance
+        ↓
+Content PR (catalog + locales)
+        ↓
+npm run content:validate
+        ↓
+Maintainer review (pathway checklist)
+        ↓
+Merge
+```
+
+## Files to create or update
+
+| Area | Location |
+|------|----------|
+| Pathway catalog | `content/catalog/pathways/{pathway-id}.yaml` |
+| Steps | `content/catalog/steps/{pathway-id}/*.yaml` |
+| Step Markdown | `content/locales/{en,fr}/steps/{pathway-id}/*.md` |
+| Pathway metadata | `content/locales/{en,fr}/pathways/{pathway-id}.yaml` |
+| Direction / intent mapping | `direction-pathways.yaml`, `intent-pathways.yaml` |
+| Exit / next steps | `content/catalog/ecosystem/pathway-outcomes.yaml` |
+| Entry rules (specialization) | `pathway-entry-rules.yaml` |
+| In-pathway tracks | `pathway-specializations.yaml` |
+| Home goal (optional) | `content/catalog/goals.yaml` + locale goals |
+
+## Catalog conventions
+
+- **Stable ID**: kebab-case, never renamed after publish (`stake-ada`, not `staking-pathway-v2`)
+- **Slug**: usually matches ID; used in URLs (`/pathways/stake-ada/...`)
+- **kind**: `foundation`, `action`, or `specialization`
+- **status**: `published` only when EN/FR and graph requirements are complete
+- **prerequisites**: guidance only — never block entry in code
+- **entryPoints**: `default` plus optional `devExperience:*` conditions
+
+## Step resources
+
+Steps declare **resource IDs only**. URLs and trust metadata live in `content/catalog/resources.yaml`.
+
+```yaml
+id: delegation-fundamentals
+pathwayId: stake-ada
+resourceIds:
+  - docs-cardano-staking
+nextStepId: choose-delegation-approach
+```
+
+Attach resources only where they help **that step**. Reuse IDs across steps; do not duplicate catalog entries.
+
+## Pathway outcomes
+
+Every published pathway needs a meaningful exit in `pathway-outcomes.yaml`:
+
+```yaml
+outcomes:
+  - pathwayId: stake-ada
+    suggestedPathwayIds: []
+    suggestedDirectionIds: [govern, learn]
+    ecosystemFallbackDirectionId: use
+```
+
+Add localized copy under `content/locales/{en,fr}/ecosystem/pathway-outcomes.yaml`.
+
+## Localization
+
+Required locales today: **English and French**. Each published pathway needs matching files under both `content/locales/en/` and `content/locales/fr/`.
+
+Run `npm run i18n:status` and `npm run content:validate` before opening a PR.
+
+## Validation
+
+`npm run content:validate` checks:
+
+- Zod schemas for catalog files
+- Unique pathway and resource IDs
+- Step → resource references
+- Direction routes and outcomes
+- Pathway graph integrity (cycles, unknown IDs)
+- Published pathway locale presence
+
+Fix errors using the message path and ID — e.g. `Pathway 'stake-ada' references unknown resource 'xyz' in step 'evaluate-pools'`.
+
+## Pathway review checklist
+
+Before merge, reviewers should confirm:
+
+| Criterion | Question |
+|-----------|----------|
+| **Purpose** | Does the pathway solve a clear user objective? |
+| **Audience** | Is the target user clear? |
+| **Structure** | Are steps meaningfully ordered? |
+| **Action** | Does the user understand what to do at each step? |
+| **Resources** | Are resources relevant and verified? |
+| **Neutrality** | Is content educational, not promotional? |
+| **Outcome** | Is `expectedOutcome` / pathway outcome meaningful? |
+| **Next step** | Does the pathway avoid a dead end? |
+| **Duplication** | Does an existing pathway already cover this? |
+| **Localization** | Are EN and FR complete? |
+| **Graph** | Are relationships valid? |
+
+If major criteria fail, do not publish yet.
+
+## Cross-direction routing
+
+Pathways are **canonical** — one ID per topic. Multiple directions or intents may map to the same pathway via `direction-pathways.yaml` and `intent-pathways.yaml`. Use `pathway-entry-rules.yaml` for deterministic specialization entry (no scoring).
+
+See also [resources.md](resources.md), [content-style.md](content-style.md), and [review-process.md](review-process.md).

@@ -1,0 +1,4 @@
+﻿id: research-stake-pools
+pathwayId: stake-ada
+resourceIds: [docs-cardano-stake-pools]
+nextStepId: delegate-in-wallet

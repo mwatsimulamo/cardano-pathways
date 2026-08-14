@@ -1,0 +1,62 @@
+outcomes:
+  - pathwayId: get-started-with-ada
+    suggestedPathwayIds:
+      - stake-ada
+    suggestedDirectionIds:
+      - build
+      - govern
+      - learn
+    ecosystemFallbackDirectionId: use
+
+  - pathwayId: start-building-on-cardano
+    suggestedPathwayIds:
+      - smart-contract-development
+      - contribute-to-cardano-open-source
+    suggestedDirectionIds:
+      - contribute
+      - run
+    ecosystemFallbackDirectionId: build
+
+  - pathwayId: get-started-with-cardano-governance
+    suggestedPathwayIds:
+      - delegate-governance-power
+    suggestedDirectionIds:
+      - contribute
+      - use
+    ecosystemFallbackDirectionId: govern
+
+  - pathwayId: stake-ada
+    suggestedPathwayIds: []
+    suggestedDirectionIds:
+      - govern
+      - build
+    ecosystemFallbackDirectionId: use
+
+  - pathwayId: smart-contract-development
+    suggestedPathwayIds:
+      - contribute-to-cardano-open-source
+    suggestedDirectionIds:
+      - build
+      - contribute
+    ecosystemFallbackDirectionId: build
+
+  - pathwayId: contribute-to-cardano-open-source
+    suggestedPathwayIds: []
+    suggestedDirectionIds:
+      - build
+      - create
+    ecosystemFallbackDirectionId: contribute
+
+  - pathwayId: delegate-governance-power
+    suggestedPathwayIds: []
+    suggestedDirectionIds:
+      - contribute
+      - use
+    ecosystemFallbackDirectionId: govern
+
+  - pathwayId: create-content-for-cardano
+    suggestedPathwayIds: []
+    suggestedDirectionIds:
+      - contribute
+      - connect
+    ecosystemFallbackDirectionId: create

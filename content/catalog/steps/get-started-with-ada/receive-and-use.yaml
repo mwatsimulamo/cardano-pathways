@@ -1,0 +1,6 @@
+id: receive-and-use
+pathwayId: get-started-with-ada
+resourceIds:
+  - docs-cardano-wallet-types
+  - docs-cardano-intro
+nextStepId: staking-basics

@@ -1,0 +1,25 @@
+pathways:
+  get-started-with-ada:
+    whereNext: Que voulez-vous faire ensuite avec Cardano ?
+    chooseHint: Choisissez une direction ou poursuivez avec des ressources vérifiées. Ceci n'est pas un conseil financier.
+  start-building-on-cardano:
+    whereNext: Où orienter votre parcours de développeur ?
+    chooseHint: Spécialisez-vous, contribuez ou explorez des ressources développeur vérifiées.
+  get-started-with-cardano-governance:
+    whereNext: Comment souhaitez-vous continuer à participer ?
+    chooseHint: Cardano Pathways explique comment participer, pas quelle décision politique prendre.
+  stake-ada:
+    whereNext: Que voulez-vous explorer après le staking ?
+    chooseHint: Approfondissez la gouvernance, construisez ou continuez avec des ressources vérifiées.
+  smart-contract-development:
+    whereNext: Où orienter votre travail sur les contrats ?
+    chooseHint: Contribuez à l'open source, continuez à construire ou suivez le curriculum du developer portal.
+  contribute-to-cardano-open-source:
+    whereNext: Comment poursuivre vos contributions ?
+    chooseHint: Revenez aux parcours build ou explorez create et connect.
+  delegate-governance-power:
+    whereNext: Après la délégation, comment rester impliqué ?
+    chooseHint: Suivez les propositions, contribuez ou continuez avec des ressources de gouvernance vérifiées.
+  create-content-for-cardano:
+    whereNext: Comment développer votre rôle de créateur ?
+    chooseHint: Rejoignez les communautés, contribuez officiellement ou approfondissez une autre direction.

@@ -1,0 +1,43 @@
+name: Outdated or broken content
+description: Report a link, fact, or copy that may need maintainer review
+title: "[Content report] "
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports help maintainers prioritize review. This does not automatically change catalog content.
+
+  - type: dropdown
+    id: content-type
+    attributes:
+      label: What needs review?
+      options:
+        - Resource URL (404, redirect, wrong page)
+        - Pathway or step copy (outdated or incorrect)
+        - Translation issue
+        - Navigation / graph suggestion
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: Pathway slug, step ID, resource ID, or URL in the app.
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested fix (optional)
+      description: Updated URL, corrected wording, or alternative resource if known.

@@ -278,3 +278,113 @@ resources:
     reviewedBy: "@cardano-pathways-maintainers"
     sourceNotes: "Crowdin project for cardano.org translations"
     type: tool
+
+  - id: docs-cardano-wallet-types
+    url: https://docs.cardano.org/about-cardano/new-to-cardano/types-of-wallets/
+    publisher: Input Output Global
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-08-13"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Official wallet types and security fundamentals"
+    type: documentation
+
+  - id: docs-cardano-keys
+    url: https://docs.cardano.org/about-cardano/learn/cardano-keys
+    publisher: Input Output Global
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-08-13"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Payment and staking keys overview in official docs"
+    type: documentation
+
+  - id: devportal-your-first-dapp
+    url: https://developers.cardano.org/docs/developers/curriculum/dapps/your-first-dapp/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-08-13"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Developer portal curriculum — build your first dApp"
+    type: documentation
+
+  - id: devportal-connect-wallet
+    url: https://developers.cardano.org/docs/developers/curriculum/dapps/connect-a-wallet/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-08-13"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Developer portal curriculum — wallet connection for dApps"
+    type: documentation
+
+  - id: devportal-transaction-building
+    url: https://developers.cardano.org/docs/developers/curriculum/start-building/transaction-building/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-08-13"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Developer portal curriculum — transaction building fundamentals"
+    type: documentation
+
+  - id: docs-cardano-delegation
+    url: https://docs.cardano.org/about-cardano/learn/delegation
+    publisher: Input Output Global
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-08-13"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Official delegation concepts for ADA holders"
+    type: documentation
+
+  - id: docs-cardano-how-to-delegate
+    url: https://docs.cardano.org/about-cardano/new-to-cardano/how-to-delegate
+    publisher: Input Output Global
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-08-13"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Step-oriented delegation guidance in official docs"
+    type: documentation
+
+  - id: docs-cardano-stake-pools
+    url: https://docs.cardano.org/about-cardano/learn/stake-pools
+    publisher: Input Output Global
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-08-13"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Stake pool role and selection context in official docs"
+    type: documentation
+
+  - id: devportal-curriculum-smart-contracts
+    url: https://developers.cardano.org/docs/developers/curriculum/smart-contracts/overview/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-08-13"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Developer portal smart contract curriculum overview"
+    type: documentation
+
+  - id: devportal-drep-delegation
+    url: https://developers.cardano.org/docs/developers/curriculum/staking-governance/drep-and-delegation/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-08-13"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "DRep delegation concepts in developer portal curriculum"
+    type: governance
+
+  - id: docs-govtool-delegate-drep
+    url: https://docs.gov.tools/cardano-govtool/using-govtool/delegating/delegate-to-a-drep
+    publisher: Cardano governance community
+    publisherType: ecosystem-project
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-08-13"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "GovTool guide for delegating to a DRep"
+    type: documentation

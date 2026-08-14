@@ -14,6 +14,7 @@ interface PathwayPreviewCardProps {
   stepCount: number;
   actionLabel: string;
   stats: PathwayStat[];
+  eyebrow?: string;
 }
 
 const statIcons = {
@@ -30,17 +31,20 @@ export function PathwayPreviewCard({
   stepCount,
   actionLabel,
   stats,
+  eyebrow,
 }: PathwayPreviewCardProps) {
   return (
-    <article className="surface-card overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
-      <div className="border-b border-[var(--color-border)] bg-[var(--color-brand-soft)] px-5 py-5 sm:px-6">
+    <article className="home-foundation-preview border-t border-[var(--color-border)] pt-14">
+      {eyebrow ? <p className="section-eyebrow text-[var(--color-brand)]">{eyebrow}</p> : null}
+      <div className={eyebrow ? "mt-5" : ""}>
         <PathMiniTrack stepCount={stepCount} currentIndex={0} />
       </div>
-      <div className="grid lg:grid-cols-[1fr_13rem]">
-        <div className="p-5 sm:p-6">
-          <h3 className="type-item-title text-[var(--color-text-primary)]">{title}</h3>
-          <p className="type-support mt-2 text-[var(--color-text-secondary)]">{description}</p>
-          <div className="mt-6">
+
+      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-16">
+        <div className="max-w-2xl">
+          <h3 className="type-section-title text-[var(--color-text-primary)]">{title}</h3>
+          <p className="type-support mt-4 text-[var(--color-text-secondary)]">{description}</p>
+          <div className="mt-8">
             <Button to={href}>
               <span className="inline-flex items-center gap-2">
                 {actionLabel}
@@ -49,19 +53,18 @@ export function PathwayPreviewCard({
             </Button>
           </div>
         </div>
-        <aside className="border-t border-[var(--color-border)] bg-[var(--color-brand-soft)] p-5 lg:border-t-0 lg:border-l">
-          <ul className="space-y-3 p-0 list-none">
-            {stats.map((stat) => {
-              const Icon = statIcons[stat.icon];
-              return (
-                <li key={stat.icon} className="flex items-center gap-2.5">
-                  <Icon size={16} aria-hidden="true" className="shrink-0 text-[var(--color-brand)]" />
-                  <span className="type-support text-[var(--color-text-primary)]">{stat.label}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </aside>
+
+        <ul className="grid gap-3 p-0 list-none sm:grid-cols-2 lg:grid-cols-1 lg:min-w-[12rem]">
+          {stats.map((stat) => {
+            const Icon = statIcons[stat.icon];
+            return (
+              <li key={stat.icon} className="flex items-center gap-2.5">
+                <Icon size={16} aria-hidden="true" className="shrink-0 text-[var(--color-brand)]" />
+                <span className="type-support text-[var(--color-text-primary)]">{stat.label}</span>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </article>
   );

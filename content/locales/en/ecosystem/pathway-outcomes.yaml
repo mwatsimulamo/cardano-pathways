@@ -1,0 +1,25 @@
+pathways:
+  get-started-with-ada:
+    whereNext: What do you want to do next with Cardano?
+    chooseHint: Choose a direction or continue with trusted resources. This is not financial advice.
+  start-building-on-cardano:
+    whereNext: Where should your builder journey go next?
+    chooseHint: Specialize further, contribute, or explore verified developer resources.
+  get-started-with-cardano-governance:
+    whereNext: How do you want to continue participating?
+    chooseHint: Cardano Pathways explains how to participate, not what political decision to make.
+  stake-ada:
+    whereNext: What do you want to explore after staking?
+    chooseHint: Deepen governance, build, or continue with verified resources.
+  smart-contract-development:
+    whereNext: Where should your contract work go next?
+    chooseHint: Contribute to open source, keep building, or follow the developer portal curriculum.
+  contribute-to-cardano-open-source:
+    whereNext: How do you want to keep contributing?
+    chooseHint: Return to build pathways or explore create and connect directions.
+  delegate-governance-power:
+    whereNext: After delegating, how do you want to stay involved?
+    chooseHint: Follow proposals, contribute, or continue with verified governance resources.
+  create-content-for-cardano:
+    whereNext: How do you want to grow as a creator?
+    chooseHint: Connect with communities, contribute officially, or deepen another direction.

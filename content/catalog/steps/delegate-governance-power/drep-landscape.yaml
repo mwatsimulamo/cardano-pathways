@@ -1,0 +1,4 @@
+﻿id: drep-landscape
+pathwayId: delegate-governance-power
+resourceIds: [devportal-drep-delegation]
+nextStepId: evaluate-dreps

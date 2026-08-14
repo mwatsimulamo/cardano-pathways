@@ -100,8 +100,11 @@ npm run preview
 | `npm run lint` | ESLint |
 | `npm run format` / `format:check` | Prettier |
 | `npm run i18n:status` | Writes `content/_meta/translation-status.yaml` |
+| `npm run content:validate` | Deterministic catalog validation (schemas, references, graph) |
+| `npm run content:status` | Informational content report (counts, review status, stale resources) |
+| `npm run content:check-links` | Optional external URL check (network-dependent, not CI-blocking) |
 
-CI on `main` (`.github/workflows/ci.yml`) runs i18n status, lint, format check, unit tests, build, and E2E.
+CI on `main` (`.github/workflows/ci.yml`) runs i18n status, **content validation**, lint, format check, unit tests, build, and E2E.
 
 ## Repository layout
 
@@ -118,14 +121,9 @@ docs/                     Architecture and translation notes
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) for:
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the contributor journey and links to focused guides under [docs/contributing/](docs/contributing/).
 
-- proposing and verifying ecosystem resources
-- mapping resources to directions (and optional roles)
-- translation workflow
-- code layer boundaries
-
-Issues and pull requests are welcome. For translations, follow [docs/translation.md](docs/translation.md).
+Issues and pull requests are welcome. For translations, see [docs/contributing/translations.md](docs/contributing/translations.md) and [docs/translation.md](docs/translation.md).
 
 ## License
 

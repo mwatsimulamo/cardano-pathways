@@ -110,3 +110,47 @@ resources:
   - id: crowdin-cardano-org
     title: cardano.org on Crowdin
     description: Translate strings in the Crowdin editor when you are ready to contribute localization work.
+
+  - id: docs-cardano-wallet-types
+    title: Types of Wallets
+    description: Official overview of wallet types, private keys, and essential security practices before using ADA.
+
+  - id: docs-cardano-keys
+    title: Cardano Keys
+    description: How payment and staking keys relate to addresses and why protecting keys matters for wallet security.
+
+  - id: devportal-your-first-dapp
+    title: Your First dApp
+    description: Developer portal curriculum for building your first Cardano dApp.
+
+  - id: devportal-connect-wallet
+    title: Connect a Wallet
+    description: Official guide for connecting wallets in dApp integrations.
+
+  - id: devportal-transaction-building
+    title: Transaction Building
+    description: Fundamentals of constructing Cardano transactions in the developer curriculum.
+
+  - id: docs-cardano-delegation
+    title: Delegation on Cardano
+    description: Official explanation of how delegation works while you retain custody.
+
+  - id: docs-cardano-how-to-delegate
+    title: How to Delegate
+    description: Practical delegation guidance from official Cardano documentation.
+
+  - id: docs-cardano-stake-pools
+    title: Stake Pools
+    description: What stake pools do and what to consider when researching pools.
+
+  - id: devportal-curriculum-smart-contracts
+    title: Smart Contract Curriculum
+    description: Developer portal overview of the smart contract learning path.
+
+  - id: devportal-drep-delegation
+    title: DRep and Delegation
+    description: How DRep delegation fits into Cardano governance.
+
+  - id: docs-govtool-delegate-drep
+    title: Delegate to a DRep
+    description: GovTool documentation for delegating voting power to a DRep.

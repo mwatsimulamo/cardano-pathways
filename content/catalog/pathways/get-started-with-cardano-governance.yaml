@@ -1,0 +1,19 @@
+id: get-started-with-cardano-governance
+slug: get-started-with-cardano-governance
+goalIds: []
+stepOrder:
+  - governance-foundations
+  - participation-landscape
+  - choose-participation-path
+  - use-governance-tools
+  - stay-informed
+  - govern-next-steps
+entryPoints:
+  - id: default
+    stepId: governance-foundations
+    labelKey: entry.default
+prerequisites:
+  - explore-cardano
+status: published
+kind: action
+lastReviewedAt: "2026-08-13"

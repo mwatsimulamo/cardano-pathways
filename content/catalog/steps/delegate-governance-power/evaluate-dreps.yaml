@@ -1,0 +1,4 @@
+﻿id: evaluate-dreps
+pathwayId: delegate-governance-power
+resourceIds: [gov-tools]
+nextStepId: delegate-voting-power
