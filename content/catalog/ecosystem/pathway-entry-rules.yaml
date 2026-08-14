@@ -1,18 +1,26 @@
 # Explicit conditions for when a pathway may be recommended (deterministic, ordered elsewhere).
-# Action pathways with always:true match when listed and canRecommendPathway passes.
+# Action pathways with always:true match when listed as candidates.
 # Specializations require a matching anyOf clause.
 
 rules:
   - pathwayId: stake-ada
     anyOf:
       - specializationTrack: stake
+        intentId: staking
       - intentId: staking
         familiarityIn: [user, contributor]
       - intentId: staking
         completedFoundation: true
 
   - pathwayId: get-started-with-ada
-    always: true
+    anyOf:
+      - intentId: wallets
+      - intentId: staking
+        familiarityIn: [user, contributor]
+      - intentId: staking
+        completedFoundation: true
+      - directionId: use
+        completedFoundation: true
 
   - pathwayId: smart-contract-development
     anyOf:

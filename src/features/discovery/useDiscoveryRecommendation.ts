@@ -7,10 +7,12 @@ import type {
 import type {
   PathwayRecommendation,
   SupportedLocale,
+  UserContext,
 } from "../../../content/schemas/content";
 import { contentRepository } from "@/integrations/git-content/loader";
 import {
   pathwayMatcher,
+  mergeGuidedUserContext,
   mergeUserContext,
   saveUserContext,
   type GuidedAnswers,
@@ -19,6 +21,7 @@ import {
 import { normalizeInterpretation } from "@/domain/navigation/normalize-interpretation";
 import { mergeClarificationAnswer } from "@/domain/navigation/merge-clarification-answer";
 import { getInterpretationSummaryKey } from "@/domain/navigation/get-interpretation-summary-key";
+import { getRecommendationExplanationKey } from "@/domain/navigation/get-recommendation-explanation-key";
 import {
   getClarificationPrompt,
   type ClarificationPrompt,
@@ -31,6 +34,7 @@ function applyInterpretation(
   locale: SupportedLocale,
 ): {
   recommendation: PathwayRecommendation | null;
+  userContext: UserContext | null;
   interpretationSummary: string | null;
   clarification: ClarificationPrompt | null;
   pendingInterpretation: InterpretationResult | null;
@@ -39,6 +43,7 @@ function applyInterpretation(
   if (result.providerUnavailable) {
     return {
       recommendation: null,
+      userContext: null,
       interpretationSummary: null,
       clarification: null,
       pendingInterpretation: null,
@@ -49,6 +54,7 @@ function applyInterpretation(
   if (result.nonCardano) {
     return {
       recommendation: pathwayMatcher.recommend({ locale, matchedIntent: null }),
+      userContext: null,
       interpretationSummary: null,
       clarification: null,
       pendingInterpretation: null,
@@ -59,6 +65,7 @@ function applyInterpretation(
   if (result.needsClarification) {
     return {
       recommendation: null,
+      userContext: null,
       interpretationSummary: null,
       clarification: getClarificationPrompt(
         result.needsClarification.questionId,
@@ -81,6 +88,7 @@ function applyInterpretation(
 
   return {
     recommendation,
+    userContext: mergedContext,
     interpretationSummary: summaryKey,
     clarification: null,
     pendingInterpretation: null,
@@ -95,6 +103,7 @@ export function useDiscoveryRecommendation() {
   const [recommendation, setRecommendation] = useState<PathwayRecommendation | null>(
     null,
   );
+  const [userContext, setUserContext] = useState<UserContext | null>(null);
   const [interpretationSummaryKey, setInterpretationSummaryKey] = useState<
     string | null
   >(null);
@@ -104,43 +113,23 @@ export function useDiscoveryRecommendation() {
     useState<InterpretationResult | null>(null);
   const [providerUnavailable, setProviderUnavailable] = useState(false);
 
-  const copy = useMemo(
-    () =>
-      contentRepository.getRecommendationCopy(locale) ?? {
-        reasons: {},
-        fallbackHint: "",
-      },
-    [locale],
-  );
-  const ecosystemCopy = useMemo(
-    () => contentRepository.getEcosystemOutcomeCopy(locale),
-    [locale],
-  );
-
   const interpretationSummary = useMemo(() => {
     if (!interpretationSummaryKey) return "";
     return t(interpretationSummaryKey);
   }, [interpretationSummaryKey, t]);
 
-  const reasonText = useMemo(() => {
+  const explanationText = useMemo(() => {
     if (!recommendation) return "";
-    if (recommendation.status === "unknown") return "";
-    if (
-      recommendation.status === "direction_route" ||
-      recommendation.status === "direction_pending" ||
-      recommendation.reasonKey.startsWith("direction_")
-    ) {
-      return (
-        ecosystemCopy?.reasons[recommendation.reasonKey] ??
-        ecosystemCopy?.reasons.direction_pending ??
-        ""
-      );
-    }
-    return copy.reasons[recommendation.reasonKey] ?? "";
-  }, [recommendation, copy, ecosystemCopy]);
+    const key = getRecommendationExplanationKey(
+      recommendation,
+      userContext ?? undefined,
+    );
+    return key ? t(key) : "";
+  }, [recommendation, userContext, t]);
 
   const clearRecommendation = useCallback(() => {
     setRecommendation(null);
+    setUserContext(null);
     setInterpretationSummaryKey(null);
     setClarification(null);
     setPendingInterpretation(null);
@@ -151,6 +140,7 @@ export function useDiscoveryRecommendation() {
     (result: InterpretationResult) => {
       const outcome = applyInterpretation(result, locale);
       setRecommendation(outcome.recommendation);
+      setUserContext(outcome.userContext);
       setInterpretationSummaryKey(outcome.interpretationSummary);
       setClarification(outcome.clarification);
       setPendingInterpretation(outcome.pendingInterpretation);
@@ -195,8 +185,9 @@ export function useDiscoveryRecommendation() {
 
   const submitGuided = useCallback(
     (answers: GuidedAnswers) => {
-      const { matchedIntent, userContext } = resolveGuidedAnswers(answers);
-      const mergedContext = mergeUserContext(userContext);
+      const { matchedIntent, userContext: guidedContext } =
+        resolveGuidedAnswers(answers);
+      const mergedContext = mergeGuidedUserContext(guidedContext);
       saveUserContext(mergedContext);
       const rec = pathwayMatcher.recommend({
         locale,
@@ -204,6 +195,7 @@ export function useDiscoveryRecommendation() {
         userContext: mergedContext,
       });
       setRecommendation(rec);
+      setUserContext(mergedContext);
       setInterpretationSummaryKey(null);
       setClarification(null);
       setPendingInterpretation(null);
@@ -218,11 +210,18 @@ export function useDiscoveryRecommendation() {
     return contentRepository.getPathwayById(recommendation.pathwayId, locale) ?? null;
   }, [recommendation, locale]);
 
-  const fallbackPathway = useMemo(() => {
-    if (!recommendation?.fallbackPathwayId) return null;
-    return (
-      contentRepository.getPathwayById(recommendation.fallbackPathwayId, locale) ?? null
-    );
+  const alternativePathways = useMemo(() => {
+    if (!recommendation?.alternativePathwayIds?.length) return [];
+    return recommendation.alternativePathwayIds
+      .map((id) => contentRepository.getPathwayById(id, locale))
+      .filter((pathway): pathway is NonNullable<typeof pathway> => Boolean(pathway));
+  }, [recommendation, locale]);
+
+  const closestPathway = useMemo(() => {
+    const closestId =
+      recommendation?.closestPathwayId ?? recommendation?.fallbackPathwayId;
+    if (!closestId || closestId === recommendation?.pathwayId) return null;
+    return contentRepository.getPathwayById(closestId, locale) ?? null;
   }, [recommendation, locale]);
 
   const ecosystemResources = useMemo(() => {
@@ -235,9 +234,8 @@ export function useDiscoveryRecommendation() {
 
   return {
     recommendation,
-    reasonText,
-    fallbackHint: copy.fallbackHint,
     interpretationSummary,
+    explanationText,
     interpreting,
     clarification,
     providerUnavailable,
@@ -246,7 +244,8 @@ export function useDiscoveryRecommendation() {
     submitGuided,
     clearRecommendation,
     pathwayForRecommendation,
-    fallbackPathway,
+    alternativePathways,
+    closestPathway,
     ecosystemResources,
     locale,
   };

@@ -24,11 +24,17 @@ describe("HomePage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /what would you like to achieve with cardano/i,
+        name: /find your path in the cardano ecosystem/i,
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: /explore pathways/i }),
+      screen.getByRole("heading", {
+        level: 2,
+        name: /where do you want to go with cardano/i,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: /start with a pathway/i }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /get started with ada/i }),
@@ -50,11 +56,17 @@ describe("HomePage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
+        name: /trouvez votre chemin dans l'écosystème cardano/i,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
         name: /que souhaitez-vous accomplir avec cardano/i,
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: /explorer les parcours/i }),
+      screen.getByRole("heading", { level: 2, name: /commencer par un parcours/i }),
     ).toBeInTheDocument();
     expect(screen.getAllByText("Explorer Cardano").length).toBeGreaterThan(0);
 

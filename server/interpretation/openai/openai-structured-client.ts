@@ -4,6 +4,7 @@ import type { InterpretApiLocale } from "../types";
 import { INTERPRETATION_JSON_SCHEMA } from "./interpretation-json-schema";
 import { buildSystemInstruction, buildUserMessage } from "./system-instruction";
 import { ProviderApiError } from "../providers/interpretation-provider";
+import { mapOpenAIClientError } from "./map-openai-error";
 
 export interface StructuredInterpretationRequest {
   model: string;
@@ -89,20 +90,4 @@ export function createOpenAIStructuredClient(
       };
     },
   };
-}
-
-function mapOpenAIClientError(error: unknown): Error {
-  if (error instanceof OpenAI.APIConnectionTimeoutError) {
-    return error;
-  }
-  if (error instanceof ProviderApiError) {
-    return error;
-  }
-  if (error instanceof OpenAI.APIError) {
-    return new ProviderApiError(error.message);
-  }
-  if (error instanceof Error) {
-    return error;
-  }
-  return new ProviderApiError("OpenAI request failed");
 }

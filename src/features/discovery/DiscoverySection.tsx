@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { IntentField } from "@/shared/ui/IntentField";
 import { Section } from "@/shared/ui/Section";
-import { HomeHeroBanner } from "@/features/home/HomeHeroBanner";
+import { SectionHeader } from "@/shared/ui/SectionHeader";
 import { GuidedPathwayFinder } from "./GuidedPathwayFinder";
 import { RecommendationPanel } from "./RecommendationPanel";
 import { InterpretationFallbackPanel } from "./InterpretationFallbackPanel";
@@ -16,9 +16,8 @@ export function DiscoverySection() {
 
   const {
     recommendation,
-    reasonText,
-    fallbackHint,
     interpretationSummary,
+    explanationText,
     interpreting,
     clarification,
     providerUnavailable,
@@ -27,7 +26,8 @@ export function DiscoverySection() {
     submitGuided,
     clearRecommendation,
     pathwayForRecommendation,
-    fallbackPathway,
+    alternativePathways,
+    closestPathway,
     ecosystemResources,
     locale,
   } = useDiscoveryRecommendation();
@@ -50,116 +50,94 @@ export function DiscoverySection() {
 
   return (
     <>
-      <HomeHeroBanner>
-        <div className="home-hero-banner__copy" aria-labelledby="discovery-heading">
-          <p className="section-eyebrow text-[var(--color-accent)]">
-            {t("home.heroEyebrow")}
-          </p>
+      <Section
+        variant="paper"
+        id="discovery"
+        scrollMargin
+        aria-labelledby="discovery-heading"
+        className="home-discovery-section"
+      >
+        <div className="layout-page home-section home-discovery-layout px-4 sm:px-8">
+          <SectionHeader
+            eyebrow={t("discovery.sectionEyebrow")}
+            title={t("discovery.sectionHeading")}
+            description={t("discovery.sectionDescription")}
+            titleId="discovery-heading"
+            headingLevel="h2"
+            wide
+            size="large"
+          />
 
-          <h1
-            id="discovery-heading"
-            className="type-display home-hero-title mt-4 text-white"
-          >
-            {t("home.introTitleLead")}{" "}
-            <span className="text-[var(--color-accent)]">
-              {t("home.introTitleHighlight")}
-            </span>
-          </h1>
-
-          <p className="home-hero-banner__lead mt-5 text-white/90">
-            <Trans
-              i18nKey="home.heroDescription"
-              components={{
-                bold: <strong className="font-bold text-white" />,
-              }}
-            />
-          </p>
-
-          <div className="intent-field-hero mt-8 w-full">
+          <div className="home-discovery-stage mt-10">
             <IntentField
               value={intentValue}
               onChange={setIntentValue}
               onSubmit={handleIntentSubmit}
               interpreting={interpreting}
-              showProminentSubmit
-              resultSummary={
-                interpreting
-                  ? undefined
-                  : recommendation
-                    ? recommendation.status === "available"
-                      ? t("discovery.resultAvailable")
-                      : recommendation.status === "direction_route"
-                        ? t("direction.resultRoute")
-                        : recommendation.status === "direction_pending"
-                          ? t("direction.resultPending")
-                          : recommendation.status === "intent_only"
-                            ? t("discovery.resultIntentOnly")
-                            : t("discovery.resultUnknown")
-                    : undefined
-              }
+              layout="discovery"
             />
-          </div>
 
-          <div className="home-hero-secondary mt-6">
-            <span className="type-support text-white/70">
-              {t("discovery.sectionHelp")}
-            </span>
-            <button
-              type="button"
-              className="type-body font-bold text-white underline-offset-2 hover:underline"
-              onClick={() => setGuidedOpen(true)}
-            >
-              {t("discovery.helpMeFindPathway")} →
-            </button>
+            <div className="home-discovery-guided mt-6">
+              <p className="home-discovery-guided__prompt type-body font-bold text-[var(--color-text-primary)]">
+                {t("discovery.guidedPrompt")}
+              </p>
+              <button
+                type="button"
+                className="home-discovery-guided__link type-body mt-2 inline-flex font-semibold text-[var(--color-brand)] underline-offset-2 hover:underline"
+                onClick={() => {
+                  clearRecommendation();
+                  setGuidedOpen(true);
+                }}
+              >
+                {t("discovery.useGuidedFinder")}
+              </button>
+            </div>
+
+            {hasResultPanels ? (
+              <div className="home-discovery-results mt-10" aria-live="polite">
+                {interpreting ? (
+                  <p className="type-support text-[var(--color-text-muted)]">
+                    {t("discovery.interpreting")}
+                  </p>
+                ) : null}
+
+                {clarification && !interpreting ? (
+                  <ClarificationPanel
+                    prompt={clarification}
+                    onAnswer={(questionId, answer) =>
+                      submitClarification(questionId, answer)
+                    }
+                    onOpenGuided={() => setGuidedOpen(true)}
+                    onTryAgain={handleTryAgain}
+                  />
+                ) : null}
+
+                {providerUnavailable && !interpreting ? (
+                  <InterpretationFallbackPanel
+                    onOpenGuided={() => setGuidedOpen(true)}
+                    onTryAgain={handleTryAgain}
+                  />
+                ) : null}
+
+                {recommendation && !clarification && !providerUnavailable ? (
+                  <RecommendationPanel
+                    recommendation={recommendation}
+                    locale={locale}
+                    interpretationSummary={interpretationSummary}
+                    explanationText={explanationText}
+                    pathway={pathwayForRecommendation}
+                    alternativePathways={alternativePathways}
+                    closestPathway={closestPathway}
+                    ecosystemResources={ecosystemResources}
+                    onTryAgain={handleTryAgain}
+                    onOpenGuided={() => setGuidedOpen(true)}
+                  />
+                ) : null}
+              </div>
+            ) : null}
           </div>
         </div>
-      </HomeHeroBanner>
-
-      {hasResultPanels && (
-        <Section variant="canvas" className="home-hero-results" aria-live="polite">
-          <div className="layout-page px-4 py-8 sm:px-8 sm:py-10">
-            <div className="mx-auto max-w-2xl">
-              {interpreting && (
-                <p className="type-support text-[var(--color-text-muted)]">
-                  {t("discovery.interpreting")}
-                </p>
-              )}
-
-              {clarification && !interpreting && (
-                <ClarificationPanel
-                  prompt={clarification}
-                  onAnswer={(questionId, answer) =>
-                    submitClarification(questionId, answer)
-                  }
-                  onOpenGuided={() => setGuidedOpen(true)}
-                  onTryAgain={handleTryAgain}
-                />
-              )}
-
-              {providerUnavailable && !interpreting && (
-                <InterpretationFallbackPanel
-                  onOpenGuided={() => setGuidedOpen(true)}
-                  onTryAgain={handleTryAgain}
-                />
-              )}
-
-              {recommendation && !clarification && !providerUnavailable && (
-                <RecommendationPanel
-                  recommendation={recommendation}
-                  reasonText={reasonText}
-                  fallbackHint={fallbackHint}
-                  interpretationSummary={interpretationSummary}
-                  pathway={pathwayForRecommendation}
-                  fallbackPathway={fallbackPathway}
-                  ecosystemResources={ecosystemResources}
-                  onTryAgain={handleTryAgain}
-                  onOpenGuided={() => setGuidedOpen(true)}
-                />
-              )}
-            </div>
-          </div>
-        </Section>
-      )}
+      </Section>
 
       <GuidedPathwayFinder
         open={guidedOpen}

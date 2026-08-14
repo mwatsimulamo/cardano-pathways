@@ -14,6 +14,8 @@ import {
   catalogIntentPathwaysSchema,
   catalogPathwayEntryRulesSchema,
   catalogPathwayOutcomesSchema,
+  catalogPathwayCheckpointsSchema,
+  localePathwayCheckpointsSchema,
   catalogPathwaySchema,
   catalogPathwaySpecializationsSchema,
   catalogResourcesSchema,
@@ -85,6 +87,9 @@ export function loadCatalogFromDisk(): CatalogSnapshot {
   const pathwayOutcomes = catalogPathwayOutcomesSchema.parse(
     readYaml(join(CATALOG, "ecosystem/pathway-outcomes.yaml")),
   ).outcomes;
+  const pathwayCheckpoints = catalogPathwayCheckpointsSchema.parse(
+    readYaml(join(CATALOG, "ecosystem/pathway-checkpoints.yaml")),
+  ).checkpoints;
   const pathwayEntryRules = catalogPathwayEntryRulesSchema.parse(
     readYaml(join(CATALOG, "ecosystem/pathway-entry-rules.yaml")),
   ).rules;
@@ -114,6 +119,8 @@ export function loadCatalogFromDisk(): CatalogSnapshot {
   const localeGoals: CatalogSnapshot["localeGoals"] = {};
   const localeFiles: CatalogSnapshot["localeFiles"] = {};
 
+  const localePathwayCheckpoints: CatalogSnapshot["localePathwayCheckpoints"] = {};
+
   for (const locale of ["en", "fr"]) {
     localeFiles[locale] = listLocaleFiles(locale);
     localePathways[locale] = listYamlFiles(join(LOCALES, locale, "pathways")).map(
@@ -121,6 +128,9 @@ export function loadCatalogFromDisk(): CatalogSnapshot {
     );
     const goalsFile = join(LOCALES, locale, "goals.yaml");
     localeGoals[locale] = localeGoalsSchema.parse(readYaml(goalsFile)).goals;
+    localePathwayCheckpoints[locale] = localePathwayCheckpointsSchema.parse(
+      readYaml(join(LOCALES, locale, "ecosystem/pathway-checkpoints.yaml")),
+    ).checkpoints;
   }
 
   return {
@@ -133,6 +143,8 @@ export function loadCatalogFromDisk(): CatalogSnapshot {
     directionResourceRoutes,
     directionPathwayMappings,
     pathwayOutcomes,
+    pathwayCheckpoints,
+    localePathwayCheckpoints,
     pathwayEntryRules,
     pathwaySpecializations,
     intentPathwayMappings,

@@ -4,13 +4,39 @@ import { StepResourceCard } from "./StepResourceCard";
 
 interface PathwayResourcesPanelProps {
   resources: ResolvedResource[];
+  variant?: "default" | "inline";
+  headingId?: string;
 }
 
-export function PathwayResourcesPanel({ resources }: PathwayResourcesPanelProps) {
+export function PathwayResourcesPanel({
+  resources,
+  variant = "default",
+  headingId = "resources-heading-inline",
+}: PathwayResourcesPanelProps) {
   const { t } = useTranslation();
 
   if (resources.length === 0) {
     return null;
+  }
+
+  if (variant === "inline") {
+    return (
+      <section aria-labelledby={headingId} className="pathway-resources-inline mt-10">
+        <h3
+          id={headingId}
+          className="pathway-resources-inline__label type-label text-[var(--color-text-muted)]"
+        >
+          {t("pathway.reading.goDeeper")}
+        </h3>
+        <ul className="pathway-resource-tiles mt-4 p-0 list-none">
+          {resources.map((resource) => (
+            <li key={resource.id} className="pathway-resource-tiles__item">
+              <StepResourceCard resource={resource} variant="pathway-tile" />
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
   }
 
   return (
@@ -24,13 +50,10 @@ export function PathwayResourcesPanel({ resources }: PathwayResourcesPanelProps)
       >
         {t("pathway.stepResources")}
       </h2>
-      <p className="type-support mt-2 max-w-2xl text-[var(--color-text-muted)]">
-        {t("pathway.stepResourcesHint")}
-      </p>
-      <ul className="mt-6 divide-y divide-[var(--color-border)] p-0 list-none">
+      <ul className="pathway-resource-tiles mt-6 p-0 list-none">
         {resources.map((resource) => (
-          <li key={resource.id}>
-            <StepResourceCard resource={resource} variant="row" />
+          <li key={resource.id} className="pathway-resource-tiles__item">
+            <StepResourceCard resource={resource} variant="pathway-tile" />
           </li>
         ))}
       </ul>

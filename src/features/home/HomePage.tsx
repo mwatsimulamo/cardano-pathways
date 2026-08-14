@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { contentRepository } from "@/integrations/git-content/loader";
 import { buildPathwayHref } from "@/domain/pathway-library";
+import { HomeHeroSection } from "@/features/home/HomeHeroSection";
 import { DiscoverySection } from "@/features/discovery/DiscoverySection";
 import {
   HOME_FEATURED_PATHWAY_SLUGS,
@@ -52,6 +53,7 @@ export function HomePage() {
 
   return (
     <>
+      <HomeHeroSection />
       <DiscoverySection />
 
       <Section variant="canvas" aria-labelledby="home-pathways-heading">

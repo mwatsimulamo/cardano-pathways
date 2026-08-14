@@ -1,36 +1,37 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router";
+import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { contentRepository } from "@/integrations/git-content/loader";
-import { pathwayMatcher } from "@/domain/navigation/pathway-matcher";
 import {
   loadUserContext,
   mergeUserContext,
 } from "@/domain/navigation/user-context-session";
-import type {
-  PathwayRecommendation,
-  SupportedLocale,
-  UserContext,
-} from "../../../content/schemas/content";
-import { StepResourceCard } from "@/shared/ui/StepResourceCard";
-import { DirectionOutcomePanel } from "@/features/ecosystem/ChooseDirectionExperience";
+import type { SupportedLocale } from "../../../content/schemas/content";
 
 interface PathwayOutcomePanelProps {
   pathwayId: string;
   locale: SupportedLocale;
+  variant?: "interactive" | "explore";
 }
 
 function pathwayHref(slug: string, entryStepId?: string): string {
   return entryStepId ? `/pathways/${slug}/${entryStepId}` : `/pathways/${slug}`;
 }
 
-export function PathwayOutcomePanel({ pathwayId, locale }: PathwayOutcomePanelProps) {
+export function PathwayOutcomePanel({
+  pathwayId,
+  locale,
+  variant = "interactive",
+}: PathwayOutcomePanelProps) {
   const { t } = useTranslation();
   const outcome = contentRepository.getPathwayOutcome(pathwayId);
   const copy = contentRepository.getPathwayOutcomeCopy(locale)?.pathways[pathwayId];
   const directionLabels = contentRepository.getDirectionLabels(locale);
-  const [selectedRecommendation, setSelectedRecommendation] =
-    useState<PathwayRecommendation | null>(null);
+  const baseUserContext = useMemo(
+    () => mergeUserContext({ completedFoundation: true, ...loadUserContext() }),
+    [],
+  );
 
   const suggestedPathways = useMemo(() => {
     if (!outcome) return [];
@@ -41,129 +42,77 @@ export function PathwayOutcomePanel({ pathwayId, locale }: PathwayOutcomePanelPr
       .filter((pathway): pathway is NonNullable<typeof pathway> => pathway != null);
   }, [outcome, locale]);
 
-  const fallbackResources = useMemo(() => {
-    if (!outcome?.ecosystemFallbackDirectionId) return [];
-    const ids = contentRepository.resolveDirectionResourceIds(
-      outcome.ecosystemFallbackDirectionId,
-    );
-    return contentRepository.getResourcesByIds(ids, locale);
-  }, [outcome, locale]);
-
-  const baseUserContext = useMemo(
-    () => mergeUserContext({ completedFoundation: true }),
-    [],
-  );
-
-  const handleDirectionSelect = (directionId: string) => {
-    const stored = loadUserContext();
-    const userContext: UserContext = {
-      ...stored,
-      ...baseUserContext,
-      directionId,
-    };
-    const recommendation = pathwayMatcher.recommend({
-      locale,
-      matchedIntent: null,
-      userContext,
-    });
-    setSelectedRecommendation(recommendation);
-  };
-
   if (!outcome) return null;
 
   return (
     <section
       aria-labelledby="pathway-outcome-heading"
-      className="mt-10 border-t border-[var(--color-border)] pt-8"
+      className="pathway-outcome-panel mt-10 pt-2"
     >
       <h2
         id="pathway-outcome-heading"
-        className="type-item-title text-[var(--color-text-primary)]"
+        className="pathway-outcome-panel__title type-section-title text-[var(--color-text-primary)]"
       >
         {copy?.whereNext ?? t("pathway.outcomeWhereNext")}
       </h2>
-      <p className="type-support mt-2 max-w-2xl text-[var(--color-text-secondary)]">
-        {copy?.chooseHint ?? t("pathway.outcomeChooseHint")}
-      </p>
+      {variant === "interactive" ? (
+        <p className="pathway-reading-prose type-body mt-4 text-[var(--color-text-secondary)]">
+          {copy?.chooseHint ?? t("pathway.outcomeChooseHint")}
+        </p>
+      ) : null}
 
       {suggestedPathways.length > 0 && (
-        <div className="mt-6">
-          <h3 className="type-body font-bold text-[var(--color-text-primary)]">
-            {t("pathway.outcomeSuggestedPathways")}
-          </h3>
-          <ul className="mt-3 grid gap-3 p-0 list-none sm:grid-cols-2">
-            {suggestedPathways.map((pathway) => (
-              <li key={pathway.id}>
-                <Link
-                  to={pathwayHref(
-                    pathway.slug,
-                    contentRepository.resolveEntryStepId(pathway.id, baseUserContext),
-                  )}
-                  className="surface-card block rounded-[var(--radius-lg)] border border-[var(--color-border)] p-4 transition-colors hover:border-[var(--color-brand)]"
-                >
-                  <span className="type-body font-bold text-[var(--color-text-primary)]">
-                    {pathway.title}
-                  </span>
-                  <span className="type-support mt-1 block text-[var(--color-text-secondary)]">
-                    {pathway.description}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="pathway-outcome-cards mt-6 grid gap-4 p-0 list-none sm:grid-cols-2">
+          {suggestedPathways.map((pathway) => (
+            <li key={pathway.id}>
+              <Link
+                to={pathwayHref(
+                  pathway.slug,
+                  contentRepository.resolveEntryStepId(pathway.id, baseUserContext),
+                )}
+                className="pathway-outcome-card block no-underline"
+              >
+                <span className="pathway-outcome-card__title type-body font-bold text-[var(--color-text-primary)]">
+                  {pathway.title}
+                </span>
+                <span className="pathway-outcome-card__description type-support mt-1 block text-[var(--color-text-secondary)]">
+                  {pathway.description}
+                </span>
+                <span className="pathway-outcome-card__action type-body mt-3 inline-flex items-center gap-1 font-semibold text-[var(--color-brand)]">
+                  {t("pathway.reading.explore")}
+                  <ArrowRight size={14} aria-hidden="true" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       )}
 
       {outcome.suggestedDirectionIds.length > 0 && (
-        <div className="mt-8">
-          <h3 className="type-body font-bold text-[var(--color-text-primary)]">
-            {t("pathway.outcomeSuggestedDirections")}
-          </h3>
-          <ul className="mt-3 grid gap-3 p-0 list-none sm:grid-cols-2">
-            {outcome.suggestedDirectionIds.map((directionId) => {
-              const label = directionLabels[directionId];
-              return (
-                <li key={directionId}>
-                  <button
-                    type="button"
-                    onClick={() => handleDirectionSelect(directionId)}
-                    aria-label={label?.title ?? directionId}
-                    className="surface-card w-full rounded-[var(--radius-lg)] border border-[var(--color-border)] p-4 text-left transition-colors hover:border-[var(--color-brand)]"
-                  >
-                    <span className="type-body font-bold text-[var(--color-text-primary)]">
-                      {label?.title ?? directionId}
-                    </span>
-                    <span className="type-support mt-1 block text-[var(--color-text-secondary)]">
-                      {label?.shortDescription}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
-
-      {selectedRecommendation && (
-        <DirectionOutcomePanel
-          recommendation={selectedRecommendation}
-          locale={locale}
-        />
-      )}
-
-      {fallbackResources.length > 0 && (
-        <div className="mt-8">
-          <h3 className="type-body font-bold text-[var(--color-text-primary)]">
-            {t("pathway.outcomeEcosystemResources")}
-          </h3>
-          <ul className="mt-4 grid gap-4 p-0 list-none sm:grid-cols-2">
-            {fallbackResources.map((resource) => (
-              <li key={resource.id} className="min-h-full">
-                <StepResourceCard resource={resource} />
+        <ul className="pathway-outcome-cards mt-6 grid gap-4 p-0 list-none sm:grid-cols-2">
+          {outcome.suggestedDirectionIds.map((directionId) => {
+            const label = directionLabels[directionId];
+            return (
+              <li key={directionId}>
+                <Link
+                  to={`/pathways?direction=${directionId}`}
+                  className="pathway-outcome-card block no-underline"
+                >
+                  <span className="pathway-outcome-card__eyebrow type-label text-[var(--color-text-muted)]">
+                    {label?.title ?? directionId}
+                  </span>
+                  <span className="pathway-outcome-card__description type-support mt-1 block text-[var(--color-text-secondary)]">
+                    {label?.shortDescription}
+                  </span>
+                  <span className="pathway-outcome-card__action type-body mt-3 inline-flex items-center gap-1 font-semibold text-[var(--color-brand)]">
+                    {t("pathway.reading.explore")}
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                </Link>
               </li>
-            ))}
-          </ul>
-        </div>
+            );
+          })}
+        </ul>
       )}
     </section>
   );

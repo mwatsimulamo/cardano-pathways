@@ -22,6 +22,9 @@
     "faq": "FAQ"
   },
   "home": {
+    "heroTitle": "Find your path in the <highlight>Cardano ecosystem</highlight>",
+    "heroLead": "Learn, use, build, govern, create, and contribute through clear pathways built around what you want to achieve.",
+    "heroExploreCta": "Explore pathways",
     "heroEyebrow": "Find your path in the Cardano ecosystem",
     "introTitleLead": "What would you like to",
     "introTitleHighlight": "achieve with Cardano?",
@@ -48,8 +51,8 @@
         "description": "Follow the steps, use verified resources and discover what comes next."
       }
     },
-    "explorePathwaysHeading": "Explore pathways",
-    "explorePathwaysDescription": "Follow step-by-step journeys based on what you want to do in Cardano.",
+    "explorePathwaysHeading": "Start with a pathway",
+    "explorePathwaysDescription": "Explore a few pathways from across the Cardano ecosystem.",
     "browseAllPathways": "Browse all pathways",
     "newToCardanoEyebrow": "New to Cardano?",
     "newToCardanoTitle": "Start with the foundations.",
@@ -89,6 +92,25 @@
     "contributeAction": "All changes are reviewed on GitHub before they go live."
   },
   "discovery": {
+    "sectionEyebrow": "Find your pathway",
+    "sectionHeading": "Where do you want to go with Cardano?",
+    "sectionDescription": "Describe your goal in your own words. We'll help you find the most relevant pathway or resources available in Cardano Pathways.",
+    "examplesLabel": "Try:",
+    "examples": {
+      "stake": "Stake my ADA",
+      "build": "Build on Cardano",
+      "contribute": "Contribute"
+    },
+    "exampleValues": {
+      "stake": "I want to stake my ADA",
+      "build": "I want to start building on Cardano",
+      "contribute": "I want to contribute to the Cardano ecosystem"
+    },
+    "guidedPrompt": "Not sure where to start?",
+    "useGuidedFinder": "Use Guided Finder →",
+    "intentPlaceholderDiscovery": "I want to start building on Cardano...",
+    "intentAriaLabel": "Describe your goal in Cardano",
+    "submitFind": "Find",
     "sectionTitle": "What do you want to achieve?",
     "sectionHelp": "Describe your goal in your own words, or let us guide you through a few quick questions.",
     "intentPlaceholder": "Search or type what you want to achieve...",
@@ -127,6 +149,46 @@
       "learn": "We understood that you want to learn the foundations of Cardano.",
       "infrastructure": "We understood that you are interested in running Cardano infrastructure.",
       "generic": "We understood your goal in the Cardano ecosystem."
+    },
+    "recommendation": {
+      "titleRecommended": "Recommended for you",
+      "titleClosest": "Closest available pathway",
+      "titleNoDirect": "No direct pathway yet",
+      "matchStrong": "Strong match",
+      "matchClosest": "Closest available",
+      "matchNoDirect": "No direct pathway yet",
+      "matchUnknown": "Needs clarification",
+      "alsoRelevant": "Also relevant",
+      "closestPathway": "Closest available pathway",
+      "helpfulResources": "Helpful resources",
+      "startThisPathway": "Start this pathway",
+      "stepCount_one": "{{count}} step",
+      "stepCount_other": "{{count}} steps",
+      "direction": {
+        "learn": "Learn",
+        "use": "Use",
+        "build": "Build",
+        "govern": "Govern",
+        "create": "Create",
+        "run": "Run",
+        "contribute": "Contribute",
+        "connect": "Connect"
+      },
+      "explanation": {
+        "strongMatch": "This published pathway matches what you described and gives you a clear place to begin.",
+        "buildWeb2Pathway": "You want to build on Cardano and already have Web development experience. This pathway gives you the right entry point into the Cardano development environment.",
+        "smartContractsPathway": "You already develop on Cardano and want to go deeper into validators and smart contracts. This pathway focuses on contract development fundamentals.",
+        "stakePathway": "You already use ADA and want to understand staking. This pathway explains delegation and how to stake safely.",
+        "governPathway": "You want to participate in Cardano governance. This pathway introduces how governance works and how to take your first steps.",
+        "contentPathway": "You create educational content and want to contribute to Cardano. This pathway shows how content fits in the ecosystem and where to start.",
+        "learnPathway": "You are new to Cardano and want to understand it. This foundation pathway helps you build the core concepts before going further.",
+        "buildPathway": "You want to build on Cardano. This pathway helps you set up your environment and understand what to explore next.",
+        "closestAvailable": "We do not currently have a dedicated pathway for this exact goal. Based on what you described, this is the closest available place to continue.",
+        "infrastructureClosest": "We do not currently have a dedicated pathway for becoming a Stake Pool Operator. Explore Cardano can help you strengthen ecosystem foundations before moving into infrastructure-specific resources.",
+        "infrastructurePending": "We understand your infrastructure goal, but Cardano Pathways does not yet have a complete pathway for it.",
+        "noDirectPathway": "We understand what you want to do, but Cardano Pathways does not currently have a complete pathway for this goal.",
+        "noDirectInfrastructure": "We do not currently have a dedicated pathway for becoming a Stake Pool Operator. These verified resources can help you continue while pathway coverage grows."
+      }
     }
   },
   "direction": {
@@ -161,6 +223,12 @@
     "entry": {
       "default": "Start from the beginning"
     },
+    "summarizePathway": "Summarize pathway",
+    "summaryLoading": "Summarizing pathway…",
+    "summaryUnavailable": "Pathway summary is unavailable right now.",
+    "summaryAtAGlance": "Pathway at a glance",
+    "summaryYouWillExplore": "You'll explore",
+    "summaryRecommendedBefore": "Recommended before",
     "outcomeWhereNext": "What should you do next?",
     "outcomeChooseHint": "Choose a direction, another pathway, or explore verified resources.",
     "outcomeSuggestedPathways": "Suggested pathways",
@@ -170,7 +238,41 @@
     "specializationHint": "Your choice routes you to a pathway or verified ecosystem resources.",
     "prerequisiteGuidanceTitle": "Recommended before this pathway",
     "prerequisiteGuidanceHint": "These are suggestions, not requirements. Experienced users can continue directly when their context supports it.",
-    "expectedOutcome": "Expected outcome"
+    "expectedOutcome": "Expected outcome",
+    "reading": {
+      "currentSection": "Current section",
+      "currentSectionShort": "{{current}} / {{total}}",
+      "pathwayOverview": "Overview",
+      "whatYouAccomplish": "What you'll accomplish",
+      "recommendedBefore": "Recommended before",
+      "prerequisiteHint": "Recommended, not required. Experienced users can continue directly when appropriate.",
+      "startReading": "Start reading",
+      "continueReading": "Continue reading",
+      "keyIdea": "Key idea",
+      "whatToLookFor": "What to look for",
+      "yourNextStep": "Your next step",
+      "beforeYouContinue": "Before you continue",
+      "beforeYouDelegate": "Before you delegate",
+      "goDeeper": "Go deeper",
+      "continueTo": "Continue to",
+      "pathwayComplete": "Pathway complete",
+      "completedTitle": "You've completed this pathway",
+      "stepCount": "{{count}} steps",
+      "explore": "Explore",
+      "browseAllPathways": "Browse all pathways",
+      "moreVerifiedResources": "More verified resources",
+      "exploreAllResources": "Explore all verified resources ({{count}})",
+      "resourceCaseIntro": "Each resource below is verified by Cardano Pathways. Open it when you want authoritative detail on this topic.",
+      "stepResourcesIntro": "Cardano Pathways gives you the essential steps and context to orient yourself. To go deeper on this topic, explore these verified resources.",
+      "sharedResourcesTitle": "Verified resources for this pathway",
+      "sharedResourcesIntro": "The sections above guide you through the essentials. These authoritative resources from the Cardano ecosystem help you explore further at your own pace."
+    },
+    "kind": {
+      "foundation": "Foundation",
+      "learning": "Learning",
+      "action": "Action",
+      "specialization": "Specialization"
+    }
   },
   "pathwayLibrary": {
     "eyebrow": "Pathways",

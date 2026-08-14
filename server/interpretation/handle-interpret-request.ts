@@ -10,6 +10,8 @@ import {
   ProviderTimeoutError,
   ProviderUnavailableError,
 } from "./providers/interpretation-provider";
+import { getProviderFailureReason } from "./openai/map-openai-error";
+import { logProviderDiagnostic } from "./provider-diagnostics";
 
 export interface InterpretHandlerSuccess {
   status: 200;
@@ -48,6 +50,7 @@ async function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T
 export async function handleInterpretRequest(
   method: string,
   rawBody: unknown,
+  env: NodeJS.ProcessEnv = process.env,
 ): Promise<InterpretHandlerResponse> {
   if (method !== "POST") {
     return failure(405, "method_not_allowed");
@@ -58,7 +61,7 @@ export async function handleInterpretRequest(
     return failure(400, "invalid_request");
   }
 
-  const provider = createInterpretationProvider();
+  const provider = createInterpretationProvider(env);
 
   try {
     const rawInterpretation = await withTimeout(
@@ -68,6 +71,10 @@ export async function handleInterpretRequest(
 
     const validated = interpretationResultSchema.safeParse(rawInterpretation);
     if (!validated.success) {
+      logProviderDiagnostic("provider_request_failed", {
+        provider: env.INTERPRET_PROVIDER?.trim().toLowerCase() ?? "unconfigured",
+        reason: "validation_failed",
+      });
       return failure(503, "validation_failed");
     }
 
@@ -77,11 +84,23 @@ export async function handleInterpretRequest(
     };
   } catch (error) {
     if (error instanceof ProviderUnavailableError) {
+      logProviderDiagnostic("provider_request_failed", {
+        provider: env.INTERPRET_PROVIDER?.trim().toLowerCase() ?? "unconfigured",
+        reason: getProviderFailureReason(error),
+      });
       return failure(503, "provider_unavailable");
     }
     if (error instanceof ProviderTimeoutError) {
+      logProviderDiagnostic("provider_request_failed", {
+        provider: env.INTERPRET_PROVIDER?.trim().toLowerCase() ?? "unconfigured",
+        reason: "timeout",
+      });
       return failure(504, "provider_timeout");
     }
+    logProviderDiagnostic("provider_request_failed", {
+      provider: env.INTERPRET_PROVIDER?.trim().toLowerCase() ?? "unconfigured",
+      reason: getProviderFailureReason(error),
+    });
     return failure(500, "internal_error");
   }
 }

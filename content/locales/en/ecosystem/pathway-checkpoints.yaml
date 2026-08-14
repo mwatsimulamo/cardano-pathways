@@ -1,0 +1,10 @@
+checkpoints:
+  stake-ada:
+    title: Before you continue
+    intro: A quick check before you take your next step.
+    continueLabel: Continue
+    items:
+      custody-understanding: I understand that delegation does not transfer my ADA to a stake pool operator.
+      pool-evaluation: I know what to consider when evaluating a stake pool.
+      wallet-delegation: I know where to initiate delegation from my wallet.
+      rewards-not-guaranteed: I understand that staking rewards are not guaranteed.

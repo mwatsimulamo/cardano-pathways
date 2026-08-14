@@ -15,6 +15,8 @@ import type {
   catalogIntentPathwaysSchema,
   catalogPathwayEntryRulesSchema,
   catalogPathwayOutcomesSchema,
+  catalogPathwayCheckpointsSchema,
+  localePathwayCheckpointsSchema,
   catalogPathwaySpecializationsSchema,
   catalogRoleOptionsSchema,
   localeGoalsSchema,
@@ -35,6 +37,11 @@ export interface CatalogSnapshot {
   directionResourceRoutes: z.infer<typeof catalogDirectionResourcesSchema>["routes"];
   directionPathwayMappings: z.infer<typeof catalogDirectionPathwaysSchema>["mappings"];
   pathwayOutcomes: z.infer<typeof catalogPathwayOutcomesSchema>["outcomes"];
+  pathwayCheckpoints: z.infer<typeof catalogPathwayCheckpointsSchema>["checkpoints"];
+  localePathwayCheckpoints: Record<
+    string,
+    z.infer<typeof localePathwayCheckpointsSchema>["checkpoints"]
+  >;
   pathwayEntryRules: z.infer<typeof catalogPathwayEntryRulesSchema>["rules"];
   pathwaySpecializations: z.infer<
     typeof catalogPathwaySpecializationsSchema

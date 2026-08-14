@@ -22,6 +22,9 @@
     "faq": "FAQ"
   },
   "home": {
+    "heroTitle": "Trouvez votre chemin dans <highlight>l'écosystème Cardano</highlight>",
+    "heroLead": "Apprenez, utilisez, développez, gouvernez, créez et contribuez grâce à des parcours clairs, construits autour de ce que vous voulez accomplir.",
+    "heroExploreCta": "Explorer les parcours",
     "heroEyebrow": "Trouvez votre chemin dans l'écosystème Cardano",
     "introTitleLead": "Que souhaitez-vous",
     "introTitleHighlight": "accomplir avec Cardano ?",
@@ -48,8 +51,8 @@
         "description": "Suivez les étapes, utilisez des ressources vérifiées et découvrez la suite."
       }
     },
-    "explorePathwaysHeading": "Explorer les parcours",
-    "explorePathwaysDescription": "Suivez des parcours pas à pas selon ce que vous voulez faire dans Cardano.",
+    "explorePathwaysHeading": "Commencer par un parcours",
+    "explorePathwaysDescription": "Explorez quelques parcours à travers l'écosystème Cardano.",
     "browseAllPathways": "Parcourir tous les parcours",
     "newToCardanoEyebrow": "Nouveau sur Cardano ?",
     "newToCardanoTitle": "Commencez par les fondamentaux.",
@@ -90,6 +93,25 @@
     "contributeAction": "Toutes les modifications sont revues sur GitHub avant publication."
   },
   "discovery": {
+    "sectionEyebrow": "Trouvez votre parcours",
+    "sectionHeading": "Que souhaitez-vous accomplir avec Cardano ?",
+    "sectionDescription": "Décrivez votre objectif avec vos mots. Nous vous aiderons à trouver le parcours ou les ressources les plus pertinents dans Cardano Pathways.",
+    "examplesLabel": "Essayer :",
+    "examples": {
+      "stake": "Staker mon ADA",
+      "build": "Développer sur Cardano",
+      "contribute": "Contribuer"
+    },
+    "exampleValues": {
+      "stake": "Je veux staker mon ADA",
+      "build": "Je veux commencer à développer sur Cardano",
+      "contribute": "Je veux contribuer à l'écosystème Cardano"
+    },
+    "guidedPrompt": "Vous ne savez pas par où commencer ?",
+    "useGuidedFinder": "Utiliser le parcours guidé →",
+    "intentPlaceholderDiscovery": "Je veux commencer à développer sur Cardano...",
+    "intentAriaLabel": "Décrivez votre objectif avec Cardano",
+    "submitFind": "Trouver",
     "sectionTitle": "Que voulez-vous accomplir ?",
     "sectionHelp": "Décrivez votre objectif avec vos mots, ou laissez-vous guider en quelques questions.",
     "intentPlaceholder": "Recherchez ou décrivez ce que vous voulez accomplir...",
@@ -128,6 +150,46 @@
       "learn": "Nous avons compris que vous souhaitez apprendre les fondamentaux de Cardano.",
       "infrastructure": "Nous avons compris que vous vous intéressez à l'infrastructure Cardano.",
       "generic": "Nous avons compris votre objectif dans l'écosystème Cardano."
+    },
+    "recommendation": {
+      "titleRecommended": "Recommandé pour vous",
+      "titleClosest": "Parcours le plus proche disponible",
+      "titleNoDirect": "Pas de parcours direct pour l'instant",
+      "matchStrong": "Correspondance forte",
+      "matchClosest": "Le plus proche disponible",
+      "matchNoDirect": "Pas de parcours direct",
+      "matchUnknown": "Besoin de précisions",
+      "alsoRelevant": "Également pertinent",
+      "closestPathway": "Parcours le plus proche disponible",
+      "helpfulResources": "Ressources utiles",
+      "startThisPathway": "Commencer ce parcours",
+      "stepCount_one": "{{count}} étape",
+      "stepCount_other": "{{count}} étapes",
+      "direction": {
+        "learn": "Apprendre",
+        "use": "Utiliser",
+        "build": "Développer",
+        "govern": "Gouverner",
+        "create": "Créer",
+        "run": "Opérer",
+        "contribute": "Contribuer",
+        "connect": "Connecter"
+      },
+      "explanation": {
+        "strongMatch": "Ce parcours publié correspond à ce que vous avez décrit et vous donne un point de départ clair.",
+        "buildWeb2Pathway": "Vous voulez développer sur Cardano avec une expérience Web. Ce parcours vous oriente vers le bon environnement de développement Cardano.",
+        "smartContractsPathway": "Vous développez déjà sur Cardano et souhaitez approfondir les validateurs et contrats intelligents. Ce parcours se concentre sur les fondamentaux du développement de contrats.",
+        "stakePathway": "Vous utilisez déjà des ADA et souhaitez comprendre le staking. Ce parcours explique la délégation et comment staker en toute sécurité.",
+        "governPathway": "Vous souhaitez participer à la gouvernance Cardano. Ce parcours présente son fonctionnement et vos premières étapes possibles.",
+        "contentPathway": "Vous créez du contenu éducatif et souhaitez contribuer à Cardano. Ce parcours montre comment le contenu s'inscrit dans l'écosystème.",
+        "learnPathway": "Vous découvrez Cardano et souhaitez le comprendre. Ce parcours fondateur vous aide à construire les concepts essentiels.",
+        "buildPathway": "Vous voulez développer sur Cardano. Ce parcours vous aide à configurer votre environnement et à voir quoi explorer ensuite.",
+        "closestAvailable": "Nous n'avons pas encore de parcours dédié à cet objectif précis. D'après ce que vous avez décrit, voici le parcours le plus proche disponible.",
+        "infrastructureClosest": "Nous n'avons pas encore de parcours dédié pour devenir opérateur de stake pool. Explorer Cardano peut renforcer vos bases avant d'aller vers des ressources d'infrastructure.",
+        "infrastructurePending": "Nous comprenons votre objectif d'infrastructure, mais Cardano Pathways n'a pas encore de parcours complet pour cela.",
+        "noDirectPathway": "Nous comprenons ce que vous voulez faire, mais Cardano Pathways n'a pas encore de parcours complet pour cet objectif.",
+        "noDirectInfrastructure": "Nous n'avons pas encore de parcours dédié pour devenir opérateur de stake pool. Ces ressources vérifiées peuvent vous aider en attendant."
+      }
     }
   },
   "direction": {
@@ -162,6 +224,12 @@
     "entry": {
       "default": "Commencer depuis le début"
     },
+    "summarizePathway": "Résumer le parcours",
+    "summaryLoading": "Résumé en cours…",
+    "summaryUnavailable": "Le résumé du parcours est indisponible pour le moment.",
+    "summaryAtAGlance": "Le parcours en bref",
+    "summaryYouWillExplore": "Vous explorerez",
+    "summaryRecommendedBefore": "Recommandé avant",
     "outcomeWhereNext": "Que faire ensuite ?",
     "outcomeChooseHint": "Choisissez une direction, un autre parcours ou des ressources vérifiées.",
     "outcomeSuggestedPathways": "Parcours suggérés",
@@ -171,7 +239,41 @@
     "specializationHint": "Votre choix vous oriente vers un parcours ou des ressources vérifiées.",
     "prerequisiteGuidanceTitle": "Recommandé avant ce parcours",
     "prerequisiteGuidanceHint": "Ce sont des suggestions, pas des obligations. Les utilisateurs expérimentés peuvent continuer directement si leur contexte le permet.",
-    "expectedOutcome": "Résultat attendu"
+    "expectedOutcome": "Résultat attendu",
+    "reading": {
+      "currentSection": "Section actuelle",
+      "currentSectionShort": "{{current}} / {{total}}",
+      "pathwayOverview": "Aperçu",
+      "whatYouAccomplish": "Ce que vous accomplirez",
+      "recommendedBefore": "Recommandé avant",
+      "prerequisiteHint": "Recommandation, pas une obligation. Les utilisateurs expérimentés peuvent continuer directement lorsque c'est pertinent.",
+      "startReading": "Commencer la lecture",
+      "continueReading": "Continuer la lecture",
+      "keyIdea": "Idée clé",
+      "whatToLookFor": "Ce qu'il faut examiner",
+      "yourNextStep": "Votre prochaine étape",
+      "beforeYouContinue": "Avant de continuer",
+      "beforeYouDelegate": "Avant de déléguer",
+      "goDeeper": "Pour approfondir",
+      "continueTo": "Continuer vers",
+      "pathwayComplete": "Parcours terminé",
+      "completedTitle": "Vous avez terminé ce parcours",
+      "stepCount": "{{count}} étapes",
+      "explore": "Explorer",
+      "browseAllPathways": "Parcourir tous les parcours",
+      "moreVerifiedResources": "Ressources vérifiées supplémentaires",
+      "exploreAllResources": "Explorer toutes les ressources vérifiées ({{count}})",
+      "resourceCaseIntro": "Chaque ressource ci-dessous est vérifiée par Cardano Pathways. Ouvrez-la lorsque vous souhaitez un détail officiel sur ce sujet.",
+      "stepResourcesIntro": "Cardano Pathways vous propose les étapes essentielles et le contexte pour vous orienter. Pour approfondir ce sujet, explorez ces ressources vérifiées.",
+      "sharedResourcesTitle": "Ressources vérifiées pour ce parcours",
+      "sharedResourcesIntro": "Les sections ci-dessus vous guident sur l'essentiel. Ces ressources officielles de l'écosystème Cardano vous permettent d'aller plus loin à votre rythme."
+    },
+    "kind": {
+      "foundation": "Fondations",
+      "learning": "Apprentissage",
+      "action": "Action",
+      "specialization": "Spécialisation"
+    }
   },
   "pathwayLibrary": {
     "eyebrow": "Parcours",

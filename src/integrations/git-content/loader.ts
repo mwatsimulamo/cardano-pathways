@@ -15,6 +15,7 @@ import {
   catalogIntentDirectionSchema,
   catalogRoleOptionsSchema,
   catalogPathwayOutcomesSchema,
+  catalogPathwayCheckpointsSchema,
   catalogPathwayEntryRulesSchema,
   catalogPathwaySpecializationsSchema,
   localeGoalsSchema,
@@ -22,6 +23,7 @@ import {
   stepFrontmatterSchema,
   type ResolvedGoal,
   type ResolvedPathway,
+  type ResolvedPathwayCheckpoint,
   type ResolvedResource,
   type ResolvedStep,
   type SupportedLocale,
@@ -37,6 +39,7 @@ import {
   validatePathwayCatalog,
 } from "./validate-catalog-resources";
 import { validatePathwayOutcomes } from "./validate-pathway-outcomes";
+import { validatePathwayCheckpoints } from "./validate-pathway-checkpoints";
 import { validatePathwayGraph } from "./validate-pathway-graph";
 import { resolveEntryStepId } from "./resolve-entry-step";
 import {
@@ -198,6 +201,11 @@ const catalogPathwayOutcomesFiles = import.meta.glob(
   { eager: true, query: "?raw", import: "default" },
 ) as Record<string, string>;
 
+const catalogPathwayCheckpointFiles = import.meta.glob(
+  "../../../content/catalog/ecosystem/pathway-checkpoints.yaml",
+  { eager: true, query: "?raw", import: "default" },
+) as Record<string, string>;
+
 const catalogPathwayEntryRulesFiles = import.meta.glob(
   "../../../content/catalog/ecosystem/pathway-entry-rules.yaml",
   { eager: true, query: "?raw", import: "default" },
@@ -228,9 +236,19 @@ const localeEcosystemGuidedContextFiles = import.meta.glob(
   { eager: true, query: "?raw", import: "default" },
 ) as Record<string, string>;
 
+const localePathwayCheckpointFiles = import.meta.glob(
+  "../../../content/locales/*/ecosystem/pathway-checkpoints.yaml",
+  { eager: true, query: "?raw", import: "default" },
+) as Record<string, string>;
+
 function loadPathwayOutcomesCatalog() {
   const raw = Object.values(catalogPathwayOutcomesFiles)[0];
   return catalogPathwayOutcomesSchema.parse(parseYaml(raw)).outcomes;
+}
+
+function loadPathwayCheckpointsCatalog() {
+  const raw = Object.values(catalogPathwayCheckpointFiles)[0];
+  return catalogPathwayCheckpointsSchema.parse(parseYaml(raw)).checkpoints;
 }
 
 function loadPathwayEntryRulesCatalog() {
@@ -379,6 +397,7 @@ export class GitContentRepository {
   private intentDirectionMappings = loadIntentDirectionMappings();
   private roleOptionsCatalog = loadRoleOptionsCatalog();
   private pathwayOutcomes = loadPathwayOutcomesCatalog();
+  private pathwayCheckpoints = loadPathwayCheckpointsCatalog();
   private pathwayEntryRules = loadPathwayEntryRulesCatalog();
   private pathwaySpecializations = loadPathwaySpecializationsCatalog();
 
@@ -397,6 +416,12 @@ export class GitContentRepository {
         this.catalogPathways.filter((p) => p.status === "published").map((p) => p.id),
       ),
       new Set(this.catalogDirections.map((direction) => direction.id)),
+    );
+    validatePathwayCheckpoints(
+      this.pathwayCheckpoints,
+      new Set(
+        this.catalogPathways.filter((p) => p.status === "published").map((p) => p.id),
+      ),
     );
     validatePathwayGraph(
       this.catalogPathways,
@@ -682,6 +707,64 @@ export class GitContentRepository {
 
   getPathwayOutcome(pathwayId: string) {
     return this.pathwayOutcomes.find((outcome) => outcome.pathwayId === pathwayId);
+  }
+
+  getPathwayCheckpoint(pathwayId: string) {
+    return this.pathwayCheckpoints.find(
+      (checkpoint) => checkpoint.pathwayId === pathwayId,
+    );
+  }
+
+  getPathwayCheckpointCopy(locale: SupportedLocale) {
+    return loadLocaleDiscoveryYaml<{
+      checkpoints: Record<
+        string,
+        {
+          title: string;
+          intro: string;
+          continueLabel: string;
+          items?: Record<string, string>;
+        }
+      >;
+    }>(locale, localePathwayCheckpointFiles)?.checkpoints;
+  }
+
+  getResolvedPathwayCheckpoint(
+    pathwayId: string,
+    locale: SupportedLocale,
+  ): ResolvedPathwayCheckpoint | null {
+    const checkpoint = this.getPathwayCheckpoint(pathwayId);
+    if (!checkpoint || checkpoint.type !== "checklist") {
+      return null;
+    }
+
+    const resolvedLocale = this.withFallbackLocale(locale);
+    const copy =
+      this.getPathwayCheckpointCopy(resolvedLocale)?.[pathwayId] ??
+      (resolvedLocale === sourceLocale
+        ? undefined
+        : this.getPathwayCheckpointCopy(sourceLocale)?.[pathwayId]);
+
+    if (!copy) return null;
+
+    const items = checkpoint.itemIds
+      .map((itemId) => ({
+        id: itemId,
+        label: copy.items?.[itemId] ?? "",
+      }))
+      .filter((item) => item.label.trim().length > 0);
+
+    if (!items.length) return null;
+
+    return {
+      pathwayId: checkpoint.pathwayId,
+      type: "checklist",
+      optional: checkpoint.optional,
+      title: copy.title,
+      intro: copy.intro,
+      continueLabel: copy.continueLabel,
+      items,
+    };
   }
 
   getPathwayOutcomeCopy(locale: SupportedLocale) {

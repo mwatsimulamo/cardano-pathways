@@ -1,0 +1,10 @@
+checkpoints:
+  stake-ada:
+    title: Avant de continuer
+    intro: Un bref contrôle avant votre prochaine étape.
+    continueLabel: Continuer
+    items:
+      custody-understanding: Je comprends que la délégation ne transfère pas mes ADA à un opérateur de stake pool.
+      pool-evaluation: Je sais quoi examiner lors de l'évaluation d'un stake pool.
+      wallet-delegation: Je sais où initier la délégation depuis mon portefeuille.
+      rewards-not-guaranteed: Je comprends que les récompenses de staking ne sont pas garanties.

@@ -11,6 +11,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { loadLocalEnvFiles } from "../server/interpretation/load-server-env";
 import { createInterpretationProvider } from "../server/interpretation/providers/create-provider";
 import { readOpenAIInterpretConfig } from "../server/interpretation/openai/config";
 import type { InterpretationResult } from "../content/schemas/interpretation";
@@ -59,6 +60,7 @@ function runCase(
 }
 
 async function main() {
+  loadLocalEnvFiles();
   const config = readOpenAIInterpretConfig();
   if (!config) {
     console.error(

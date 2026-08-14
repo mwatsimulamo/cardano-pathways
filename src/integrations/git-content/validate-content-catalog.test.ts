@@ -55,6 +55,8 @@ function minimalCatalog(overrides: Partial<CatalogSnapshot> = {}): CatalogSnapsh
         ecosystemFallbackDirectionId: "learn",
       },
     ],
+    pathwayCheckpoints: [],
+    localePathwayCheckpoints: { en: {}, fr: {} },
     pathwayEntryRules: [],
     pathwaySpecializations: [],
     intentPathwayMappings: [],

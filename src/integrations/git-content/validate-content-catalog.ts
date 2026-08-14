@@ -6,6 +6,7 @@ import {
 import { validateStepResourceReferences } from "./validate-step-resources";
 import { validateDirectionResourceReferences } from "./validate-direction-resources";
 import { validatePathwayOutcomes } from "./validate-pathway-outcomes";
+import { validatePathwayCheckpoints } from "./validate-pathway-checkpoints";
 import { validatePathwayGraph } from "./validate-pathway-graph";
 
 export function validateContentCatalog(catalog: CatalogSnapshot): void {
@@ -29,6 +30,11 @@ export function validateContentCatalog(catalog: CatalogSnapshot): void {
     publishedPathwayIds,
     new Set(catalog.directions.map((direction) => direction.id)),
   );
+
+  validatePathwayCheckpoints(catalog.pathwayCheckpoints, publishedPathwayIds, {
+    en: catalog.localePathwayCheckpoints.en,
+    fr: catalog.localePathwayCheckpoints.fr,
+  });
 
   validatePathwayGraph(
     catalog.pathways,

@@ -1,61 +1,77 @@
-import { Link, Navigate, useParams } from "react-router";
-
-import { ArrowLeft, ArrowRight } from "lucide-react";
-
+import { Link, Navigate, useNavigate, useParams } from "react-router";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-
 import { contentRepository } from "@/integrations/git-content/loader";
-
 import { PathwaySidebar } from "@/shared/ui/PathwaySidebar";
-
-import { PathwayStepNav } from "@/shared/ui/PathwayStepNav";
-
-import { WhyItMattersBlock } from "@/shared/ui/WhyItMattersBlock";
-
-import { ActionBlock } from "@/shared/ui/ActionBlock";
-
-import { PathwayResourcesPanel } from "@/shared/ui/PathwayResourcesPanel";
-
-import { Button } from "@/shared/ui/Button";
-
-import {
-  ChooseDirectionExperience,
-  DirectionOutcomePanel,
-} from "@/features/ecosystem/ChooseDirectionExperience";
-
-import { PathwayOutcomePanel } from "@/features/ecosystem/PathwayOutcomePanel";
-
-import { SpecializationChoicePanel } from "@/features/pathways/SpecializationChoicePanel";
-
-import { PathwayPrerequisitePanel } from "@/features/pathways/PathwayPrerequisitePanel";
-
+import { PathwayOverview } from "@/features/pathways/PathwayOverview";
+import { PathwayStepSection } from "@/features/pathways/PathwayStepSection";
+import { PathwayMobileNav } from "@/features/pathways/PathwayMobileNav";
+import { PathwaySharedResourcesSection } from "@/features/pathways/PathwaySharedResourcesSection";
+import { PathwayCheckpointSection } from "@/features/pathways/PathwayCheckpointSection";
+import { PathwayCompletionSection } from "@/features/pathways/PathwayCompletionSection";
+import { usePathwayScrollSpy } from "@/features/pathways/hooks/usePathwayScrollSpy";
 import type { PathwayRecommendation } from "../../../content/schemas/content";
-
-import { useState } from "react";
-
 import { loadUserContext } from "@/domain/navigation/user-context-session";
 
 export function PathwayPage() {
   const { slug, stepId } = useParams<{ slug: string; stepId?: string }>();
-
   const { t, i18n } = useTranslation();
-
   const locale = i18n.language;
-
+  const navigate = useNavigate();
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [exitRecommendation, setExitRecommendation] =
     useState<PathwayRecommendation | null>(null);
+
+  const pathway = slug ? contentRepository.getPathway(slug, locale) : null;
+  const steps = pathway ? contentRepository.getPathwaySteps(pathway.id, locale) : [];
+  const storedContext = loadUserContext();
+  const checkpoint = pathway
+    ? contentRepository.getResolvedPathwayCheckpoint(pathway.id, locale)
+    : null;
+
+  const hasPathwayOutcome = steps.some((step) =>
+    contentRepository.isPathwayOutcomeStep(pathway?.id ?? "", step.id),
+  );
+
+  const sectionIds = useMemo(() => {
+    const ids = ["overview", ...steps.map((step) => step.id)];
+    if (checkpoint) ids.push("checkpoint");
+    if (hasPathwayOutcome) ids.push("completion");
+    return ids;
+  }, [checkpoint, hasPathwayOutcome, steps]);
+
+  const scrollTargetId =
+    stepId && steps.some((step) => step.id === stepId) ? stepId : undefined;
+
+  const handleActiveChange = useCallback(
+    (sectionId: string) => {
+      if (!slug) return;
+      if (sectionId === "overview") {
+        navigate(`/pathways/${slug}`, { replace: true });
+        return;
+      }
+      if (sectionId === "checkpoint" || sectionId === "completion") {
+        return;
+      }
+      navigate(`/pathways/${slug}/${sectionId}`, { replace: true });
+    },
+    [navigate, slug],
+  );
+
+  const { activeSectionId, registerSection, scrollToSection } = usePathwayScrollSpy({
+    sectionIds,
+    initialSectionId: scrollTargetId,
+    onActiveChange: handleActiveChange,
+  });
 
   if (!slug) {
     return <Navigate to="/" replace />;
   }
 
-  const pathway = contentRepository.getPathway(slug, locale);
-
   if (!pathway) {
     return (
       <div className="layout-page px-4 py-12 sm:px-8">
         <p className="type-body">{t("pathway.notFound")}</p>
-
         <Link to="/" className="type-body mt-4 inline-block">
           {t("pathway.returnHome")}
         </Link>
@@ -63,178 +79,95 @@ export function PathwayPage() {
     );
   }
 
-  const steps = contentRepository.getPathwaySteps(pathway.id, locale);
-
-  const storedContext = loadUserContext();
-
-  const defaultEntryStepId = contentRepository.resolveEntryStepId(
-    pathway.id,
-    storedContext,
-  );
-
-  const activeStepId = stepId ?? defaultEntryStepId ?? steps[0]?.id;
-
-  const currentStep = steps.find((step) => step.id === activeStepId);
-
-  if (!currentStep) {
-    return <Navigate to={`/pathways/${slug}/${steps[0]?.id}`} replace />;
+  if (stepId && !steps.some((step) => step.id === stepId)) {
+    return <Navigate to={`/pathways/${slug}`} replace />;
   }
 
-  const currentIndex = steps.findIndex((step) => step.id === currentStep.id);
-
-  const previousStep = currentIndex > 0 ? steps[currentIndex - 1] : null;
-
-  const nextStep =
-    currentStep.nextStepId !== null
-      ? steps.find((step) => step.id === currentStep.nextStepId)
-      : null;
-
-  const resources = contentRepository.getResourcesByIds(
-    currentStep.resourceIds,
-    locale,
+  const activeStepIndex = Math.max(
+    0,
+    steps.findIndex((step) => step.id === activeSectionId),
   );
+  const mobileIndex = activeSectionId === "overview" ? 0 : activeStepIndex;
 
-  const isFoundationExit =
-    pathway.kind === "foundation" && currentStep.id === "next-steps";
-
-  const isPathwayOutcome = contentRepository.isPathwayOutcomeStep(
-    pathway.id,
-    currentStep.id,
-  );
-
-  const specializationChoice = contentRepository.getSpecializationChoice(
-    pathway.id,
-    currentStep.id,
-  );
-
-  const prerequisiteIds = pathway.prerequisites;
+  const handleStartReading = () => {
+    const firstStep = steps[0];
+    if (firstStep) scrollToSection(firstStep.id);
+  };
 
   return (
-    <div className="layout-page px-4 py-10 sm:px-8 sm:py-14">
-      <div className="grid gap-8 xl:grid-cols-[15rem_minmax(0,1fr)] xl:gap-12 2xl:grid-cols-[16rem_minmax(0,1fr)]">
+    <div className="pathway-reading-page layout-page px-4 py-10 sm:px-8 sm:py-14">
+      <PathwayMobileNav
+        steps={steps}
+        activeSectionId={activeSectionId}
+        activeIndex={mobileIndex}
+        open={mobileNavOpen}
+        onToggle={() => setMobileNavOpen((open) => !open)}
+        onSelect={scrollToSection}
+      />
+
+      <div className="pathway-reading-layout mt-4 lg:mt-0">
         <PathwaySidebar
           pathway={pathway}
-
           steps={steps}
-
-          currentStepId={currentStep.id}
-
-          pathwaySlug={slug}
-
-          currentIndex={currentIndex}
+          activeSectionId={activeSectionId}
+          onSelectSection={scrollToSection}
         />
 
-        <article className="min-w-0">
-          <div className="lg:hidden">
-            <PathwayStepNav
-              steps={steps}
-              currentStepId={currentStep.id}
-              pathwaySlug={slug}
-            />
-          </div>
-
-          <p className="tag-pill mt-4 lg:mt-0">
-            {t("pathway.stepOf", { current: currentIndex + 1, total: steps.length })}
-          </p>
-
-          <section aria-labelledby="step-title" className="mt-6">
-            <h2
-              id="step-title"
-              className="type-page-title max-w-3xl text-[var(--color-text-primary)]"
-            >
-              {currentStep.title}
-            </h2>
-
-            <div className="prose-width mt-6 space-y-5">
-              {currentStep.body.split("\n\n").map((paragraph) => (
-                <p
-                  key={paragraph.slice(0, 32)}
-
-                  className="text-reading type-body text-[var(--color-text-primary)]"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </section>
-
-          <WhyItMattersBlock
-            title={t("pathway.whyItMatters")}
-            content={currentStep.whyItMatters}
+        <article className="pathway-reading-main min-w-0">
+          <PathwayOverview
+            pathway={pathway}
+            steps={steps}
+            locale={locale}
+            registerRef={registerSection}
+            onStartReading={handleStartReading}
           />
 
-          <ActionBlock title={t("pathway.yourAction")} action={currentStep.action} />
-
-          <PathwayResourcesPanel resources={resources} />
-
-          {prerequisiteIds.length > 0 && currentIndex === 0 && (
-            <PathwayPrerequisitePanel
-              prerequisiteIds={prerequisiteIds}
-              locale={locale}
-            />
-          )}
-
-          {specializationChoice && (
-            <SpecializationChoicePanel choice={specializationChoice} locale={locale} />
-          )}
-
-          {isFoundationExit && (
-            <>
-              <ChooseDirectionExperience
+          <div className="pathway-reading-steps">
+            {steps.map((step, index) => (
+              <PathwayStepSection
+                key={step.id}
+                step={step}
+                index={index}
+                pathway={pathway}
                 locale={locale}
-
-                completedFoundation
-
                 userContext={storedContext}
-
-                onRecommendation={setExitRecommendation}
+                registerRef={registerSection}
+                exitRecommendation={exitRecommendation}
+                onExitRecommendation={setExitRecommendation}
               />
+            ))}
+          </div>
 
-              {exitRecommendation && (
-                <DirectionOutcomePanel
-                  recommendation={exitRecommendation}
-                  locale={locale}
-                />
-              )}
-            </>
-          )}
+          <PathwaySharedResourcesSection
+            pathway={pathway}
+            steps={steps}
+            locale={locale}
+          />
 
-          {isPathwayOutcome && (
-            <PathwayOutcomePanel pathwayId={pathway.id} locale={locale} />
-          )}
+          {checkpoint ? (
+            <PathwayCheckpointSection
+              checkpoint={checkpoint}
+              registerRef={registerSection}
+              onContinue={() => scrollToSection("completion")}
+            />
+          ) : null}
 
-          <nav
-            aria-label="Step navigation"
+          {hasPathwayOutcome ? (
+            <PathwayCompletionSection
+              pathway={pathway}
+              locale={locale}
+              registerRef={registerSection}
+            />
+          ) : null}
 
-            className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-border)] pt-10"
-          >
-            {previousStep ? (
-              <Link
-                to={`/pathways/${slug}/${previousStep.id}`}
-                className="btn-secondary min-h-11 px-4"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <ArrowLeft size={16} aria-hidden="true" />
-
-                  {t("pathway.previous")}
-                </span>
-              </Link>
-            ) : (
-              <span />
-            )}
-
-            {nextStep ? (
-              <Button to={`/pathways/${slug}/${nextStep.id}`}>
-                <span className="inline-flex items-center gap-2">
-                  {t("pathway.next")}
-
-                  <ArrowRight size={16} aria-hidden="true" />
-                </span>
-              </Button>
-            ) : (
-              <Button to="/">{t("pathway.exit")}</Button>
-            )}
-          </nav>
+          <footer className="pathway-reading-footer mt-16 border-t border-[var(--color-border)] pt-8">
+            <Link
+              to="/pathways"
+              className="type-body inline-flex font-semibold text-[var(--color-brand)] underline-offset-2 hover:underline"
+            >
+              {t("pathwayLibrary.seeAllPathways")}
+            </Link>
+          </footer>
         </article>
       </div>
     </div>

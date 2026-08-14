@@ -122,7 +122,7 @@ describe("HybridIntentInterpreter → PathwayMatcher", () => {
     expect(recommendation.pathwayId).toBe("stake-ada");
   });
 
-  it("D: French governance routes to governance pathway after foundation context", async () => {
+  it("D: French governance routes to delegate pathway for experienced users after foundation", async () => {
     const interpretation = await hybridIntentInterpreter.interpret(
       "J'utilise Cardano et je veux participer à la gouvernance.",
       "fr",
@@ -133,7 +133,7 @@ describe("HybridIntentInterpreter → PathwayMatcher", () => {
       matchedIntent,
       userContext: { ...userContext, completedFoundation: true },
     });
-    expect(recommendation.pathwayId).toBe("get-started-with-cardano-governance");
+    expect(recommendation.pathwayId).toBe("delegate-governance-power");
   });
 
   it("E: content creator routes to create-content-for-cardano", async () => {

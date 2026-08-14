@@ -17,14 +17,14 @@ export function WhyItMattersBlock({ title, content }: WhyItMattersBlockProps) {
           aria-hidden="true"
           className="mt-0.5 shrink-0 text-[var(--color-brand)]"
         />
-        <div className="prose-width">
+        <div className="min-w-0 flex-1">
           <h3
             id="why-heading"
             className="type-item-title text-[var(--color-text-primary)]"
           >
             {title}
           </h3>
-          <p className="type-support mt-2 text-[var(--color-text-secondary)]">
+          <p className="pathway-reading-prose type-support mt-2 text-[var(--color-text-secondary)]">
             {content}
           </p>
         </div>

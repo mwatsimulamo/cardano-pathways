@@ -21,3 +21,16 @@ export function loadUserContext(): UserContext | undefined {
 export function mergeUserContext(partial: UserContext): UserContext {
   return { ...loadUserContext(), ...partial };
 }
+
+/** Guided Finder replaces recommendation fields; only session progress carries over. */
+export function mergeGuidedUserContext(guided: UserContext): UserContext {
+  const session = loadUserContext();
+  return {
+    completedFoundation: session?.completedFoundation,
+    familiarity: guided.familiarity,
+    achievementIntentId: guided.achievementIntentId,
+    devExperience: guided.devExperience,
+    directionId: guided.directionId,
+    roleId: guided.roleId,
+  };
+}

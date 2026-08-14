@@ -24,7 +24,7 @@ export function ActionBlock({ title, action }: ActionBlockProps) {
         >
           <ArrowRight size={18} />
         </span>
-        <p className="type-body m-0 pt-1.5 font-medium text-[var(--color-text-primary)]">
+        <p className="type-body m-0 pt-1.5 font-medium text-[var(--color-text-primary)] pathway-reading-prose">
           {action}
         </p>
       </div>

@@ -1,0 +1,9 @@
+checkpoints:
+  - pathwayId: stake-ada
+    type: checklist
+    optional: true
+    itemIds:
+      - custody-understanding
+      - pool-evaluation
+      - wallet-delegation
+      - rewards-not-guaranteed

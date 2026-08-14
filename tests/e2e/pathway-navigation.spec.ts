@@ -6,7 +6,7 @@ test("user can navigate from goal to pathway resource", async ({ page }) => {
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: /what would you like to achieve with cardano/i,
+      name: /find your path in the cardano ecosystem/i,
     }),
   ).toBeVisible();
 
@@ -22,7 +22,7 @@ test("user can navigate from goal to pathway resource", async ({ page }) => {
     page.getByRole("heading", { name: "What is Cardano?", level: 2 }),
   ).toBeVisible();
 
-  const resourceLink = page.getByRole("link", { name: /open resource/i }).first();
+  const resourceLink = page.locator('a[href^="https://"]').first();
   await expect(resourceLink).toBeVisible();
   await expect(resourceLink).toHaveAttribute("href", /^https:\/\//);
 });
@@ -31,16 +31,16 @@ test("direct discovery recommends explore pathway", async ({ page }) => {
   await page.goto("/");
 
   await page
-    .getByRole("searchbox", { name: /search or type what you want/i })
+    .getByRole("searchbox", { name: /describe your goal in cardano/i })
     .fill("I want to understand Cardano");
   await page
-    .getByRole("searchbox", { name: /search or type what you want/i })
+    .getByRole("searchbox", { name: /describe your goal in cardano/i })
     .press("Enter");
 
   await expect(
-    page.getByRole("region", { name: /your suggested path/i }),
+    page.getByRole("region", { name: /recommended for you/i }),
   ).toBeVisible();
-  await page.getByRole("link", { name: /start pathway/i }).click();
+  await page.getByRole("link", { name: /start this pathway/i }).click();
 
   await expect(
     page.getByRole("heading", { name: "Explore Cardano", level: 1 }),
@@ -50,7 +50,7 @@ test("direct discovery recommends explore pathway", async ({ page }) => {
 test("guided discovery recommends explore pathway", async ({ page }) => {
   await page.goto("/");
 
-  await page.getByRole("button", { name: /help me find my pathway/i }).click();
+  await page.getByRole("button", { name: /use guided finder/i }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
 
   await page.getByLabel(/new to cardano/i).check();
@@ -59,7 +59,7 @@ test("guided discovery recommends explore pathway", async ({ page }) => {
   await page.getByLabel(/understand cardano/i).check();
   await page.getByRole("button", { name: /see recommendation/i }).click();
 
-  await expect(page.getByRole("link", { name: /start pathway/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /start this pathway/i })).toBeVisible();
 });
 
 test("staking intent shows use direction resources without fake pathway", async ({
@@ -68,10 +68,10 @@ test("staking intent shows use direction resources without fake pathway", async 
   await page.goto("/");
 
   await page
-    .getByRole("searchbox", { name: /search or type what you want/i })
+    .getByRole("searchbox", { name: /describe your goal in cardano/i })
     .fill("stake ada");
   await page
-    .getByRole("searchbox", { name: /search or type what you want/i })
+    .getByRole("searchbox", { name: /describe your goal in cardano/i })
     .press("Enter");
 
   await expect(
@@ -80,9 +80,12 @@ test("staking intent shows use direction resources without fake pathway", async 
   await page.getByRole("button", { name: /new to cardano/i }).click();
 
   await expect(
-    page.getByRole("region", { name: /recommended places to continue/i }),
+    page.getByRole("region", { name: /no direct pathway yet/i }),
   ).toBeVisible();
-  await expect(page.getByRole("link", { name: /start pathway/i })).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: /open resource/i }).first(),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /start this pathway/i })).toHaveCount(0);
 });
 
 test("contribute nav opens the contribute page", async ({ page }) => {
@@ -176,7 +179,7 @@ test("guided contribute content recommends create content pathway", async ({
 }) => {
   await page.goto("/");
 
-  await page.getByRole("button", { name: /help me find my pathway/i }).click();
+  await page.getByRole("button", { name: /use guided finder/i }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
 
   await page.getByRole("radio", { name: /i already use cardano/i }).check();
@@ -189,9 +192,9 @@ test("guided contribute content recommends create content pathway", async ({
   await page.getByRole("button", { name: /see recommendation/i }).click();
 
   await expect(
-    page.getByRole("region", { name: /your suggested path/i }),
+    page.getByRole("region", { name: /recommended for you/i }),
   ).toBeVisible();
-  await page.getByRole("link", { name: /start pathway/i }).click();
+  await page.getByRole("link", { name: /start this pathway/i }).click();
   await expect(page).toHaveURL(
     /\/pathways\/create-content-for-cardano\/content-ecosystem/,
   );
@@ -224,7 +227,7 @@ test("Sprint 5 C: cardano dev guided build uses advanced smart contract entry", 
 }) => {
   await page.goto("/");
 
-  await page.getByRole("button", { name: /help me find my pathway/i }).click();
+  await page.getByRole("button", { name: /use guided finder/i }).click();
   await page.getByRole("radio", { name: /i build or contribute to cardano/i }).check();
   await page.getByRole("button", { name: /continue/i }).click();
   await page.getByRole("radio", { name: /build on cardano/i }).check();
@@ -232,7 +235,7 @@ test("Sprint 5 C: cardano dev guided build uses advanced smart contract entry", 
   await page.getByRole("radio", { name: /cardano developer/i }).check();
   await page.getByRole("button", { name: /see recommendation/i }).click();
 
-  await page.getByRole("link", { name: /start pathway/i }).click();
+  await page.getByRole("link", { name: /start this pathway/i }).click();
   await expect(page).toHaveURL(
     /\/pathways\/smart-contract-development\/set-up-contract-environment/,
   );
@@ -252,7 +255,7 @@ test("guided build web2 recommends Start Building at set-up-environment step", a
 }) => {
   await page.goto("/");
 
-  await page.getByRole("button", { name: /help me find my pathway/i }).click();
+  await page.getByRole("button", { name: /use guided finder/i }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
 
   await page.getByRole("radio", { name: /i build or contribute to cardano/i }).check();
@@ -265,9 +268,9 @@ test("guided build web2 recommends Start Building at set-up-environment step", a
   await page.getByRole("button", { name: /see recommendation/i }).click();
 
   await expect(
-    page.getByRole("region", { name: /your suggested path/i }),
+    page.getByRole("region", { name: /recommended for you/i }),
   ).toBeVisible();
-  await page.getByRole("link", { name: /start pathway/i }).click();
+  await page.getByRole("link", { name: /start this pathway/i }).click();
   await expect(page).toHaveURL(
     /\/pathways\/start-building-on-cardano\/set-up-environment/,
   );
@@ -281,12 +284,12 @@ test("E2E D: action pathway outcome shows directions and verified resources", as
   await expect(
     page.getByRole("heading", { name: /what do you want to do next/i, level: 2 }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Build", exact: true }).click();
+  await page
+    .getByRole("link", { name: /explore/i })
+    .filter({ hasText: /build/i })
+    .click();
 
-  await expect(page.getByRole("link", { name: /start pathway/i })).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: /open resource/i }).first(),
-  ).toHaveAttribute("href", /^https:\/\//);
+  await expect(page).toHaveURL(/\/pathways\?direction=build/);
 });
 
 test("Sprint 6 A: home browse all pathways opens Stake ADA", async ({ page }) => {
@@ -363,8 +366,8 @@ test("Sprint 6 F: direct specialization URL shows prerequisite guidance without 
   await expect(
     page.getByRole("heading", { name: /eutxo and validators/i, level: 2 }),
   ).toBeVisible();
+  await expect(page.getByText(/recommended before/i)).toBeVisible();
   await expect(
     page.getByRole("heading", { name: /recommended before this pathway/i }),
-  ).toBeVisible();
-  await expect(page.getByRole("link", { name: /next step/i })).toBeVisible();
+  ).toHaveCount(0);
 });

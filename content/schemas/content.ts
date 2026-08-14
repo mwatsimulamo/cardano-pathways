@@ -197,6 +197,53 @@ export const catalogPathwayOutcomesSchema = z.object({
   outcomes: z.array(pathwayOutcomeSchema),
 });
 
+export const pathwayCheckpointTypeSchema = z.enum([
+  "checklist",
+  "knowledgeCheck",
+  "tryIt",
+]);
+
+export const checklistPathwayCheckpointSchema = z.object({
+  pathwayId: z.string(),
+  type: z.literal("checklist"),
+  optional: z.boolean().default(true),
+  itemIds: z.array(z.string()).min(1),
+});
+
+export const knowledgeCheckPathwayCheckpointSchema = z.object({
+  pathwayId: z.string(),
+  type: z.literal("knowledgeCheck"),
+  optional: z.boolean().default(true),
+});
+
+export const tryItPathwayCheckpointSchema = z.object({
+  pathwayId: z.string(),
+  type: z.literal("tryIt"),
+  optional: z.boolean().default(true),
+});
+
+export const catalogPathwayCheckpointSchema = z.discriminatedUnion("type", [
+  checklistPathwayCheckpointSchema,
+  knowledgeCheckPathwayCheckpointSchema,
+  tryItPathwayCheckpointSchema,
+]);
+
+export const catalogPathwayCheckpointsSchema = z.object({
+  checkpoints: z.array(catalogPathwayCheckpointSchema),
+});
+
+export const localePathwayCheckpointsSchema = z.object({
+  checkpoints: z.record(
+    z.string(),
+    z.object({
+      title: z.string(),
+      intro: z.string(),
+      continueLabel: z.string(),
+      items: z.record(z.string(), z.string()).optional(),
+    }),
+  ),
+});
+
 const pathwayEntryConditionSchema = z.object({
   specializationTrack: z.string().optional(),
   intentId: z.string().optional(),
@@ -252,11 +299,18 @@ export const catalogRoleOptionsSchema = z.object({
 });
 
 export type PathwayOutcome = z.infer<typeof pathwayOutcomeSchema>;
+export type PathwayCheckpoint = z.infer<typeof catalogPathwayCheckpointSchema>;
+export type ChecklistPathwayCheckpoint = z.infer<
+  typeof checklistPathwayCheckpointSchema
+>;
 export type DirectionResourceRoute = z.infer<typeof directionResourceRouteSchema>;
 export type CatalogDirection = z.infer<typeof catalogDirectionSchema>;
 export type MatchLevel = "high" | "medium" | "low" | "none";
 export type RecommendationStatus =
   "available" | "intent_only" | "unknown" | "direction_route" | "direction_pending";
+
+export type RecommendationMatchState =
+  "strong_match" | "closest_available" | "no_direct_pathway" | "unknown";
 
 export interface MatchedIntent {
   intentId: string;
@@ -276,8 +330,12 @@ export interface UserContext {
 export interface PathwayRecommendation {
   matchedIntentId: string | null;
   matchLevel: MatchLevel;
+  matchState: RecommendationMatchState;
   pathwayId: string | null;
   fallbackPathwayId?: string;
+  closestPathwayId?: string;
+  alternativePathwayIds?: string[];
+  relatedPathwayIds?: string[];
   directionId: string | null;
   roleId: string | null;
   ecosystemResourceIds: string[];
@@ -332,6 +390,23 @@ export interface ResolvedPathway extends CatalogPathway {
   audience: string;
   expectedOutcome?: string;
 }
+
+export interface ResolvedPathwayChecklistItem {
+  id: string;
+  label: string;
+}
+
+export interface ResolvedPathwayChecklistCheckpoint {
+  pathwayId: string;
+  type: "checklist";
+  optional: boolean;
+  title: string;
+  intro: string;
+  continueLabel: string;
+  items: ResolvedPathwayChecklistItem[];
+}
+
+export type ResolvedPathwayCheckpoint = ResolvedPathwayChecklistCheckpoint;
 
 export interface NavigationResult {
   suggestedPathwayId: string;
