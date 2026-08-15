@@ -153,6 +153,6 @@ test("E2E E: HTTP SPO interpretation does not invent a pathway", async ({ page }
   ).toBeVisible();
   await expect(page.getByRole("link", { name: /start this pathway/i })).toHaveCount(0);
   await expect(
-    page.getByRole("link", { name: /open resource/i }).first(),
+    page.getByRole("link", { name: /stake pool operation/i }).first(),
   ).toBeVisible();
 });

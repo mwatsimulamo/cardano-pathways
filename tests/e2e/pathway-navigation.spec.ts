@@ -83,7 +83,7 @@ test("staking intent shows use direction resources without fake pathway", async 
     page.getByRole("region", { name: /no direct pathway yet/i }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: /open resource/i }).first(),
+    page.getByRole("link", { name: /wallets/i }).first(),
   ).toBeVisible();
   await expect(page.getByRole("link", { name: /start this pathway/i })).toHaveCount(0);
 });
@@ -170,7 +170,7 @@ test("foundation exit connect shows community destinations", async ({ page }) =>
     page.getByRole("heading", { name: /recommended places to continue/i }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: /open resource/i }).first(),
+    page.getByRole("link", { name: /online communities/i }).first(),
   ).toHaveAttribute("href", "https://cardano.org/docs/communities/");
 });
 
