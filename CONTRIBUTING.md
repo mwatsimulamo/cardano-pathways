@@ -69,20 +69,22 @@ Adding content normally **does not require React changes**. Work in `content/cat
 
 ## Validate your changes
 
-| Command                       | Purpose                                                                                    |
-| ----------------------------- | ------------------------------------------------------------------------------------------ |
-| `npm run content:validate`    | **Required before PR** — schemas, IDs, references, graph, locales (CI-blocking)            |
-| `npm run content:status`      | Informational report — pathway counts, review status, stale resources, locale completeness |
-| `npm run i18n:status`         | Translation file parity (also runs in CI and build)                                        |
-| `npm run content:check-links` | Optional network check — external URL availability (not CI-blocking)                       |
+| Command                        | Purpose                                                                                    |
+| ------------------------------ | ------------------------------------------------------------------------------------------ |
+| `npm run content:validate`     | **Required before PR** — schemas, IDs, references, graph, locales (CI-blocking)            |
+| `npm run content:status`       | Informational report — pathway counts, review status, stale resources, locale completeness |
+| `npm run i18n:status`          | Translation file parity (also runs in CI and build)                                        |
+| `npm run typecheck:vercel-api` | Serverless API TypeScript check (CI-blocking)                                              |
+| `npm run content:check-links`  | Optional network check — external URL availability (not CI-blocking)                       |
 
 **Structural validation** (deterministic, CI-blocking) is separate from **external availability checks** (network-dependent, informational). A temporarily unreachable site does not invalidate catalog structure.
 
 ## Code contributions
 
-- Architecture: `domain/` (business logic), `features/` (UI), `integrations/` (external I/O).
-- AI providers belong in `integrations/ai-providers/`, not in `features/`.
-- Run `npm run lint`, `npm run test`, `npm run content:validate`, and `npm run build` before submitting.
+- Architecture: `domain/` (business logic), `features/` (UI), `integrations/` (external I/O), `server/` + `api/` (serverless handlers).
+- AI providers belong in `integrations/ai-providers/` and `server/`, not in `features/`.
+- Relative imports under `api/` and `server/` must use **`.js` extensions** (Node16 ESM on Vercel). Run `npm run typecheck:vercel-api` after changing API code.
+- Run `npm run lint`, `npm run format:check`, `npm run typecheck:vercel-api`, `npm run test`, `npm run content:validate`, and `npm run build` before submitting.
 
 See [docs/architecture/overview.md](docs/architecture/overview.md) for layer boundaries.
 

@@ -103,6 +103,46 @@ Otherwise, action pathways defer to Explore Cardano (via `intent_only`) or ecosy
 | `integrations/`    | Git content loaders, AI providers, repositories |
 | `features/`        | Product UI only                                 |
 
+## Pathway reading experience (Stake ADA pilot)
+
+Published pathways still use `/pathways/:slug/:stepId` routes, but **Stake ADA** is the pilot for continuous reading:
+
+```
+Overview → all steps (scroll) → verified resources → optional checkpoint → completion → where next
+```
+
+- Sidebar / mobile nav for step anchors and deep links
+- Step resources inline; aggregated verified resources near the end
+- **Optional checkpoint** — content in `content/catalog/ecosystem/pathway-checkpoints.yaml` + locale copy under `content/locales/{lang}/ecosystem/pathway-checkpoints.yaml`
+- Pilot type implemented: `checklist` (reflection only; no score, pass/fail, or blocking)
+- Future types reserved in catalog schema: `knowledgeCheck`, `tryIt` (not implemented yet)
+
+Other pathways keep the existing step-by-step URL model until migrated individually.
+
+## Optional AI (Discovery + pathway summary)
+
+When `INTERPRET_PROVIDER=openai` and `OPENAI_API_KEY` are set (locally via `.env.local`, on Vercel via project env vars):
+
+| Route                         | Purpose                                                  |
+| ----------------------------- | -------------------------------------------------------- |
+| `POST /api/interpret`         | Structured natural-language interpretation for Discovery |
+| `POST /api/summarize-pathway` | Short pathway overview from catalog source text          |
+
+Flow:
+
+1. High-confidence **alias match** in `content/catalog/discovery/aliases.yaml` (deterministic, no API call)
+2. Otherwise **HTTP** to `/api/interpret` (OpenAI structured output)
+3. On provider failure → explicit fallback UI (guided finder, aliases); no silent fake AI
+
+Implementation:
+
+- Handlers: `server/interpretation/`, `server/summarization/`
+- Vercel entrypoints: `api/interpret.ts`, `api/summarize-pathway.ts`
+- Client adapters: `src/integrations/ai-providers/`
+- E2E / CI: `INTERPRET_PROVIDER=fixture` via `npm run dev:e2e` (deterministic patterns in `server/interpretation/fixture-interpreter.ts`)
+
+Without configuration, the product remains fully usable; AI features degrade gracefully.
+
 ## Ecosystem catalog files
 
 Under `content/catalog/ecosystem/`:
@@ -112,6 +152,7 @@ Under `content/catalog/ecosystem/`:
 - `direction-resources.yaml` — ecosystem fallback routes (ordered resource IDs)
 - `pathway-outcomes.yaml` — pathway exit graph (suggested pathways, directions, fallback)
 - `pathway-entry-rules.yaml` — deterministic pathway recommendation conditions
+- `pathway-checkpoints.yaml` — optional end-of-pathway reflection definitions (pilot)
 - `pathway-specializations.yaml` — in-pathway specialization track choices
 - `intent-direction.yaml` — intent → direction
 - `role-options.yaml` — contextual answers → role IDs
@@ -129,12 +170,6 @@ Cardano Pathways never labels resources as "Official".
 ## Internationalization
 
 Translators work exclusively in `content/locales/{lang}/`. The CI translation status script compares each locale against English.
-
-## AI (future)
-
-- Deterministic navigation in `domain/navigation/`
-- LLM adapters in `integrations/ai-providers/`
-- Product works fully without AI via `NoOpAIProvider`
 
 ## Events and opportunities (future)
 
