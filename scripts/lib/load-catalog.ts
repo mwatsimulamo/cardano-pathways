@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
@@ -25,7 +25,20 @@ import {
   localePathwaySchema,
 } from "../../content/schemas/content";
 
-const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "../..");
+function resolveProjectRoot(): string {
+  const candidates = [
+    process.cwd(),
+    join(fileURLToPath(new URL(".", import.meta.url)), "../.."),
+  ];
+  for (const candidate of candidates) {
+    if (existsSync(join(candidate, "content/catalog"))) {
+      return candidate;
+    }
+  }
+  return candidates[0]!;
+}
+
+const ROOT = resolveProjectRoot();
 const CATALOG = join(ROOT, "content/catalog");
 const LOCALES = join(ROOT, "content/locales");
 

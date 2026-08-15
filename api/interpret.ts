@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { handleInterpretRequest } from "../server/interpretation/handle-interpret-request.js";
-import { INTERPRETATION_MAX_BODY_BYTES } from "../server/interpretation/types.js";
+import { handleInterpretRequest } from "../server/interpretation/handle-interpret-request";
+import { INTERPRETATION_MAX_BODY_BYTES } from "../server/interpretation/types";
 
 export default async function handler(
   req: VercelRequest,
