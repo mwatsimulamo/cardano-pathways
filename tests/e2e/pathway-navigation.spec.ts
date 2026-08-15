@@ -82,9 +82,7 @@ test("staking intent shows use direction resources without fake pathway", async 
   await expect(
     page.getByRole("region", { name: /no direct pathway yet/i }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: /wallets/i }).first(),
-  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /wallets/i }).first()).toBeVisible();
   await expect(page.getByRole("link", { name: /start this pathway/i })).toHaveCount(0);
 });
 
