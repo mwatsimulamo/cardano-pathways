@@ -1,10 +1,10 @@
 import OpenAI from "openai";
-import { INTERPRETATION_REQUEST_TIMEOUT_MS } from "../types";
-import type { InterpretApiLocale } from "../types";
-import { INTERPRETATION_JSON_SCHEMA } from "./interpretation-json-schema";
-import { buildSystemInstruction, buildUserMessage } from "./system-instruction";
-import { ProviderApiError } from "../providers/interpretation-provider";
-import { mapOpenAIClientError } from "./map-openai-error";
+import { INTERPRETATION_REQUEST_TIMEOUT_MS } from "../types.js";
+import type { InterpretApiLocale } from "../types.js";
+import { INTERPRETATION_JSON_SCHEMA } from "./interpretation-json-schema.js";
+import { buildSystemInstruction, buildUserMessage } from "./system-instruction.js";
+import { ProviderApiError } from "../providers/interpretation-provider.js";
+import { mapOpenAIClientError } from "./map-openai-error.js";
 
 export interface StructuredInterpretationRequest {
   model: string;

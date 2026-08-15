@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SUPPORTED_INTERPRET_LOCALES } from "../../server/interpretation/types";
+import { SUPPORTED_INTERPRET_LOCALES } from "../../server/interpretation/types.js";
 
 export const pathwaySummaryRequestSchema = z.object({
   pathwayId: z.string().trim().min(1),

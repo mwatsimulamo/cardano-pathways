@@ -1,12 +1,12 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { parse as parseYaml } from "yaml";
-import { loadCatalogFromDisk } from "../../scripts/lib/load-catalog";
+import { loadCatalogFromDisk } from "../../scripts/lib/load-catalog.js";
 import {
   localePathwaySchema,
   stepFrontmatterSchema,
-} from "../../content/schemas/content";
-import type { PathwaySummaryRequest } from "../../content/schemas/pathway-summary";
+} from "../../content/schemas/content.js";
+import type { PathwaySummaryRequest } from "../../content/schemas/pathway-summary.js";
 
 export interface PathwaySummarySource {
   pathwayId: string;
@@ -70,7 +70,7 @@ export function loadPathwaySummarySource(
   }
 
   const prerequisiteTitles = pathway.prerequisites
-    .map((id) => {
+    .map((id: string) => {
       const prereqPath = join(
         catalog.root,
         "content/locales",
@@ -84,7 +84,7 @@ export function loadPathwaySummarySource(
       );
       return prereq.title;
     })
-    .filter((title): title is string => Boolean(title));
+    .filter((title: string | null): title is string => Boolean(title));
 
   const resourceIds = new Set<string>();
   for (const step of catalog.steps.filter((entry) => entry.pathwayId === pathwayId)) {

@@ -1,17 +1,17 @@
-import { interpretationResultSchema } from "../../content/schemas/interpretation";
+import { interpretationResultSchema } from "../../content/schemas/interpretation.js";
 import {
   interpretApiRequestSchema,
   INTERPRETATION_REQUEST_TIMEOUT_MS,
   type InterpretApiErrorBody,
   type InterpretApiErrorCode,
-} from "./types";
-import { createInterpretationProvider } from "./providers/create-provider";
+} from "./types.js";
+import { createInterpretationProvider } from "./providers/create-provider.js";
 import {
   ProviderTimeoutError,
   ProviderUnavailableError,
-} from "./providers/interpretation-provider";
-import { getProviderFailureReason } from "./openai/map-openai-error";
-import { logProviderDiagnostic } from "./provider-diagnostics";
+} from "./providers/interpretation-provider.js";
+import { getProviderFailureReason } from "./openai/map-openai-error.js";
+import { logProviderDiagnostic } from "./provider-diagnostics.js";
 
 export interface InterpretHandlerSuccess {
   status: 200;

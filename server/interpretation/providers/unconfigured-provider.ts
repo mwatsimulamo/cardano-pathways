@@ -1,8 +1,8 @@
-import type { ProviderFailureReason } from "../provider-diagnostics";
-import { logProviderDiagnostic } from "../provider-diagnostics";
-import type { InterpretApiLocale } from "../types";
-import type { InterpretationProvider } from "./interpretation-provider";
-import { ProviderUnavailableError } from "./interpretation-provider";
+import type { ProviderFailureReason } from "../provider-diagnostics.js";
+import { logProviderDiagnostic } from "../provider-diagnostics.js";
+import type { InterpretApiLocale } from "../types.js";
+import type { InterpretationProvider } from "./interpretation-provider.js";
+import { ProviderUnavailableError } from "./interpretation-provider.js";
 
 export class UnconfiguredInterpretationProvider implements InterpretationProvider {
   constructor(

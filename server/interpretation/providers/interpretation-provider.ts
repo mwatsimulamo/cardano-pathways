@@ -1,5 +1,5 @@
-import type { InterpretationResult } from "../../../content/schemas/interpretation";
-import type { InterpretApiLocale } from "../types";
+import type { InterpretationResult } from "../../../content/schemas/interpretation.js";
+import type { InterpretApiLocale } from "../types.js";
 
 export interface InterpretationProvider {
   interpret(text: string, locale: InterpretApiLocale): Promise<InterpretationResult>;

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { NATURAL_LANGUAGE_INPUT_MAX_LENGTH } from "../../content/schemas/interpretation";
+import { NATURAL_LANGUAGE_INPUT_MAX_LENGTH } from "../../content/schemas/interpretation.js";
 
 export const SUPPORTED_INTERPRET_LOCALES = ["en", "fr"] as const;
 export type InterpretApiLocale = (typeof SUPPORTED_INTERPRET_LOCALES)[number];

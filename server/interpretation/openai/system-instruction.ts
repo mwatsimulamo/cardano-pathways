@@ -1,4 +1,4 @@
-import type { InterpretApiLocale } from "../types";
+import type { InterpretApiLocale } from "../types.js";
 
 const BASE_INSTRUCTION = `You are the natural-language interpretation layer for Cardano Pathways.
 

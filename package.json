@@ -20,7 +20,8 @@
     "content:validate": "tsx scripts/content-validate.ts",
     "content:status": "tsx scripts/content-status.ts",
     "content:check-links": "tsx scripts/check-external-links.ts",
-    "interpret:eval": "tsx scripts/interpret-eval.ts"
+    "interpret:eval": "tsx scripts/interpret-eval.ts",
+    "typecheck:vercel-api": "tsc -p tsconfig.vercel-api.json"
   },
   "dependencies": {
     "i18next": "^25.2.1",

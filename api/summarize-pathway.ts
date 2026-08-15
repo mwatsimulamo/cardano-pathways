@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { handleSummarizePathwayRequest } from "../server/summarization/handle-summarize-request";
-import { INTERPRETATION_MAX_BODY_BYTES } from "../server/interpretation/types";
+import { handleSummarizePathwayRequest } from "../server/summarization/handle-summarize-request.js";
+import { INTERPRETATION_MAX_BODY_BYTES } from "../server/interpretation/types.js";
 
 export default async function handler(
   req: VercelRequest,

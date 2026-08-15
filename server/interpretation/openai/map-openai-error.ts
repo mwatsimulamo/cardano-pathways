@@ -3,8 +3,8 @@ import {
   ProviderApiError,
   ProviderTimeoutError,
   ProviderUnavailableError,
-} from "../providers/interpretation-provider";
-import type { ProviderFailureReason } from "../provider-diagnostics";
+} from "../providers/interpretation-provider.js";
+import type { ProviderFailureReason } from "../provider-diagnostics.js";
 
 export function mapOpenAIClientError(error: unknown): Error {
   if (error instanceof OpenAI.APIConnectionTimeoutError) {

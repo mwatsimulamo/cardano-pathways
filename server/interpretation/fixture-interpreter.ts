@@ -1,11 +1,11 @@
-import type { InterpretationResult } from "../../content/schemas/interpretation";
+import type { InterpretationResult } from "../../content/schemas/interpretation.js";
 import {
   createFallbackInterpretation,
   createNonCardanoInterpretation,
-} from "../../content/schemas/interpretation";
-import { detectClarificationNeeded } from "./detect-clarification-server";
-import type { InterpretApiLocale } from "./types";
-import type { InterpretationProvider } from "./providers/interpretation-provider";
+} from "../../content/schemas/interpretation.js";
+import { detectClarificationNeeded } from "./detect-clarification-server.js";
+import type { InterpretApiLocale } from "./types.js";
+import type { InterpretationProvider } from "./providers/interpretation-provider.js";
 
 interface FixturePattern {
   test: (text: string) => boolean;

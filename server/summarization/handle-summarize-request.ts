@@ -3,14 +3,14 @@ import {
   type PathwaySummaryErrorBody,
   type PathwaySummaryErrorCode,
   type PathwaySummaryHandlerStatus,
-} from "../../content/schemas/pathway-summary";
-import { INTERPRETATION_REQUEST_TIMEOUT_MS } from "../interpretation/types";
+} from "../../content/schemas/pathway-summary.js";
+import { INTERPRETATION_REQUEST_TIMEOUT_MS } from "../interpretation/types.js";
 import {
   ProviderTimeoutError,
   ProviderUnavailableError,
-} from "../interpretation/providers/interpretation-provider";
-import { createPathwaySummaryProvider } from "./create-summary-provider";
-import { loadPathwaySummarySource } from "./load-pathway-summary-source";
+} from "../interpretation/providers/interpretation-provider.js";
+import { createPathwaySummaryProvider } from "./create-summary-provider.js";
+import { loadPathwaySummarySource } from "./load-pathway-summary-source.js";
 
 export interface SummarizeHandlerSuccess {
   status: 200;

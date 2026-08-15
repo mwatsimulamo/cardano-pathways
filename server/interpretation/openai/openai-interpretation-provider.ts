@@ -1,16 +1,16 @@
-import { interpretationResultSchema } from "../../../content/schemas/interpretation";
-import type { InterpretationResult } from "../../../content/schemas/interpretation";
-import { detectClarificationNeeded } from "../detect-clarification-server";
-import { logProviderDiagnostic } from "../provider-diagnostics";
-import type { InterpretApiLocale } from "../types";
-import { type InterpretationProvider } from "../providers/interpretation-provider";
-import type { OpenAIInterpretConfig } from "./config";
-import { stripNullFields } from "./strip-null-fields";
+import { interpretationResultSchema } from "../../../content/schemas/interpretation.js";
+import type { InterpretationResult } from "../../../content/schemas/interpretation.js";
+import { detectClarificationNeeded } from "../detect-clarification-server.js";
+import { logProviderDiagnostic } from "../provider-diagnostics.js";
+import type { InterpretApiLocale } from "../types.js";
+import { type InterpretationProvider } from "../providers/interpretation-provider.js";
+import type { OpenAIInterpretConfig } from "./config.js";
+import { stripNullFields } from "./strip-null-fields.js";
 import {
   createOpenAIStructuredClient,
   type StructuredInterpretationClient,
-} from "./openai-structured-client";
-import { getProviderFailureReason, mapOpenAIClientError } from "./map-openai-error";
+} from "./openai-structured-client.js";
+import { getProviderFailureReason, mapOpenAIClientError } from "./map-openai-error.js";
 
 export class OpenAIInterpretationProvider implements InterpretationProvider {
   private client: StructuredInterpretationClient | null = null;

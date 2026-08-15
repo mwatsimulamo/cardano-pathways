@@ -1,10 +1,10 @@
-import { INTERPRET_PROVIDER_ENV } from "../types";
-import { FixtureInterpretationProvider } from "../fixture-interpreter";
-import { readOpenAIInterpretConfig } from "../openai/config";
-import { OpenAIInterpretationProvider } from "../openai/openai-interpretation-provider";
-import { logProviderDiagnostic } from "../provider-diagnostics";
-import type { InterpretationProvider } from "./interpretation-provider";
-import { UnconfiguredInterpretationProvider } from "./unconfigured-provider";
+import { INTERPRET_PROVIDER_ENV } from "../types.js";
+import { FixtureInterpretationProvider } from "../fixture-interpreter.js";
+import { readOpenAIInterpretConfig } from "../openai/config.js";
+import { OpenAIInterpretationProvider } from "../openai/openai-interpretation-provider.js";
+import { logProviderDiagnostic } from "../provider-diagnostics.js";
+import type { InterpretationProvider } from "./interpretation-provider.js";
+import { UnconfiguredInterpretationProvider } from "./unconfigured-provider.js";
 
 export function createInterpretationProvider(
   env: NodeJS.ProcessEnv = process.env,

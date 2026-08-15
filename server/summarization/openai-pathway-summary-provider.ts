@@ -1,15 +1,15 @@
 import OpenAI from "openai";
-import { pathwaySummaryResultSchema } from "../../content/schemas/pathway-summary";
-import type { OpenAIInterpretConfig } from "../interpretation/openai/config";
-import { mapOpenAIClientError } from "../interpretation/openai/map-openai-error";
-import type { PathwaySummaryProvider } from "./pathway-summary-provider";
+import { pathwaySummaryResultSchema } from "../../content/schemas/pathway-summary.js";
+import type { OpenAIInterpretConfig } from "../interpretation/openai/config.js";
+import { mapOpenAIClientError } from "../interpretation/openai/map-openai-error.js";
+import type { PathwaySummaryProvider } from "./pathway-summary-provider.js";
 import {
   buildPathwaySummarySystemInstruction,
   buildPathwaySummaryUserMessage,
-} from "./pathway-summary-provider";
-import type { PathwaySummarySource } from "./load-pathway-summary-source";
-import { PATHWAY_SUMMARY_JSON_SCHEMA } from "./pathway-summary-json-schema";
-import { INTERPRETATION_REQUEST_TIMEOUT_MS } from "../interpretation/types";
+} from "./pathway-summary-provider.js";
+import type { PathwaySummarySource } from "./load-pathway-summary-source.js";
+import { PATHWAY_SUMMARY_JSON_SCHEMA } from "./pathway-summary-json-schema.js";
+import { INTERPRETATION_REQUEST_TIMEOUT_MS } from "../interpretation/types.js";
 
 export class OpenAIPathwaySummaryProvider implements PathwaySummaryProvider {
   constructor(private readonly config: OpenAIInterpretConfig) {}

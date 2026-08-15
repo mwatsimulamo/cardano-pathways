@@ -23,7 +23,7 @@ import {
   catalogStepSchema,
   localeGoalsSchema,
   localePathwaySchema,
-} from "../../content/schemas/content";
+} from "../../content/schemas/content.js";
 
 function resolveProjectRoot(): string {
   const candidates = [
@@ -73,7 +73,7 @@ function listLocaleFiles(locale: string): string[] {
   return files;
 }
 
-import type { CatalogSnapshot } from "../../src/integrations/git-content/catalog-snapshot.js";
+import type { CatalogSnapshot } from "../../content/schemas/catalog-snapshot.js";
 
 export type LoadedCatalog = CatalogSnapshot;
 

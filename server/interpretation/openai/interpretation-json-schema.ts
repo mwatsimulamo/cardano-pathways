@@ -6,7 +6,7 @@ import {
   familiarityValues,
   roleIds,
   specializationTracks,
-} from "../../../content/schemas/interpretation";
+} from "../../../content/schemas/interpretation.js";
 
 function nullableEnum(values: readonly string[]) {
   return {

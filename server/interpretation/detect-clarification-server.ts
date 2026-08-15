@@ -1,4 +1,4 @@
-import type { InterpretationResult } from "../../content/schemas/interpretation";
+import type { InterpretationResult } from "../../content/schemas/interpretation.js";
 
 const INTENT_TO_DIRECTION: Partial<
   Record<

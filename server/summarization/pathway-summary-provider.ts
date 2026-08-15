@@ -1,6 +1,6 @@
-import type { PathwaySummaryResult } from "../../content/schemas/pathway-summary";
-import type { PathwaySummarySource } from "./load-pathway-summary-source";
-import { buildPathwaySummaryPrompt } from "./load-pathway-summary-source";
+import type { PathwaySummaryResult } from "../../content/schemas/pathway-summary.js";
+import type { PathwaySummarySource } from "./load-pathway-summary-source.js";
+import { buildPathwaySummaryPrompt } from "./load-pathway-summary-source.js";
 
 export interface PathwaySummaryProvider {
   summarize(source: PathwaySummarySource): Promise<PathwaySummaryResult>;
