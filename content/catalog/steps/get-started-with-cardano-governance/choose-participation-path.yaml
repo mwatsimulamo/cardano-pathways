@@ -1,4 +1,4 @@
 id: choose-participation-path
 pathwayId: get-started-with-cardano-governance
-resourceIds: []
+resourceIds: [cardano-org-delegate-vote]
 nextStepId: use-governance-tools

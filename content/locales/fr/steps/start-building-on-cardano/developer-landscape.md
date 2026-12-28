@@ -1,10 +1,23 @@
 ---
 id: developer-landscape
-title: Cartographier l'écosystème développeur
-whyItMatters: Le développement Cardano couvre documentation, outils, smart contracts et infrastructure. Une carte évite de sauter d'un lien à l'autre.
-action: Parcourez la page développeurs et l'aperçu du curriculum. Notez deux domaines qui vous intéressent.
+title: Découvrir l'écosystème développeur
+whyItMatters: Pas besoin d'apprendre un nouveau langage pour commencer. Beaucoup de projets Cardano se font avec celui que vous connaissez déjà.
+action: Décrivez en une phrase une application que vous aimeriez créer, puis repérez lesquelles des quatre parties elle utilise.
 ---
 
-La documentation officielle et le portail développeur sont les sources principales pour les builders. La Q&A communautaire complète lorsque vous bloquez sur un problème précis.
+Une application sur Cardano comporte en général quatre parties :
 
-Prenez votre temps ici. L'objectif est l'orientation, pas la maîtrise immédiate de chaque outil.
+- **Une interface**, comme un site web. C'est du développement web ordinaire.
+- **Une connexion au portefeuille.** L'utilisateur garde ses clés, et votre application demande seulement des signatures.
+- **Un accès à la blockchain.** Un service, appelé « provider », lit les soldes et envoie les transactions pour vous.
+- **Du code qui construit les transactions.** Des bibliothèques font l'essentiel du travail, par exemple en TypeScript.
+
+Une cinquième partie est facultative : un **smart contract**, un programme qui fixe les conditions pour dépenser des fonds. Envoyer des ADA, créer un jeton ou vérifier un paiement n'en demande pas.
+
+Trois endroits à connaître :
+
+- Le **portail développeur** contient les guides et le programme complet.
+- **Cardano Stack Exchange** répond aux questions précises.
+- Le **forum** et les serveurs Discord de la communauté servent à discuter d'une idée.
+
+Ces ressources sont surtout en anglais.

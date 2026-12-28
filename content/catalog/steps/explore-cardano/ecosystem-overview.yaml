@@ -1,5 +1,4 @@
 id: ecosystem-overview
 pathwayId: explore-cardano
-resourceIds:
-  - docs-cardano-intro
+resourceIds: [cardano-org-apps, cardano-org-communities]
 nextStepId: wallets-and-ada

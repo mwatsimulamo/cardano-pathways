@@ -1,6 +1,4 @@
 id: wallets-and-ada
 pathwayId: explore-cardano
-resourceIds:
-  - cardano-org-wallets
-  - docs-cardano-staking
+resourceIds: [cardano-org-what-is-wallet, cardano-org-common-scams]
 nextStepId: next-steps

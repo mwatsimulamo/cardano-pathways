@@ -1,10 +1,16 @@
 ---
 id: governance-foundations
 title: Governance Foundations
-whyItMatters: Cardano governance lets ada holders participate in protocol and treasury decisions. Understanding the model comes before any vote.
-action: Read the governance model overview. Note the main roles and what each can do—without choosing sides.
+whyItMatters: No group decides alone. A binding decision needs at least two of the three groups to say yes.
+action: Open the official explanation and replay a real vote. Look for which group made the difference.
 ---
 
-On-chain governance under CIP-1694 defines how proposals move and how voting power is counted. This is procedural knowledge, not political advice.
+A blockchain has rules, such as the size of a block, the amount of fees and the use of shared funds. Someone has to be able to change them. On Cardano, three groups vote, directly on the blockchain:
 
-Stay neutral: learn mechanisms first, decide participation later.
+- **DReps**, representatives chosen by ADA holders. The more ADA is entrusted to them, the more their vote counts.
+- **Stake pool operators**, who run the network. They only vote on certain topics, such as major upgrades.
+- **The Constitutional Committee**, an elected group. It checks one thing: does the proposal follow the constitution?
+
+The **constitution** is a public text that sets the principles and limits everyone must respect. It can be changed too, but that takes 75% of the DRep vote and two thirds of the committee.
+
+The votes also decide how the **treasury** is spent. This shared fund receives part of the network's rewards at every epoch, a period of 5 days. No one can take money out of it without a vote.

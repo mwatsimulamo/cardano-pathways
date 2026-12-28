@@ -1,4 +1,4 @@
-﻿id: accuracy-and-trust
+id: accuracy-and-trust
 pathwayId: create-content-for-cardano
-resourceIds: [docs-cardano-explainer]
+resourceIds: [cardano-org-glossary, cardano-org-common-scams]
 nextStepId: publish-and-engage

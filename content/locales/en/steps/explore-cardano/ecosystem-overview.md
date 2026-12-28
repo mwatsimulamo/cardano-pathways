@@ -1,12 +1,18 @@
 ---
 id: ecosystem-overview
 title: The Cardano ecosystem
-whyItMatters: Cardano is more than a blockchain — it includes developers, communities, governance participants, and organizations building together.
-action: Browse the documentation hub and identify two areas that match your interests (development, governance, community, or education).
+whyItMatters: No single organization owns Cardano. Different groups each do a part, and you can join any of them.
+action: Browse the app directory for five minutes and find one application you could explain to someone.
 ---
 
-The Cardano ecosystem spans open-source development, decentralized governance, stake pool operation, decentralized applications, and community-led initiatives worldwide.
+Cardano is not a company with customers. It is a network used and maintained by several groups:
 
-Official documentation connects these areas. Use it as a map rather than something to read cover to cover. Focus on sections relevant to your goals.
+- **Users** send ADA, use applications and entrust their weight to pools.
+- **Stake pool operators** run the servers that produce blocks.
+- **Developers** build wallets, applications and tools.
+- **Governance participants** discuss changes and vote on them.
+- **Creators and communities** explain, translate and organize events.
 
-If you are unsure where you fit, that is normal. The next steps in this pathway will help you find a concrete direction.
+A few organizations come up often. The Cardano Foundation, Input Output and EMURGO took part in creating the project. Intersect, a member organization, coordinates its development and maintenance. None of them can decide alone how the network changes: since 2025, those decisions are voted on the blockchain itself.
+
+You don't need to pick a role now. Many people start as users, then discover something they want to help with.

@@ -1,6 +1,4 @@
 id: ada-role
 pathwayId: get-started-with-ada
-resourceIds:
-  - docs-cardano-explainer
-  - cardano-org-what-is
+resourceIds: [cardano-org-what-is-ada]
 nextStepId: choose-wallet

@@ -1,4 +1,4 @@
 id: choose-your-track
 pathwayId: start-building-on-cardano
-resourceIds: []
+resourceIds: [devportal-fundamentals]
 nextStepId: set-up-environment

@@ -1,4 +1,4 @@
-﻿id: eutxo-and-validators
+id: eutxo-and-validators
 pathwayId: smart-contract-development
-resourceIds: [devportal-smart-contracts-overview]
+resourceIds: [devportal-smart-contracts-overview, devportal-curriculum-smart-contracts]
 nextStepId: plutus-landscape

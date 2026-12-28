@@ -1,5 +1,4 @@
 id: governance-foundations
 pathwayId: get-started-with-cardano-governance
-resourceIds:
-  - devportal-governance-model
+resourceIds: [cardano-org-governance-how, cardano-org-constitution]
 nextStepId: participation-landscape

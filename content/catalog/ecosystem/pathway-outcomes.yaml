@@ -42,7 +42,8 @@ outcomes:
     ecosystemFallbackDirectionId: build
 
   - pathwayId: contribute-to-cardano-open-source
-    suggestedPathwayIds: []
+    suggestedPathwayIds:
+      - create-content-for-cardano
     suggestedDirectionIds:
       - build
       - create

@@ -1,6 +1,4 @@
 id: use-governance-tools
 pathwayId: get-started-with-cardano-governance
-resourceIds:
-  - gov-tools
-  - docs-govtool-using
+resourceIds: [gov-tools, docs-govtool-using]
 nextStepId: stay-informed

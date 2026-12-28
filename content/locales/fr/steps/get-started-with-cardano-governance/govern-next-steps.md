@@ -1,8 +1,12 @@
 ---
 id: govern-next-steps
 title: Prochaines étapes
-whyItMatters: La gouvernance se connecte à une participation plus large — contribuer, utiliser l'ADA, ou une spécialisation plus poussée.
-action: Choisissez votre prochaine direction ou parcours ci-dessous. Poursuivez avec des ressources vérifiées si vous voulez des liens complémentaires.
+whyItMatters: Savoir comment une décision se prend vous aide déjà à juger ce que vous lisez sur Cardano.
+action: Choisissez votre prochaine direction ou votre prochain parcours ci-dessous.
 ---
 
-Vous comprenez le fonctionnement de la gouvernance Cardano et les outils qui la supportent. Vos choix politiques restent les vôtres.
+Vous savez qui vote, comment une proposition avance et où la lire. Ce que vous soutenez ne dépend que de vous.
+
+Si vous voulez que vos ADA comptent, le parcours suivant montre comment choisir un DRep et lui confier votre vote, étape par étape.
+
+Si vous préférez prendre votre temps, continuez à observer quelques propositions. Vous pouvez aussi contribuer sans voter, en posant des questions, en résumant une proposition ou en la traduisant pour votre communauté.

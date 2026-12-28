@@ -60,9 +60,9 @@ describe("GitContentRepository", () => {
       "how-cardano-works",
       "en",
     );
-    expect(whatIs?.resourceIds).toEqual(["cardano-org-what-is", "docs-cardano-intro"]);
+    expect(whatIs?.resourceIds).toEqual(["cardano-org-what-is", "cardano-org-learn"]);
     expect(howWorks?.resourceIds).toEqual([
-      "docs-cardano-explainer",
+      "cardano-org-how-it-works",
       "cardano-org-ouroboros",
     ]);
     expect(whatIs?.resourceIds).not.toEqual(howWorks?.resourceIds);
@@ -78,13 +78,12 @@ describe("GitContentRepository", () => {
   });
 
   it("reuses a catalog resource across multiple steps", () => {
-    const steps = contentRepository.getPathwaySteps("explore-cardano", "en");
-    const introSteps = steps.filter((step) =>
-      step.resourceIds.includes("docs-cardano-intro"),
-    );
-    expect(introSteps.length).toBeGreaterThan(1);
+    const resourceId = "devportal-smart-contracts-overview";
+    const steps = contentRepository.getPathwaySteps("smart-contract-development", "en");
+    const usingSteps = steps.filter((step) => step.resourceIds.includes(resourceId));
+    expect(usingSteps.length).toBeGreaterThan(1);
     const ids = new Set(contentRepository.getResources("en").map((r) => r.id));
-    expect(ids.has("docs-cardano-intro")).toBe(true);
+    expect(ids.has(resourceId)).toBe(true);
   });
 
   it("loads localized resource titles in French", () => {
@@ -129,7 +128,7 @@ describe("GitContentRepository", () => {
     expect(
       contentRepository.getStep("get-started-with-ada", "wallet-safety", "en")
         ?.resourceIds,
-    ).toContain("docs-cardano-keys");
+    ).toContain("cardano-org-common-scams");
   });
 
   it("resolves conditional entry steps for build pathway", () => {

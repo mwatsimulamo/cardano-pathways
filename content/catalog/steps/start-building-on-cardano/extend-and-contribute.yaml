@@ -1,7 +1,4 @@
 id: extend-and-contribute
 pathwayId: start-building-on-cardano
-resourceIds:
-  - github-cips
-  - devportal-portal-contribute
-  - cardano-stackexchange
+resourceIds: [github-cips, devportal-portal-contribute, cardano-stackexchange]
 nextStepId: build-next-steps

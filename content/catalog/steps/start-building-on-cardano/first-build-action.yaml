@@ -1,5 +1,4 @@
 id: first-build-action
 pathwayId: start-building-on-cardano
-resourceIds:
-  - devportal-get-started
+resourceIds: [devportal-first-transaction, devportal-your-first-dapp]
 nextStepId: build-next-steps

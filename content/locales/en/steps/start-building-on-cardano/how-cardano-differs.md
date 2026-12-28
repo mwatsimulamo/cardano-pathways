@@ -1,10 +1,20 @@
 ---
 id: how-cardano-differs
 title: How Cardano Development Differs
-whyItMatters: Cardano uses the eUTXO model and validator scripts. Assumptions from account-based chains often do not transfer directly.
-action: Read the smart contract overview and relate it to any blockchain experience you already have.
+whyItMatters: Think of cash, not of a bank account. You spend whole notes and get change back.
+action: Work this out on paper. You have two notes, 10 and 5 ADA, and you send 12. Which notes go in, and what comes out?
 ---
 
-Validators, datums, and redeemers behave differently from typical smart contract platforms. Understanding the model early saves rework later.
+On many blockchains, an account has a balance, and a program changes it. Cardano works more like cash:
 
-If you are new to blockchain entirely, focus on the high-level concepts first—you will return to details during hands-on work.
+- Your balance is the sum of several “notes”, called **UTXOs**.
+- A transaction uses whole notes and creates new ones: one for the recipient, and one with your change.
+- Each note can only be spent once.
+
+This changes how you design an application:
+
+- **You know the result in advance.** The transaction is fully built before it is sent, so its fee and its effect are known before signing.
+- **A smart contract doesn't act.** It looks at a transaction and answers yes or no. Your code, outside the blockchain, does the building.
+- **Two people can't use the same note at once.** One transaction passes and the other is rejected. Applications avoid this by splitting funds into several notes or by grouping requests.
+
+If you come from Ethereum, this is the main habit to change. The developer portal has a page that translates each concept.

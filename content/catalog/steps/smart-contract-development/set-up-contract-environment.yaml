@@ -1,4 +1,4 @@
-﻿id: set-up-contract-environment
+id: set-up-contract-environment
 pathwayId: smart-contract-development
-resourceIds: [devportal-get-started]
+resourceIds: [devportal-get-started, aiken-lang]
 nextStepId: first-meaningful-action

@@ -1,8 +1,16 @@
 ---
 id: build-next-steps
 title: Prochaines étapes
-whyItMatters: Développer sur Cardano mène vers des spécialisations, la contribution et les rôles infrastructure.
-action: Choisissez une direction ou un parcours ci-dessous. Utilisez des ressources vérifiées pour une liste de liens plus large.
+whyItMatters: Passer d'un réseau d'essai à de l'argent réel est une étape à part. Ne la précipitez pas.
+action: Choisissez votre prochaine direction ou votre prochain parcours ci-dessous.
 ---
 
-Vous vous êtes orienté dans l'écosystème développeur et avez fait un pas concret. Spécialisez-vous lorsqu'un parcours dédié existera — ou explorez des destinations fiables dès maintenant.
+Vous savez comment s'assemblent les parties d'une application, et vous avez envoyé une transaction.
+
+Pour choisir la suite :
+
+- **Vous voulez protéger des fonds avec des règles :** continuez avec les smart contracts.
+- **Vous voulez apprendre sur de vrais projets :** contribuez à l'open source.
+- **Vous voulez voir une application complète :** suivez le tutoriel « atomic swap » du portail, où deux personnes échangent des jetons sans devoir se faire confiance.
+
+Avant de mettre quoi que ce soit sur le réseau principal, prévoyez des tests, une relecture de votre code par quelqu'un d'autre et des limites sur les montants en jeu. Le dernier module du programme contient une liste de contrôle pour ce moment.

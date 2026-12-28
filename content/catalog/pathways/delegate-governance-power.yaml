@@ -1,4 +1,4 @@
-﻿id: delegate-governance-power
+id: delegate-governance-power
 slug: delegate-governance-power
 goalIds: []
 stepOrder:
@@ -15,4 +15,4 @@ prerequisites:
   - get-started-with-cardano-governance
 status: published
 kind: specialization
-lastReviewedAt: "2026-08-13"
+lastReviewedAt: "2026-12-28"

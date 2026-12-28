@@ -1,5 +1,4 @@
 id: participation-landscape
 pathwayId: get-started-with-cardano-governance
-resourceIds:
-  - github-cip-1694
+resourceIds: [devportal-governance-model, github-cip-1694]
 nextStepId: choose-participation-path

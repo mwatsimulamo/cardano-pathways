@@ -1,8 +1,12 @@
 ---
 id: govern-next-steps
 title: Where to Go Next
-whyItMatters: Governance connects to broader ecosystem participation—contributing, using ADA, or deeper specialization.
-action: Choose your next direction or pathway below. Continue with verified resources if you need supplementary links.
+whyItMatters: Knowing how a decision is made already helps you judge what you read about Cardano.
+action: Choose your next direction or pathway below.
 ---
 
-You understand how Cardano governance works and which tools support participation. Your political choices remain yours to make independently.
+You know who votes, how a proposal moves forward and where to read it. What you support is up to you.
+
+If you want your ADA to count, the next pathway shows how to choose a DRep and entrust your vote, step by step.
+
+If you would rather take your time, keep watching a few proposals. You can also contribute without voting, by asking questions, summarizing a proposal or translating it for your community.

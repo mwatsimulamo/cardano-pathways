@@ -1,6 +1,4 @@
 id: set-up-environment
 pathwayId: start-building-on-cardano
-resourceIds:
-  - devportal-get-started
-  - docs-cardano-intro
+resourceIds: [devportal-get-started, docs-cardano-faucet]
 nextStepId: first-build-action

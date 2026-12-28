@@ -1,6 +1,4 @@
 id: choose-wallet
 pathwayId: get-started-with-ada
-resourceIds:
-  - cardano-org-wallets
-  - docs-cardano-wallet-types
+resourceIds: [cardano-org-wallets, cardano-org-what-is-wallet]
 nextStepId: wallet-safety

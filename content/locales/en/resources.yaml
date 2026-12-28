@@ -1,7 +1,7 @@
 resources:
   - id: cardano-org-what-is
     title: What is Cardano?
-    description: Start here for a clear overview of Cardano's purpose and design principles before you create or explain content.
+    description: Get a clear overview of what Cardano is and what it is for.
 
   - id: docs-cardano-intro
     title: Cardano Documentation
@@ -36,8 +36,8 @@ resources:
     description: Hands-on guides and tools when you are ready to write transactions and explore the chain.
 
   - id: devportal-smart-contracts-overview
-    description: Understand Cardano smart contracts as validators on the eUTXO model before you dive into on-chain code.
-    title: Smart Contracts Overview
+    title: Smart contracts on Cardano
+    description: See how a contract decides and which languages developers use.
 
   - id: cardano-stackexchange
     title: Cardano Stack Exchange
@@ -174,3 +174,83 @@ resources:
   - id: cardano-org-delegate-vote
     title: Delegate your vote
     description: "Choose a representative or abstain, so you can withdraw your rewards."
+
+  - id: cardano-org-learn
+    title: "Learn Cardano"
+    description: "Follow a guided path from beginner to advanced, with short quizzes."
+
+  - id: cardano-org-how-it-works
+    title: "How Cardano works, step by step"
+    description: "Go deeper into blocks, fees and transactions, in plain language."
+
+  - id: cardano-org-what-is-wallet
+    title: "What is a wallet?"
+    description: "Compare wallet types and see what your keys do."
+
+  - id: cardano-org-what-is-ada
+    title: "What is ADA?"
+    description: "See what ADA is for on the network."
+
+  - id: cardano-org-get-started
+    title: "Guided first steps"
+    description: "Practise checking a recovery phrase with a demo one, without risk."
+
+  - id: cardano-org-where-to-get-ada
+    title: "Where to get ADA"
+    description: "See the ways to obtain ADA by country. A listing is not a recommendation."
+
+  - id: cardano-org-apps
+    title: "App directory"
+    description: "Discover what people build and use on Cardano."
+
+  - id: cardano-org-glossary
+    title: "Cardano glossary"
+    description: "Look up a word you don't know and get a plain definition."
+
+  - id: cardano-org-governance-how
+    title: "How Cardano decides"
+    description: "Replay real votes and see how they are counted."
+
+  - id: cardano-org-constitution
+    title: "Cardano Constitution"
+    description: "Read the principles and limits that every proposal must respect."
+
+  - id: cardano-org-governance-accountability
+    title: "What the community expects"
+    description: "See what a good representative should do and disclose."
+
+  - id: docs-cardano-faucet
+    title: "Test ADA faucet"
+    description: "Get free ADA with no value, to practise on a test network."
+
+  - id: cardano-org-eutxo
+    title: "The eUTXO model"
+    description: "See the idea behind Cardano transactions in a few lines."
+
+  - id: devportal-fundamentals
+    title: "Developer fundamentals"
+    description: "Learn about wallets, UTXOs and transactions before choosing a track."
+
+  - id: devportal-first-transaction
+    title: "Your first transaction"
+    description: "Follow the code to send test ADA, with several libraries."
+
+  - id: devportal-tutorial
+    title: "Build an atomic swap"
+    description: "Run a small complete application and see how its parts work together."
+
+  - id: devportal-contract-security
+    title: "Known contract vulnerabilities"
+    description: "Compare your contract with the most common attacks."
+
+  - id: aiken-lang
+    title: "Aiken"
+    description: "Install the language and follow its first examples."
+
+  - id: github-cardano-org-issues
+    title: "Open tasks on cardano.org"
+    description: "Look for the good first issue label to find a simple task."
+
+  - id: cardano-org-brand-assets
+    title: "Logos and usage rules"
+    description: "Download the official logos and see how to use them."
