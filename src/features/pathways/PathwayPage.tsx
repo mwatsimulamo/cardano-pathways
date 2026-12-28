@@ -5,6 +5,7 @@ import { usePageMeta } from "@/app/use-page-meta";
 import { contentRepository } from "@/integrations/git-content/loader";
 import { NotFoundPage } from "@/features/not-found/NotFoundPage";
 import { PathwaySidebar } from "@/shared/ui/PathwaySidebar";
+import { resolvePathwayDirectionId } from "@/features/pathways/resolve-pathway-direction";
 import { PathwayOverview } from "@/features/pathways/PathwayOverview";
 import { PathwayStepSection } from "@/features/pathways/PathwayStepSection";
 import { PathwayMobileNav } from "@/features/pathways/PathwayMobileNav";
@@ -91,7 +92,10 @@ export function PathwayPage() {
   };
 
   return (
-    <div className="pathway-reading-page layout-page px-4 py-10 sm:px-8 sm:py-14">
+    <div
+      className="pathway-reading-page layout-page px-4 py-10 sm:px-8 sm:py-14"
+      data-direction={resolvePathwayDirectionId(pathway.id) ?? "foundation"}
+    >
       <PathwayMobileNav
         steps={steps}
         activeSectionId={activeSectionId}

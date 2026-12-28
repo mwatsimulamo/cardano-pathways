@@ -144,7 +144,7 @@ export function PathwaysLibraryPage() {
     return titles.length > 0 ? titles.join(", ") : undefined;
   };
 
-  const renderEntry = (entry: PathwayLibraryEntry) => {
+  const renderEntry = (entry: PathwayLibraryEntry, wide = false) => {
     const defaultEntryStepId = contentRepository.resolveDefaultEntryStepId(
       entry.pathway.id,
     );
@@ -155,6 +155,19 @@ export function PathwaysLibraryPage() {
         key={entry.pathway.id}
         entry={entry}
         href={href}
+        wide={wide}
+        stops={
+          wide
+            ? contentRepository
+                .getPathwaySteps(entry.pathway.id, locale)
+                .map((step) => ({ id: step.id, title: step.title }))
+            : undefined
+        }
+        directionLabel={
+          entry.pathway.kind !== "foundation" && entry.primaryDirectionId
+            ? directionNameMap[entry.primaryDirectionId]
+            : undefined
+        }
         prerequisiteLabel={resolvePrerequisiteLabel(entry.prerequisitePathwayIds)}
       />
     );
@@ -166,7 +179,7 @@ export function PathwaysLibraryPage() {
         <h1 className="type-display pathways-library-intro__title">
           {t("pathwayLibrary.title")}
         </h1>
-        <p className="type-lead pathways-library-intro__description">
+        <p className="type-lead mt-4 text-[var(--color-text-secondary)]">
           {t("pathwayLibrary.description")}
         </p>
       </header>
@@ -206,6 +219,13 @@ export function PathwaysLibraryPage() {
                 onClick={() => setActiveFilter(filter.id)}
                 className={`pathway-library-filter ${isActive ? "pathway-library-filter--active" : ""}`}
               >
+                {filter.id !== "all" ? (
+                  <span
+                    aria-hidden="true"
+                    data-direction={filter.id}
+                    className="filter-dot"
+                  />
+                ) : null}
                 {filter.label}
               </button>
             );
@@ -243,12 +263,14 @@ export function PathwaysLibraryPage() {
                   id={`pathway-group-${group.kind}`}
                   className="pathways-library-group__title"
                 >
-                  {group.label}
+                  {t(`pathwayLibrary.groupTitle.${group.kind}`)}
                 </h2>
-                <ul className="pathways-library-grid p-0 list-none">
+                <ul
+                  className={`mt-6 list-none p-0 ${group.kind === "foundation" ? "" : "pathways-library-grid"}`}
+                >
                   {group.entries.map((entry) => (
                     <li key={entry.pathway.id} className="min-h-full">
-                      {renderEntry(entry)}
+                      {renderEntry(entry, group.kind === "foundation")}
                     </li>
                   ))}
                 </ul>

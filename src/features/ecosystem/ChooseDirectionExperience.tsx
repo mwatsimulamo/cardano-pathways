@@ -62,9 +62,7 @@ export function ChooseDirectionExperience({
       aria-labelledby="choose-direction-heading"
       className="mt-10 border-t border-[var(--color-border)] pt-8"
     >
-      <p className="type-meta uppercase tracking-[0.08em] text-[var(--color-brand-text)]">
-        {heading.known}
-      </p>
+      <p className="type-meta text-[var(--color-brand-text)]">{heading.known}</p>
       <h2
         id="choose-direction-heading"
         className="type-item-title mt-2 text-[var(--color-text-primary)]"

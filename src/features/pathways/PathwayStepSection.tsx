@@ -42,7 +42,6 @@ export function PathwayStepSection({
 
   const isFoundationExit = pathway.kind === "foundation" && step.id === "next-steps";
   const isPathwayOutcome = contentRepository.isPathwayOutcomeStep(pathway.id, step.id);
-  const stepLabel = `${String(index + 1).padStart(2, "0")} · ${step.title}`;
 
   return (
     <section
@@ -56,12 +55,10 @@ export function PathwayStepSection({
         id={`step-title-${step.id}`}
         className="pathway-step-section__title type-page-title text-[var(--color-text-primary)]"
       >
-        <span className="pathway-step-section__number">
-          {String(index + 1).padStart(2, "0")}
+        <span className="pathway-step-section__number" aria-hidden="true">
+          {index + 1}.{" "}
         </span>
-        <span aria-hidden="true"> · </span>
         <span className="pathway-step-section__name">{step.title}</span>
-        <span className="sr-only">{stepLabel}</span>
       </h2>
 
       <div className="pathway-step-section__content mt-8">

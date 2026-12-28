@@ -1,11 +1,11 @@
 reasons:
-  understand_default: Recommande parce que vous voulez comprendre Cardano et poser des bases solides.
-  understand_new: Recommande parce que vous debutez sur Cardano et souhaitez une introduction guidee.
-  wallets_unavailable: Vous voulez utiliser des portefeuilles et l'ADA. Commencez par Explorer Cardano si vous debutez, ou par Commencer avec l'ADA apres le parcours fondation.
-  staking_unavailable: Vous voulez en savoir plus sur le staking. Commencez par Explorer Cardano si vous debutez, ou par Commencer avec l'ADA apres le parcours fondation.
-  build_unavailable: Vous voulez developper sur Cardano. Commencez par Explorer Cardano si vous debutez, ou par Commencer a developper sur Cardano lorsque vous etes pret.
-  governance_unavailable: Vous voulez en savoir plus sur la gouvernance. Commencez par Explorer Cardano si vous debutez, ou par Commencer avec la gouvernance Cardano lorsque vous etes pret.
-  infrastructure_unavailable: Nous comprenons que vous voulez en savoir plus sur l'infrastructure, mais un parcours dedie a cet objectif n'est pas encore disponible.
-  contribute_unavailable: Nous comprenons que vous voulez contribuer, mais un parcours dedie a cet objectif n'est pas encore disponible.
-  unsure_explore: Une introduction guidee peut vous aider a choisir votre prochaine etape dans l'ecosysteme.
+  understand_default: Recommandé parce que vous voulez comprendre Cardano et poser des bases solides.
+  understand_new: Recommandé parce que vous débutez sur Cardano et souhaitez une introduction guidée.
+  wallets_unavailable: Vous voulez utiliser des portefeuilles et l'ADA. Commencez par Explorer Cardano si vous débutez, ou par Commencer avec l'ADA après le parcours fondation.
+  staking_unavailable: Vous voulez en savoir plus sur le staking. Commencez par Explorer Cardano si vous débutez, ou par Commencer avec l'ADA après le parcours fondation.
+  build_unavailable: Vous voulez développer sur Cardano. Commencez par Explorer Cardano si vous débutez, ou par Commencer à développer sur Cardano lorsque vous êtes prêt.
+  governance_unavailable: Vous voulez en savoir plus sur la gouvernance. Commencez par Explorer Cardano si vous débutez, ou par Commencer avec la gouvernance Cardano lorsque vous êtes prêt.
+  infrastructure_unavailable: Nous comprenons que vous voulez en savoir plus sur l'infrastructure, mais un parcours dédié à cet objectif n'est pas encore disponible.
+  contribute_unavailable: Nous comprenons que vous voulez contribuer, mais un parcours dédié à cet objectif n'est pas encore disponible.
+  unsure_explore: Une introduction guidée peut vous aider à choisir votre prochaine étape dans l'écosystème.
 fallbackHint: Vous pouvez commencer par Explorer Cardano pour poser les bases.

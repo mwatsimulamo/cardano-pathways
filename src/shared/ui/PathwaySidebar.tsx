@@ -19,12 +19,6 @@ export function PathwaySidebar({
 }: PathwaySidebarProps) {
   const { t } = useTranslation();
 
-  const activeStep = steps.find((step) => step.id === activeSectionId);
-  const sectionLabel =
-    activeSectionId === "overview"
-      ? t("pathway.reading.pathwayOverview")
-      : activeStep?.title;
-
   return (
     <aside className="pathway-reading-sidebar lg:sticky lg:top-24 lg:self-start">
       <Link
@@ -35,24 +29,11 @@ export function PathwaySidebar({
         {t("pathway.backToPathways")}
       </Link>
 
-      <header className="mt-8 border-b border-[var(--color-border)] pb-5">
-        <p className="type-label text-[var(--color-text-muted)]">
-          {t("pathway.reading.currentSection")}
-        </p>
-        <h2 className="type-item-title mt-2 text-[var(--color-text-primary)]">
-          {pathway.title}
-        </h2>
-        {sectionLabel ? (
-          <p
-            className="type-meta mt-3 text-[var(--color-text-muted)]"
-            aria-live="polite"
-          >
-            {sectionLabel}
-          </p>
-        ) : null}
-      </header>
+      <h2 className="type-item-title mt-8 hidden text-[var(--color-text-primary)] lg:block">
+        {pathway.title}
+      </h2>
 
-      <div className="mt-6 hidden lg:block">
+      <div className="mt-5 hidden lg:block">
         <PathwayScrollNav
           steps={steps}
           activeSectionId={activeSectionId}

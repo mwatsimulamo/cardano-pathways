@@ -26,7 +26,7 @@ export function HomeDirectionsSection({ locale }: HomeDirectionsSectionProps) {
   }, [locale]);
 
   return (
-    <Section variant="paper" aria-labelledby="home-directions-heading">
+    <Section variant="canvas" aria-labelledby="home-directions-heading">
       <div className="layout-page home-section px-4 sm:px-8">
         <HomeScrollReveal>
           <SectionHeader
@@ -36,7 +36,7 @@ export function HomeDirectionsSection({ locale }: HomeDirectionsSectionProps) {
             wide
             size="large"
           />
-          <ul className="mt-12 grid gap-4 p-0 list-none sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+          <ul className="mt-10 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
             {directions.map((direction) => {
               const label = directionLabels[direction.id];
               if (!label) return null;

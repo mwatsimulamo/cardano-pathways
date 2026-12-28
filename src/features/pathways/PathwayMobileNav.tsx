@@ -36,14 +36,14 @@ export function PathwayMobileNav({
         aria-controls="pathway-mobile-nav-panel"
         onClick={onToggle}
       >
-        <span className="pathway-mobile-nav__label">
-          {activeSectionId === "overview"
-            ? t("pathway.reading.pathwayOverview")
-            : t("pathway.reading.currentSectionShort", {
-                current: activeIndex + 1,
-                total: steps.length,
-              })}
-        </span>
+        {activeSectionId !== "overview" ? (
+          <span className="pathway-mobile-nav__label">
+            {t("pathway.reading.currentSectionShort", {
+              current: activeIndex + 1,
+              total: steps.length,
+            })}
+          </span>
+        ) : null}
         <span className="pathway-mobile-nav__title">{activeTitle}</span>
         <ChevronDown
           size={18}
@@ -57,6 +57,8 @@ export function PathwayMobileNav({
           <PathwayScrollNav
             steps={steps}
             activeSectionId={activeSectionId}
+            showOverview
+            overviewLabel={t("pathway.reading.pathwayOverview")}
             onSelect={(sectionId) => {
               onSelect(sectionId);
               onToggle();

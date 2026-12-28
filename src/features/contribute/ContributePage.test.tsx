@@ -86,7 +86,10 @@ describe("ContributePage", () => {
       screen.getByRole("heading", { level: 1, name: /contribuer à cardano pathways/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: /que pouvez-vous contribuer \?/i }),
+      screen.getByRole("heading", {
+        level: 2,
+        name: /à quoi pouvez-vous contribuer \?/i,
+      }),
     ).toBeInTheDocument();
     expect(screen.getByText(/spotlight apparaîtront ici/i)).toBeInTheDocument();
 
