@@ -6,7 +6,7 @@ import { HomeScrollReveal } from "@/features/home/HomeScrollReveal";
 import { Section } from "@/shared/ui/Section";
 
 const actionLinkClass =
-  "inline-flex items-center gap-2 type-body font-bold text-[var(--color-brand)] no-underline hover:underline";
+  "inline-flex items-center gap-2 type-body font-bold text-[var(--color-brand-text)] no-underline hover:underline";
 
 export function HomeContributeTeaser() {
   const { t } = useTranslation();
@@ -23,7 +23,7 @@ export function HomeContributeTeaser() {
       <div className="layout-page home-section px-4 sm:px-8">
         <HomeScrollReveal>
           <div className="home-section-intro border-t border-[var(--color-border)] pt-12">
-            <p className="section-eyebrow text-[var(--color-brand)]">
+            <p className="section-eyebrow text-[var(--color-brand-text)]">
               {t("home.contributeTeaserEyebrow")}
             </p>
             <h2

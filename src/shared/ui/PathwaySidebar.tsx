@@ -29,7 +29,7 @@ export function PathwaySidebar({
     <aside className="pathway-reading-sidebar lg:sticky lg:top-24 lg:self-start">
       <Link
         to="/pathways"
-        className="type-body inline-flex items-center gap-1.5 text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-brand)]"
+        className="type-body inline-flex items-center gap-1.5 text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-brand-text)]"
       >
         <ArrowLeft size={16} aria-hidden="true" />
         {t("pathway.backToPathways")}

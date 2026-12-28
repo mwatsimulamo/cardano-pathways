@@ -50,13 +50,13 @@ resources:
     type: wallet
 
   - id: docs-cardano-staking
-    url: https://docs.cardano.org/about-cardano/introduction/staking/
-    publisher: Input Output Global
+    url: https://cardano.org/stake-pool-delegation/
+    publisher: Cardano Foundation
     publisherType: cardano-organization
     reviewStatus: verified-by-maintainers
     lastReviewedAt: "2026-07-31"
     reviewedBy: "@cardano-pathways-maintainers"
-    sourceNotes: "Staking introduction in official docs"
+    sourceNotes: "How delegation works, on cardano.org"
     type: documentation
 
   - id: cardano-org-developers
@@ -80,7 +80,7 @@ resources:
     type: documentation
 
   - id: devportal-get-started
-    url: https://developers.cardano.org/docs/get-started/
+    url: https://developers.cardano.org/docs/developers/onboarding/get-started/overview/
     publisher: Cardano Foundation
     publisherType: cardano-organization
     reviewStatus: verified-by-maintainers
@@ -130,13 +130,13 @@ resources:
     type: documentation
 
   - id: devportal-governance-model
-    url: https://developers.cardano.org/docs/governance/cardano-governance/governance-model/
+    url: https://cardano.org/governance/
     publisher: Cardano Foundation
     publisherType: cardano-organization
     reviewStatus: verified-by-maintainers
     lastReviewedAt: "2026-07-31"
     reviewedBy: "@cardano-pathways-maintainers"
-    sourceNotes: "Protocol governance overview (CIP-1694 framework)"
+    sourceNotes: "How Cardano governance works, on cardano.org"
     type: governance
 
   - id: github-cip-1694

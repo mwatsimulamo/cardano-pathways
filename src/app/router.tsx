@@ -5,6 +5,7 @@ import { PathwaysLibraryPage } from "@/features/pathways/PathwaysLibraryPage";
 import { PathwayPage } from "@/features/pathways/PathwayPage";
 import { FaqPage } from "@/features/faq/FaqPage";
 import { ContributePage } from "@/features/contribute/ContributePage";
+import { NotFoundPage } from "@/features/not-found/NotFoundPage";
 
 export function AppRouter() {
   return (
@@ -17,6 +18,7 @@ export function AppRouter() {
           <Route path="/pathways/:slug/:stepId" element={<PathwayPage />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/contribute" element={<ContributePage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Layout>
     </BrowserRouter>

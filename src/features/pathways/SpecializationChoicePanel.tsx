@@ -64,7 +64,7 @@ export function SpecializationChoicePanel({
                 <button
                   type="button"
                   onClick={() => handleTrackSelect(option.id, option.pathwayId)}
-                  className="surface-card w-full rounded-[var(--radius-lg)] border border-[var(--color-border)] p-4 text-left transition-colors hover:border-[var(--color-brand)]"
+                  className="surface-card w-full rounded-[var(--radius-lg)] border border-[var(--color-border)] p-4 text-left transition-colors hover:border-[var(--color-brand-text)]"
                 >
                   <span className="type-body font-bold text-[var(--color-text-primary)]">
                     {label}

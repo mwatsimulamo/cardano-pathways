@@ -115,7 +115,7 @@ export function PathwayOverview({
           </h2>
           <Link
             to={`/pathways/${prerequisitePathway.slug}`}
-            className="pathway-overview__prerequisite-link type-body mt-3 inline-flex items-center gap-1.5 font-semibold text-[var(--color-brand)] underline-offset-2 hover:underline"
+            className="pathway-overview__prerequisite-link type-body mt-3 inline-flex items-center gap-1.5 font-semibold text-[var(--color-brand-text)] underline-offset-2 hover:underline"
           >
             {prerequisitePathway.title}
             <ArrowRight size={14} aria-hidden="true" />

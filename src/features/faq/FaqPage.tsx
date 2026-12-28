@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { Trans, useTranslation } from "react-i18next";
+import { usePageMeta } from "@/app/use-page-meta";
 
 const FAQ_ITEM_IDS = [
   "whatIs",
@@ -19,7 +20,7 @@ type FaqItemId = (typeof FAQ_ITEM_IDS)[number];
 
 function FaqAnswer({ id }: { id: FaqItemId }) {
   const inlineLinkClass =
-    "font-semibold text-[var(--color-brand)] underline-offset-2 hover:underline";
+    "font-semibold text-[var(--color-brand-text)] underline-offset-2 hover:underline";
 
   return (
     <Trans
@@ -37,6 +38,7 @@ function FaqAnswer({ id }: { id: FaqItemId }) {
 
 export function FaqPage() {
   const { t } = useTranslation();
+  usePageMeta(t("faq.title"), t("faq.intro"));
 
   return (
     <div className="faq-page layout-page px-4 sm:px-8">

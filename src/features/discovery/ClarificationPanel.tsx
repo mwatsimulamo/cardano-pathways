@@ -35,7 +35,7 @@ export function ClarificationPanel({
           <button
             key={option.id}
             type="button"
-            className="rounded-lg border border-[var(--color-border)] px-4 py-3 text-left type-body text-[var(--color-text-primary)] hover:border-[var(--color-brand)]"
+            className="rounded-lg border border-[var(--color-border)] px-4 py-3 text-left type-body text-[var(--color-text-primary)] hover:border-[var(--color-brand-text)]"
             onClick={() => onAnswer(prompt.questionId, option.id)}
           >
             {option.label}

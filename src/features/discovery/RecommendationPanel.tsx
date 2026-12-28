@@ -111,7 +111,7 @@ function AlternativePathwayRow({ pathway }: { pathway: ResolvedPathway }) {
   const href = pathwayHref(pathway.slug);
   return (
     <Link to={href} className="recommendation-alt-row group">
-      <span className="recommendation-alt-row__title type-body font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-brand)]">
+      <span className="recommendation-alt-row__title type-body font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-brand-text)]">
         {pathway.title}
       </span>
       {pathway.description ? (
@@ -147,7 +147,7 @@ function ClosestPathwayRow({
       <AlternativePathwayRow pathway={pathway} />
       <Link
         to={href}
-        className="type-body mt-3 inline-flex items-center gap-1.5 font-semibold text-[var(--color-brand)] underline-offset-2 hover:underline"
+        className="type-body mt-3 inline-flex items-center gap-1.5 font-semibold text-[var(--color-brand-text)] underline-offset-2 hover:underline"
       >
         {t("discovery.startPathway")}
         <ArrowRight size={14} aria-hidden="true" />
@@ -243,7 +243,7 @@ export function RecommendationPanel({
       ) : null}
 
       <div className={interpretationSummary ? "mt-6" : ""}>
-        <p className="recommendation-panel__eyebrow type-label text-[var(--color-brand)]">
+        <p className="recommendation-panel__eyebrow type-label text-[var(--color-brand-text)]">
           {panelTitle}
         </p>
         <div className="recommendation-panel__match-row mt-2 flex flex-wrap items-center gap-2">
@@ -340,7 +340,7 @@ export function RecommendationPanel({
       <div className="recommendation-panel__footer mt-8">
         <Link
           to="/pathways"
-          className="recommendation-view-all type-body inline-flex items-center gap-1.5 font-semibold text-[var(--color-brand)] underline-offset-2 hover:underline"
+          className="recommendation-view-all type-body inline-flex items-center gap-1.5 font-semibold text-[var(--color-brand-text)] underline-offset-2 hover:underline"
         >
           {t("pathwayLibrary.seeAllPathways")}
           <ArrowRight size={14} aria-hidden="true" />

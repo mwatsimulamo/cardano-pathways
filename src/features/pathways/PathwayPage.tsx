@@ -1,7 +1,9 @@
 import { Link, Navigate, useNavigate, useParams } from "react-router";
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { usePageMeta } from "@/app/use-page-meta";
 import { contentRepository } from "@/integrations/git-content/loader";
+import { NotFoundPage } from "@/features/not-found/NotFoundPage";
 import { PathwaySidebar } from "@/shared/ui/PathwaySidebar";
 import { PathwayOverview } from "@/features/pathways/PathwayOverview";
 import { PathwayStepSection } from "@/features/pathways/PathwayStepSection";
@@ -23,6 +25,7 @@ export function PathwayPage() {
     useState<PathwayRecommendation | null>(null);
 
   const pathway = slug ? contentRepository.getPathway(slug, locale) : null;
+  usePageMeta(pathway?.title, pathway?.description);
   const steps = pathway ? contentRepository.getPathwaySteps(pathway.id, locale) : [];
   const storedContext = loadUserContext();
   const checkpoint = pathway
@@ -69,14 +72,7 @@ export function PathwayPage() {
   }
 
   if (!pathway) {
-    return (
-      <div className="layout-page px-4 py-12 sm:px-8">
-        <p className="type-body">{t("pathway.notFound")}</p>
-        <Link to="/" className="type-body mt-4 inline-block">
-          {t("pathway.returnHome")}
-        </Link>
-      </div>
-    );
+    return <NotFoundPage kind="pathway" />;
   }
 
   if (stepId && !steps.some((step) => step.id === stepId)) {
@@ -163,7 +159,7 @@ export function PathwayPage() {
           <footer className="pathway-reading-footer mt-16 border-t border-[var(--color-border)] pt-8">
             <Link
               to="/pathways"
-              className="type-body inline-flex font-semibold text-[var(--color-brand)] underline-offset-2 hover:underline"
+              className="type-body inline-flex font-semibold text-[var(--color-brand-text)] underline-offset-2 hover:underline"
             >
               {t("pathwayLibrary.seeAllPathways")}
             </Link>

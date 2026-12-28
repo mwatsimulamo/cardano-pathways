@@ -27,7 +27,7 @@ export function PathwayCompletionSection({
       className="pathway-completion-section"
       aria-labelledby="pathway-completion-title"
     >
-      <p className="pathway-completion-section__eyebrow type-label text-[var(--color-brand)]">
+      <p className="pathway-completion-section__eyebrow type-label text-[var(--color-brand-text)]">
         {t("pathway.reading.pathwayComplete")}
       </p>
       <h2

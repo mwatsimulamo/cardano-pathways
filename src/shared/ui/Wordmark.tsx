@@ -14,7 +14,7 @@ export function Wordmark({ className = "", inverted = false }: WordmarkProps) {
 
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
-      <BrandLogoSlot size={36} />
+      <BrandLogoSlot size={36} className={inverted ? "brand-logo--inverted" : ""} />
       <span className={`${inverted ? "type-label" : "wordmark-text"} ${titleClass}`}>
         {t("site.wordmark")}
       </span>

@@ -54,8 +54,8 @@ export function PathwayRail({
                   isActive
                     ? "bg-[var(--color-brand)] text-[var(--color-on-brand)] ring-2 ring-[var(--color-brand-muted)]"
                     : isPast
-                      ? "border-2 border-[var(--color-brand)] bg-[var(--color-canvas)] text-[var(--color-brand)]"
-                      : "border-2 border-[var(--color-border)] bg-[var(--color-canvas)] text-[var(--color-text-muted)] hover:border-[var(--color-brand)]"
+                      ? "border-2 border-[var(--color-brand-text)] bg-[var(--color-canvas)] text-[var(--color-brand-text)]"
+                      : "border-2 border-[var(--color-border)] bg-[var(--color-canvas)] text-[var(--color-text-muted)] hover:border-[var(--color-brand-text)]"
                 }`}
               >
                 {index + 1}

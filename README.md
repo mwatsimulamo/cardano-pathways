@@ -1,21 +1,32 @@
 # Cardano Pathways
 
-Open-source web application that maps user goals and intents to curated **pathways** and verified **ecosystem resources** across Cardano. Content lives in Git; core navigation stays deterministic (no account, no live CMS).
+**Find your path in the Cardano ecosystem.** Say what you want to do (learn, use ADA, build, take part in governance) and get a clear, step-by-step pathway with links to trusted resources. Free, no account, in English and French.
+
+**[Open the site →](https://cardano-pathways.vercel.app)**
+
+[![Cardano Pathways home page](docs/images/home.jpg)](https://cardano-pathways.vercel.app)
+
+|              A pathway, step by step              |                 On a phone, light and dark                 |
+| :-----------------------------------------------: | :--------------------------------------------------------: |
+| ![The Stake ADA pathway](docs/images/pathway.png) | ![The French home page on a phone](docs/images/mobile.jpg) |
 
 This is an independent community project. It is not an official Cardano Foundation product.
 
-## What it does today
+## What you can do
 
-- **Foundation pathway** — _Explore Cardano_: stepped introduction with trusted external resources per step.
-- **Pathway library** — browse, search, and filter published pathways at `/pathways` (catalog-driven, EN/FR).
-- **Continuous reading (pilot)** — _Stake ADA_ renders all steps on one scrollable page with sidebar navigation, inline resources, and deep links.
-- **Optional checkpoints (pilot)** — _Stake ADA_ includes a content-driven reflection checklist before pathway completion (no score, no blocking).
-- **Discovery** — free-text intent matching, guided orientation (familiarity, achievement, contextual roles), and a single recommendation engine (`PathwayMatcher`). Optional OpenAI interpretation when configured.
-- **Pathway summary (optional)** — AI-generated overview on pathway pages when `/api/summarize-pathway` is configured.
-- **Ecosystem directions** — eight participation areas (learn, use, build, govern, create, run, contribute, connect) with ordered resource routes or honest pending states when content is not yet reviewed.
-- **Localization** — English and French via `content/locales/`; UI strings and editorial content are separated from catalog IDs.
+- **Describe your goal** in your own words, or answer a few questions in the guided finder, and get a recommended pathway.
+- **Follow a pathway**: 9 pathways and 49 steps, from _Explore Cardano_ to staking, smart contracts, and governance. Each step links to the resources to read next.
+- **Browse by direction**: learn, use, build, govern, create, run, contribute, or connect.
+- **Search and filter** every pathway in the library.
+- **Summarize a pathway** with AI (optional, when an OpenAI key is configured).
 
-Official Cardano sites (documentation, developer portal, GovTool, forum, and similar) are linked as catalog **resources** with publisher metadata and review fields. The app does not replace those sources; it routes people to them in context.
+Official Cardano sites (documentation, developer portal, GovTool, forum, and similar) stay the source of truth. Cardano Pathways does not replace them; it takes people to the right page at the right moment.
+
+## Contribute
+
+You do not need to write code: pathways, resources, and translations are plain text files in [`content/`](content/). Start with [CONTRIBUTING.md](CONTRIBUTING.md), or [open an issue](https://github.com/mwatsimulamo/cardano-pathways/issues/new/choose).
+
+The rest of this page is for developers.
 
 ## Tech stack
 
@@ -25,7 +36,7 @@ Official Cardano sites (documentation, developer portal, GovTool, forum, and sim
 | UI                     | React 19, React Router 7                                                   |
 | Build                  | Vite 6, TypeScript 5.8                                                     |
 | Hosting                | Vercel (static SPA + serverless API routes)                                |
-| Styling                | Tailwind CSS 4 (`@tailwindcss/vite`)                                       |
+| Styling                | Tailwind CSS 4 (`@tailwindcss/vite`), self-hosted Overpass font            |
 | i18n                   | i18next, react-i18next                                                     |
 | Content parsing        | YAML (`yaml`), Zod schemas in `content/schemas/`                           |
 | Optional AI            | OpenAI structured output via `/api/interpret` and `/api/summarize-pathway` |
@@ -33,7 +44,7 @@ Official Cardano sites (documentation, developer portal, GovTool, forum, and sim
 | E2E                    | Playwright (Chromium in CI)                                                |
 | Lint / format          | ESLint 9 (flat config), Prettier                                           |
 
-The production UI is a static SPA (`dist/`). Pathway content is bundled at build time through Vite loaders in `src/integrations/git-content/`. Optional AI features use Vercel serverless functions in `api/` with shared handlers in `server/`.
+The production UI is a static SPA (`dist/`). Pathway content is bundled at build time through Vite loaders in `src/integrations/git-content/`; `vite-plugin-precompiled-yaml.ts` converts the YAML to JSON so browsers do not download a YAML parser. Optional AI features use Vercel serverless functions in `api/` with shared handlers in `server/`.
 
 ## Architecture
 

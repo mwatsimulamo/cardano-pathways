@@ -39,7 +39,7 @@ export function PathwayPrerequisitePanel({
           <li key={pathway.id}>
             <Link
               to={`/pathways/${pathway.slug}`}
-              className="surface-card block rounded-[var(--radius-lg)] border border-[var(--color-border)] p-4 transition-colors hover:border-[var(--color-brand)]"
+              className="surface-card block rounded-[var(--radius-lg)] border border-[var(--color-border)] p-4 transition-colors hover:border-[var(--color-brand-text)]"
             >
               <span className="type-body font-bold text-[var(--color-text-primary)]">
                 {pathway.title}

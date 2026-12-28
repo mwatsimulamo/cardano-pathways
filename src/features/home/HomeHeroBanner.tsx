@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-/** Final homepage hero art — public/brand/hero-ecosystem.png (provided asset, unmodified). */
-export const HOME_HERO_ECOSYSTEM_SRC = "/brand/hero-ecosystem.png";
+/** Homepage hero art. Compressed from public/brand/hero-ecosystem.png (the original asset). */
+export const HOME_HERO_ECOSYSTEM_SRC = "/brand/hero-ecosystem.webp";
 
 const IMAGE_WIDTH = 1024;
 const IMAGE_HEIGHT = 576;
@@ -22,6 +22,7 @@ export function HomeHeroBanner({ children }: HomeHeroBannerProps) {
         width={IMAGE_WIDTH}
         height={IMAGE_HEIGHT}
         decoding="async"
+        fetchPriority="high"
         className="home-hero-banner__media"
         aria-hidden="true"
       />

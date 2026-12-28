@@ -29,16 +29,16 @@ export function GoalDirectionCard({
       data-goal-id={goalId}
       className={`group flex h-full flex-col gap-3 rounded-[var(--radius-lg)] px-4 py-5 no-underline transition-colors sm:px-5 ${
         isActive
-          ? "bg-[var(--color-brand-soft)] ring-1 ring-[var(--color-brand)]"
+          ? "bg-[var(--color-brand-soft)] ring-1 ring-[var(--color-brand-text)]"
           : "hover:bg-[var(--color-brand-soft)]"
-      } focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]`}
+      } focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-text)]`}
     >
       <span
         aria-hidden="true"
         className={`flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] ${
           isActive
             ? "bg-[var(--color-brand)] text-[var(--color-on-brand)]"
-            : "bg-[var(--color-brand-soft)] text-[var(--color-brand)] group-hover:bg-[var(--color-brand-muted)]"
+            : "bg-[var(--color-brand-soft)] text-[var(--color-brand-text)] group-hover:bg-[var(--color-brand-muted)]"
         }`}
       >
         <Icon size={20} />

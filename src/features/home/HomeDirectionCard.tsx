@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { buildPathwayLibraryHref } from "@/domain/pathway-library";
+import { DirectionIcon } from "@/shared/ui/DirectionIcon";
 
 interface HomeDirectionCardProps {
   directionId: string;
@@ -34,13 +35,14 @@ export function HomeDirectionCard({
       data-direction-id={directionId}
       aria-label={`${title}, ${ctaLabel}`}
     >
-      <h3 className="type-item-title text-[var(--color-text-primary)] group-hover:text-[var(--color-brand)]">
+      <DirectionIcon directionId={directionId} />
+      <h3 className="type-item-title mt-4 text-[var(--color-text-primary)] group-hover:text-[var(--color-brand-text)]">
         {title}
       </h3>
       <p className="type-support mt-2 flex-1 text-[var(--color-text-secondary)]">
         {description}
       </p>
-      <span className="home-direction-card__cta mt-5 inline-flex items-center gap-1.5 self-end type-body font-semibold text-[var(--color-brand)]">
+      <span className="home-direction-card__cta mt-5 inline-flex items-center gap-1.5 self-end type-body font-semibold text-[var(--color-brand-text)]">
         {ctaLabel}
         <ArrowRight
           size={16}

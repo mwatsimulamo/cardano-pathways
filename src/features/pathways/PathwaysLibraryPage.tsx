@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { usePageMeta } from "@/app/use-page-meta";
 import { contentRepository } from "@/integrations/git-content/loader";
 import {
   buildPathwayHref,
@@ -22,6 +23,7 @@ const KIND_ORDER = ["foundation", "action", "specialization"] as const;
 export function PathwaysLibraryPage() {
   const { t, i18n } = useTranslation();
   const locale = i18n.language as SupportedLocale;
+  usePageMeta(t("pathwayLibrary.title"), t("pathwayLibrary.description"));
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState("");
 
