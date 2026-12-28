@@ -32,7 +32,7 @@ export function SectionHeader({
   return (
     <header className={alignClass}>
       {eyebrow ? (
-        <p className="section-eyebrow text-[var(--color-brand)]">{eyebrow}</p>
+        <p className="section-eyebrow text-[var(--color-brand-text)]">{eyebrow}</p>
       ) : null}
       <Heading id={titleId} className={`${titleClass} ${eyebrow ? "mt-2" : ""}`}>
         {title}

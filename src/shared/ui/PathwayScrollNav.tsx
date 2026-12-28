@@ -43,7 +43,7 @@ export function PathwayScrollNav({
               <span
                 className={`type-support pt-0.5 ${
                   activeSectionId === "overview"
-                    ? "font-bold text-[var(--color-brand)]"
+                    ? "font-bold text-[var(--color-brand-text)]"
                     : "text-[var(--color-text-primary)]"
                 }`}
               >
@@ -80,7 +80,7 @@ export function PathwayScrollNav({
                 <span
                   className={`type-support pt-0.5 ${
                     isActive
-                      ? "font-bold text-[var(--color-brand)]"
+                      ? "font-bold text-[var(--color-brand-text)]"
                       : "text-[var(--color-text-primary)]"
                   }`}
                 >

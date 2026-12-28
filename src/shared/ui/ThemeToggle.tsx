@@ -39,7 +39,7 @@ export function ThemeToggle() {
       onClick={handleToggle}
       aria-label={label}
       title={label}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-canvas)] text-[var(--color-text-secondary)] hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-canvas)] text-[var(--color-text-secondary)] hover:border-[var(--color-brand-text)] hover:text-[var(--color-brand-text)]"
     >
       {resolvedTheme === "dark" ? (
         <Sun size={18} aria-hidden="true" />

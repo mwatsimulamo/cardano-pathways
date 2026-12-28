@@ -1,32 +1,8 @@
 import { Link } from "react-router";
-import { Github, Mail } from "lucide-react";
+import { Github } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { siteLinks } from "@/app/site-links";
 import { Wordmark } from "@/shared/ui/Wordmark";
-
-function SocialPlaceholder({
-  kind,
-  label,
-}: {
-  kind: "x" | "mail" | "github";
-  label: string;
-}) {
-  return (
-    <span
-      aria-label={label}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70"
-    >
-      {kind === "github" ? (
-        <Github size={16} aria-hidden="true" />
-      ) : kind === "mail" ? (
-        <Mail size={16} aria-hidden="true" />
-      ) : (
-        <span className="type-meta font-bold" aria-hidden="true">
-          X
-        </span>
-      )}
-    </span>
-  );
-}
 
 export function Footer() {
   const { t } = useTranslation();
@@ -68,9 +44,14 @@ export function Footer() {
             <p className="footer-block-heading">{t("footer.aboutHeading")}</p>
             <ul className="footer-nav-list mt-4 space-y-2.5 p-0 list-none">
               <li>
-                <Link to="/contribute" className={linkClass}>
+                <a
+                  href={siteLinks.githubRepo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
                   {t("footer.openSource")}
-                </Link>
+                </a>
               </li>
               <li>
                 <Link to="/contribute" className={linkClass}>
@@ -78,9 +59,14 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <span className="type-body text-white/75">
+                <a
+                  href={siteLinks.githubNewIssue}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
                   {t("footer.reportIssue")}
-                </span>
+                </a>
               </li>
             </ul>
           </nav>
@@ -91,9 +77,15 @@ export function Footer() {
               {t("footer.contactDescription")}
             </p>
             <div className="footer-contact-social mt-5 flex flex-wrap gap-2.5">
-              <SocialPlaceholder kind="x" label={t("footer.socialX")} />
-              <SocialPlaceholder kind="mail" label={t("footer.socialMail")} />
-              <SocialPlaceholder kind="github" label={t("footer.socialGithub")} />
+              <a
+                href={siteLinks.githubRepo}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t("footer.socialGithub")}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70 hover:border-white/50 hover:text-white"
+              >
+                <Github size={16} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { usePageMeta } from "@/app/use-page-meta";
 import { siteLinks } from "@/app/site-links";
 import {
   CONTRIBUTION_AREA_IDS,
@@ -12,7 +13,7 @@ import { contributeSpotlightEntries } from "@/features/contribute/contribute-spo
 import { SectionHeader } from "@/shared/ui/SectionHeader";
 
 const externalLinkClass =
-  "inline-flex items-center gap-1.5 font-semibold text-[var(--color-brand)] no-underline underline-offset-2 hover:underline";
+  "inline-flex items-center gap-1.5 font-semibold text-[var(--color-brand-text)] no-underline underline-offset-2 hover:underline";
 
 function ExternalLink({
   href,
@@ -46,6 +47,7 @@ function ExternalLink({
 
 export function ContributePage() {
   const { t } = useTranslation();
+  usePageMeta(t("contributePage.title"), t("contributePage.intro"));
 
   return (
     <div className="contribute-page">
@@ -137,7 +139,7 @@ export function ContributePage() {
         >
           <div className="contribute-benefits-layout">
             <header className="contribute-benefits-header">
-              <p className="section-eyebrow text-[var(--color-brand)]">
+              <p className="section-eyebrow text-[var(--color-brand-text)]">
                 {t("contributePage.benefitsEyebrow")}
               </p>
               <h2
@@ -183,7 +185,7 @@ export function ContributePage() {
           aria-labelledby="contribute-community-heading"
         >
           <header className="contribute-community-header">
-            <p className="section-eyebrow text-[var(--color-brand)]">
+            <p className="section-eyebrow text-[var(--color-brand-text)]">
               {t("contributePage.communityEyebrow")}
             </p>
             <h2

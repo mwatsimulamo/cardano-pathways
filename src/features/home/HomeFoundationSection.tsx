@@ -22,7 +22,7 @@ export function HomeFoundationSection({
       <div className="layout-page home-section px-4 sm:px-8">
         <HomeScrollReveal>
           <div className="home-section-intro">
-            <p className="section-eyebrow text-[var(--color-brand)]">
+            <p className="section-eyebrow text-[var(--color-brand-text)]">
               {t("home.newToCardanoEyebrow")}
             </p>
             <h2
@@ -40,7 +40,7 @@ export function HomeFoundationSection({
             <p className="mt-8">
               <Link
                 to={href}
-                className="inline-flex items-center gap-2 type-body font-bold text-[var(--color-brand)] no-underline hover:underline"
+                className="inline-flex items-center gap-2 type-body font-bold text-[var(--color-brand-text)] no-underline hover:underline"
               >
                 {title}
                 <ArrowRight

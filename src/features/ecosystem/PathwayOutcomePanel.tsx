@@ -78,7 +78,7 @@ export function PathwayOutcomePanel({
                 <span className="pathway-outcome-card__description type-support mt-1 block text-[var(--color-text-secondary)]">
                   {pathway.description}
                 </span>
-                <span className="pathway-outcome-card__action type-body mt-3 inline-flex items-center gap-1 font-semibold text-[var(--color-brand)]">
+                <span className="pathway-outcome-card__action type-body mt-3 inline-flex items-center gap-1 font-semibold text-[var(--color-brand-text)]">
                   {t("pathway.reading.explore")}
                   <ArrowRight size={14} aria-hidden="true" />
                 </span>
@@ -104,7 +104,7 @@ export function PathwayOutcomePanel({
                   <span className="pathway-outcome-card__description type-support mt-1 block text-[var(--color-text-secondary)]">
                     {label?.shortDescription}
                   </span>
-                  <span className="pathway-outcome-card__action type-body mt-3 inline-flex items-center gap-1 font-semibold text-[var(--color-brand)]">
+                  <span className="pathway-outcome-card__action type-body mt-3 inline-flex items-center gap-1 font-semibold text-[var(--color-brand-text)]">
                     {t("pathway.reading.explore")}
                     <ArrowRight size={14} aria-hidden="true" />
                   </span>

@@ -33,9 +33,9 @@ export function PathMiniTrack({
                 compact ? "h-5 w-5 text-[10px]" : "h-6 w-6 text-[11px]"
               } ${
                 isActive
-                  ? "border-[var(--color-brand)] bg-[var(--color-brand)] text-[var(--color-on-brand)]"
+                  ? "border-[var(--color-brand-text)] bg-[var(--color-brand)] text-[var(--color-on-brand)]"
                   : isPast
-                    ? "border-[var(--color-brand)] bg-[var(--color-canvas)] text-[var(--color-brand)]"
+                    ? "border-[var(--color-brand-text)] bg-[var(--color-canvas)] text-[var(--color-brand-text)]"
                     : "border-[var(--color-border)] bg-[var(--color-canvas)] text-[var(--color-text-muted)]"
               }`}
             >

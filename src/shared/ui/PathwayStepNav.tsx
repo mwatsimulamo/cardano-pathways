@@ -38,7 +38,7 @@ export function PathwayStepNav({
                     isActive
                       ? "bg-[var(--color-brand)] text-[var(--color-on-brand)]"
                       : isPast
-                        ? "border border-[var(--color-brand)] text-[var(--color-brand)]"
+                        ? "border border-[var(--color-brand-text)] text-[var(--color-brand-text)]"
                         : "border border-[var(--color-border)] text-[var(--color-text-muted)]"
                   }`}
                 >
@@ -47,7 +47,7 @@ export function PathwayStepNav({
                 <span
                   className={`type-support pt-0.5 ${
                     isActive
-                      ? "font-bold text-[var(--color-brand)]"
+                      ? "font-bold text-[var(--color-brand-text)]"
                       : "text-[var(--color-text-primary)]"
                   }`}
                 >

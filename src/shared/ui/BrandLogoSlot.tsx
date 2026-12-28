@@ -31,7 +31,7 @@ export function BrandLogoSlot({ size = 36, className = "" }: BrandLogoSlotProps)
       alt=""
       width={size}
       height={size}
-      className={`shrink-0 object-contain ${className}`}
+      className={`brand-logo shrink-0 object-contain ${className}`}
       onError={() => setUseFallback(true)}
     />
   );

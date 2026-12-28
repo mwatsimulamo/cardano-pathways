@@ -62,7 +62,7 @@ export function ChooseDirectionExperience({
       aria-labelledby="choose-direction-heading"
       className="mt-10 border-t border-[var(--color-border)] pt-8"
     >
-      <p className="type-meta uppercase tracking-[0.08em] text-[var(--color-brand)]">
+      <p className="type-meta uppercase tracking-[0.08em] text-[var(--color-brand-text)]">
         {heading.known}
       </p>
       <h2
@@ -87,8 +87,8 @@ export function ChooseDirectionExperience({
                 aria-label={label?.title ?? direction.id}
                 className={`surface-card w-full rounded-[var(--radius-lg)] border p-4 text-left transition-colors ${
                   isSelected
-                    ? "border-[var(--color-brand)] ring-1 ring-[var(--color-brand)]"
-                    : "border-[var(--color-border)] hover:border-[var(--color-brand)]"
+                    ? "border-[var(--color-brand-text)] ring-1 ring-[var(--color-brand-text)]"
+                    : "border-[var(--color-border)] hover:border-[var(--color-brand-text)]"
                 }`}
               >
                 <span className="type-body font-bold text-[var(--color-text-primary)]">

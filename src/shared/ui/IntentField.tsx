@@ -75,8 +75,8 @@ export function IntentField({
           maxLength={NATURAL_LANGUAGE_INPUT_MAX_LENGTH}
           className={
             isDiscovery
-              ? "intent-field-input home-discovery-form__input w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-canvas)] type-body text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-brand)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]/20 disabled:opacity-70"
-              : `intent-field-input w-full rounded-full border border-[var(--color-border)] bg-[var(--color-canvas)] py-4 type-body text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-brand)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]/20 disabled:opacity-70 ${
+              ? "intent-field-input home-discovery-form__input w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-canvas)] type-body text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-brand-text)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-text)]/20 disabled:opacity-70"
+              : `intent-field-input w-full rounded-full border border-[var(--color-border)] bg-[var(--color-canvas)] py-4 type-body text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-brand-text)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-text)]/20 disabled:opacity-70 ${
                   showProminentSubmit ? "pl-12 pr-16" : "pl-12 pr-14"
                 }`
           }

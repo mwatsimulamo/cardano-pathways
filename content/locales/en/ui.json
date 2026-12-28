@@ -1,6 +1,8 @@
 {
   "site": {
     "name": "Cardano Pathways",
+    "homeTitle": "Cardano Pathways: find your path in the Cardano ecosystem",
+    "metaDescription": "Cardano Pathways helps you navigate the Cardano ecosystem based on what you want to achieve.",
     "wordmark": "Cardano Pathways",
     "wordmarkLine1": "Cardano",
     "wordmarkLine2": "Pathways",
@@ -9,7 +11,16 @@
   "common": {
     "backToTop": "Back to top"
   },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The address may be mistyped, or the page may have moved.",
+    "browsePathways": "Browse pathways",
+    "goHome": "Go to home"
+  },
   "nav": {
+    "main": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
     "home": "Home",
     "explore": "Explore",
     "pathways": "Pathways",
@@ -59,7 +70,8 @@
     "newToCardanoDescription": "Explore Cardano helps you understand the ecosystem before deciding where you want to go.",
     "findDirectionHeading": "Find your direction",
     "findDirectionDescription": "Browse the ecosystem by area when you want a broader view.",
-    "directionPathwaysCount": "{{count}} pathways",
+    "directionPathwaysCount_one": "{{count}} pathway",
+    "directionPathwaysCount_other": "{{count}} pathways",
     "directionExploreResources": "Explore resources",
     "directionComingSoon": "Coming soon",
     "contributeTeaserEyebrow": "Cardano Pathways is community-built",
@@ -219,7 +231,6 @@
     "overview": "Pathway overview",
     "aboutPathway": "About this pathway",
     "notFound": "This pathway could not be found.",
-    "returnHome": "Return to explore",
     "entry": {
       "default": "Start from the beginning"
     },
@@ -293,7 +304,8 @@
     "steps": "Steps",
     "recommendedAfter": "Recommended after",
     "explorePathway": "Explore pathway",
-    "resultCount": "{{count}} pathways",
+    "resultCount_one": "{{count}} pathway",
+    "resultCount_other": "{{count}} pathways",
     "emptyTitle": "No pathway matches this search yet.",
     "emptyBody": "Try another term, browse all pathways, or use the Guided Finder if you want help choosing.",
     "clearSearch": "Clear search",
@@ -333,14 +345,7 @@
     "faq": "FAQ",
     "contactHeading": "Connect",
     "contactDescription": "Questions, ideas, or feedback? Reach out.",
-    "stayInLoop": "NEWSLETTER",
-    "newsletterDescription": "Receive occasional emails about new pathways, curated ecosystem resources, community contributions, and project updates from the open Cardano Pathways team.",
-    "newsletterPlaceholder": "Your email address",
-    "newsletterUpcoming": "Newsletter signup is not available yet.",
-    "subscribe": "Subscribe",
     "copyright": "© 2026 cardano pathways. all rights reserved.",
-    "socialX": "X",
-    "socialMail": "Email",
     "socialGithub": "GitHub"
   },
   "faq": {

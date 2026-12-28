@@ -17,7 +17,7 @@ export function PathwaySummaryContent({ summary }: PathwaySummaryContentProps) {
     >
       <h3
         id="pathway-summary-title"
-        className="pathway-summary-panel__title type-label text-[var(--color-brand)]"
+        className="pathway-summary-panel__title type-label text-[var(--color-brand-text)]"
       >
         {t("pathway.summaryAtAGlance")}
       </h3>
@@ -62,7 +62,7 @@ export function PathwaySummaryPanel({
   const triggerClassName =
     layout === "overview"
       ? "btn-secondary pathway-overview__summary-trigger"
-      : "pathway-summary-block__trigger type-body font-semibold text-[var(--color-brand)] underline-offset-2 hover:underline";
+      : "pathway-summary-block__trigger type-body font-semibold text-[var(--color-brand-text)] underline-offset-2 hover:underline";
 
   return (
     <div
@@ -111,7 +111,7 @@ export function PathwaySummaryActions({
     <div className="pathway-overview__actions">
       <button
         type="button"
-        className="btn-primary pathway-overview__start"
+        className="btn-primary gap-2 pathway-overview__start"
         onClick={onStartReading}
       >
         {t("pathway.reading.startReading")}
@@ -138,7 +138,7 @@ export function PathwayBrowseAllLink() {
   return (
     <Link
       to="/pathways"
-      className="pathway-outcome-browse type-body mt-8 inline-flex items-center gap-1.5 font-semibold text-[var(--color-brand)] underline-offset-2 hover:underline"
+      className="pathway-outcome-browse type-body mt-8 inline-flex items-center gap-1.5 font-semibold text-[var(--color-brand-text)] underline-offset-2 hover:underline"
     >
       {t("pathway.reading.browseAllPathways")}
       <ArrowRight size={14} aria-hidden="true" />

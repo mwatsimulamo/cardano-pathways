@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { usePageMeta } from "@/app/use-page-meta";
 import { contentRepository } from "@/integrations/git-content/loader";
 import { buildPathwayHref } from "@/domain/pathway-library";
 import { HomeHeroSection } from "@/features/home/HomeHeroSection";
@@ -22,6 +23,7 @@ import { SectionHeader } from "@/shared/ui/SectionHeader";
 export function HomePage() {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
+  usePageMeta(t("site.homeTitle"));
 
   const libraryEntries = useMemo(
     () => contentRepository.getPathwayLibraryEntries(locale),
@@ -83,7 +85,7 @@ export function HomePage() {
             <p className="mt-10">
               <Link
                 to="/pathways"
-                className="inline-flex items-center gap-2 type-body font-semibold text-[var(--color-brand)] no-underline hover:underline"
+                className="inline-flex items-center gap-2 type-body font-semibold text-[var(--color-brand-text)] no-underline hover:underline"
               >
                 {t("home.browseAllPathways")}
                 <ArrowRight

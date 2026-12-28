@@ -1,5 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import "@/fonts.css";
 import "@/app/i18n";
 import { initTheme } from "@/app/theme";
 import { AppRouter } from "@/app/router";

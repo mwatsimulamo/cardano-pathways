@@ -36,7 +36,7 @@ export function PathwayPreviewCard({
   return (
     <article className="home-foundation-preview border-t border-[var(--color-border)] pt-14">
       {eyebrow ? (
-        <p className="section-eyebrow text-[var(--color-brand)]">{eyebrow}</p>
+        <p className="section-eyebrow text-[var(--color-brand-text)]">{eyebrow}</p>
       ) : null}
       <div className={eyebrow ? "mt-5" : ""}>
         <PathMiniTrack stepCount={stepCount} currentIndex={0} />
@@ -68,7 +68,7 @@ export function PathwayPreviewCard({
                 <Icon
                   size={16}
                   aria-hidden="true"
-                  className="shrink-0 text-[var(--color-brand)]"
+                  className="shrink-0 text-[var(--color-brand-text)]"
                 />
                 <span className="type-support text-[var(--color-text-primary)]">
                   {stat.label}

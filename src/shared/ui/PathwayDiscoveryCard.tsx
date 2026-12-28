@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import type { PathwayLibraryEntry } from "@/domain/pathway-library";
+import { DirectionIcon } from "@/shared/ui/DirectionIcon";
 
 interface PathwayDiscoveryCardProps {
   entry: PathwayLibraryEntry;
@@ -27,7 +28,12 @@ export function PathwayDiscoveryCard({
         className="pathway-library-card__link group flex h-full flex-col no-underline"
         aria-label={`${pathway.title}, ${t("pathwayLibrary.explorePathway")}`}
       >
-        <h2 className="pathway-library-card__title type-item-title">{pathway.title}</h2>
+        <DirectionIcon
+          directionId={isFoundation ? undefined : entry.primaryDirectionId}
+        />
+        <h2 className="pathway-library-card__title type-item-title mt-4">
+          {pathway.title}
+        </h2>
 
         <p className="pathway-library-card__description type-support mt-3 flex-1">
           {pathway.expectedOutcome ?? pathway.description}

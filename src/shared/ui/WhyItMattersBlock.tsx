@@ -9,13 +9,13 @@ export function WhyItMattersBlock({ title, content }: WhyItMattersBlockProps) {
   return (
     <section
       aria-labelledby="why-heading"
-      className="mt-10 border-l-2 border-l-[var(--color-brand)] pl-5 sm:pl-6"
+      className="mt-10 border-l-2 border-l-[var(--color-brand-text)] pl-5 sm:pl-6"
     >
       <div className="flex items-start gap-3">
         <Lightbulb
           size={20}
           aria-hidden="true"
-          className="mt-0.5 shrink-0 text-[var(--color-brand)]"
+          className="mt-0.5 shrink-0 text-[var(--color-brand-text)]"
         />
         <div className="min-w-0 flex-1">
           <h3

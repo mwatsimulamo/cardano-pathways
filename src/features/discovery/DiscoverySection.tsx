@@ -83,7 +83,7 @@ export function DiscoverySection() {
               </p>
               <button
                 type="button"
-                className="home-discovery-guided__link type-body mt-2 inline-flex font-semibold text-[var(--color-brand)] underline-offset-2 hover:underline"
+                className="home-discovery-guided__link type-body mt-2 inline-flex font-semibold text-[var(--color-brand-text)] underline-offset-2 hover:underline"
                 onClick={() => {
                   clearRecommendation();
                   setGuidedOpen(true);

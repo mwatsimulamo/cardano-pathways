@@ -1,6 +1,8 @@
 {
   "site": {
     "name": "Cardano Pathways",
+    "homeTitle": "Cardano Pathways : trouvez votre voie dans l'écosystème Cardano",
+    "metaDescription": "Cardano Pathways vous aide à vous orienter dans l'écosystème Cardano selon ce que vous voulez accomplir.",
     "wordmark": "Cardano Pathways",
     "wordmarkLine1": "Cardano",
     "wordmarkLine2": "Pathways",
@@ -9,7 +11,16 @@
   "common": {
     "backToTop": "Retour en haut de la page"
   },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "L'adresse est peut-être incorrecte, ou la page a été déplacée.",
+    "browsePathways": "Voir les parcours",
+    "goHome": "Retour à l'accueil"
+  },
   "nav": {
+    "main": "Navigation principale",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
     "home": "Accueil",
     "explore": "Explorer",
     "pathways": "Parcours",
@@ -59,7 +70,8 @@
     "newToCardanoDescription": "Explorer Cardano vous aide à comprendre l'écosystème avant de choisir votre direction.",
     "findDirectionHeading": "Trouver votre direction",
     "findDirectionDescription": "Parcourez l'écosystème par domaine lorsque vous voulez une vue plus large.",
-    "directionPathwaysCount": "{{count}} parcours",
+    "directionPathwaysCount_one": "{{count}} parcours",
+    "directionPathwaysCount_other": "{{count}} parcours",
     "directionExploreResources": "Explorer les ressources",
     "directionComingSoon": "Bientôt disponible",
     "contributeTeaserEyebrow": "Cardano Pathways est construit par la communauté",
@@ -220,7 +232,6 @@
     "overview": "Aperçu du parcours",
     "aboutPathway": "À propos de ce parcours",
     "notFound": "Ce parcours est introuvable.",
-    "returnHome": "Retour à l'exploration",
     "entry": {
       "default": "Commencer depuis le début"
     },
@@ -294,7 +305,8 @@
     "steps": "Étapes",
     "recommendedAfter": "Recommandé après",
     "explorePathway": "Explorer le parcours",
-    "resultCount": "{{count}} parcours",
+    "resultCount_one": "{{count}} parcours",
+    "resultCount_other": "{{count}} parcours",
     "emptyTitle": "Aucun parcours ne correspond à cette recherche.",
     "emptyBody": "Essayez un autre terme, parcourez tous les parcours ou utilisez le Guide si vous voulez de l'aide.",
     "clearSearch": "Effacer la recherche",
@@ -334,14 +346,7 @@
     "faq": "FAQ",
     "contactHeading": "Connect",
     "contactDescription": "Questions, idées ou retours ? Écrivez-nous.",
-    "stayInLoop": "NEWSLETTER",
-    "newsletterDescription": "Recevez occasionnellement des e-mails sur les nouveaux parcours, les ressources de l'écosystème, les contributions communautaires et l'actualité de l'équipe Cardano Pathways.",
-    "newsletterPlaceholder": "Votre adresse e-mail",
-    "newsletterUpcoming": "L'inscription à la newsletter n'est pas encore disponible.",
-    "subscribe": "S'abonner",
     "copyright": "© 2026 cardano pathways. tous droits réservés.",
-    "socialX": "X",
-    "socialMail": "E-mail",
     "socialGithub": "GitHub"
   },
   "faq": {
