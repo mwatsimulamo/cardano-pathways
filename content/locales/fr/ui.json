@@ -500,5 +500,28 @@
     "ctaDescription": "Choisissez un domaine où vous pouvez aider, ou explorez le guide de contribution pour commencer.",
     "ctaPrimary": "Lire le guide de contribution",
     "ctaSecondary": "Voir le dépôt GitHub"
+  },
+  "exploration": {
+    "badge": "à essayer",
+    "invite": "À vous d'essayer : {{total}} questions, environ {{minutes}} minutes",
+    "betHint": "À votre avis ? Aucune note, juste un pari.",
+    "stopOf": "Arrêt {{current}} sur {{total}}",
+    "skip": "Passer et voir l'essentiel",
+    "next": "Arrêt suivant",
+    "previous": "Arrêt précédent",
+    "seeNotebook": "Voir mon carnet",
+    "noteAdded": "Ajouté à votre carnet",
+    "notebook": "Mon carnet de route",
+    "notebookEmpty": "À chaque arrêt, une phrase s'ajoute ici.",
+    "finishedTitle": "Vous y êtes. Voici votre carnet.",
+    "finishedLead": "Voici ce que vous pouvez maintenant expliquer à quelqu'un.",
+    "copy": "Copier mon carnet",
+    "copied": "Carnet copié.",
+    "copyFailed": "Votre navigateur a bloqué la copie. Vous pouvez sélectionner le texte.",
+    "restart": "Recommencer",
+    "realStepTitle": "Le vrai geste",
+    "officialPage": "Page officielle, {{publisher}} (en anglais)",
+    "continueTitle": "Continuer l'exploration",
+    "readAll": "Tout lire"
   }
 }

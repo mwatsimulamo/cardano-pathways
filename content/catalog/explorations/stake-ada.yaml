@@ -1,0 +1,21 @@
+pathwayId: stake-ada
+minutes: 5
+# Facts checked on 2026-12-28 against https://cardano.org/stake-pool-delegation/
+stops:
+  - id: where-ada-goes
+    scene: wallet
+    optionIds: [operator, locked, stays]
+  - id: first-rewards
+    scene: epochs
+    optionIds: [tomorrow, five-days, weeks]
+  - id: choose-pool
+    scene: pools
+    optionIds: [lowest-fee, more-than-fee]
+  - id: withdraw-rewards
+    scene: vote
+    optionIds: [automatic, extra-step]
+  - id: suspicious-message
+    scene: message
+    optionIds: [reply, ignore]
+realStepResourceId: docs-cardano-staking
+nextPathwayId: delegate-governance-power

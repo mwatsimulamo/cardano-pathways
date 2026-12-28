@@ -134,3 +134,22 @@ If major criteria fail, do not publish yet.
 Pathways are **canonical** — one ID per topic. Multiple directions or intents may map to the same pathway via `direction-pathways.yaml` and `intent-pathways.yaml`. Use `pathway-entry-rules.yaml` for deterministic specialization entry (no scoring).
 
 See also [resources.md](resources.md), [content-style.md](content-style.md), and [review-process.md](review-process.md).
+
+## Explorations: the hands-on version
+
+A pathway can also have an exploration, which readers open first. Each stop asks one question the reader really has. They guess, try a small scene, then keep one sentence in their notebook. The full text stays available.
+
+| File                                                      | Content                                     |
+| --------------------------------------------------------- | ------------------------------------------- |
+| `content/catalog/explorations/<pathway-id>.yaml`          | Stops, their scene, options and final links |
+| `content/locales/<locale>/explorations/<pathway-id>.yaml` | Questions, replies, scene texts and notes   |
+
+When writing one:
+
+- Ask what a beginner would ask, in the first person: "If I delegate my ADA, where does it go?"
+- Explain every answer, including the wrong ones, without judging.
+- Keep one idea per stop, and a note the reader could repeat to a friend.
+- Check facts against an official page and note the date in the catalog file.
+- Never ask for a wallet connection, a recovery phrase or real funds.
+
+Scenes are React components in `src/features/explorations/scenes`. The texts each scene needs are listed in `content/schemas/exploration.ts`, and `npm run content:validate` reports any that are missing.
