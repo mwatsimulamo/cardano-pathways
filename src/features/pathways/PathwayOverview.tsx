@@ -8,7 +8,10 @@ import type {
 } from "../../../content/schemas/content";
 import { contentRepository } from "@/integrations/git-content/loader";
 import { resolvePathwayDirectionId } from "@/features/pathways/resolve-pathway-direction";
-import { ExplorationInvite } from "@/features/explorations/ExplorationInvite";
+import {
+  buildExplorationHref,
+  hasExploration,
+} from "@/integrations/git-content/explorations";
 import { usePathwaySummary } from "@/features/pathways/hooks/usePathwaySummary";
 import {
   PathwaySummaryActions,
@@ -80,8 +83,6 @@ export function PathwayOverview({
         {pathway.description}
       </p>
 
-      <ExplorationInvite pathwayId={pathway.id} slug={pathway.slug} />
-
       {pathway.audience ? (
         <p className="pathway-overview__audience pathway-reading-prose type-support mt-4 text-[var(--color-text-muted)]">
           {pathway.audience}
@@ -136,6 +137,13 @@ export function PathwayOverview({
         firstStepTitle={steps[0]?.title}
         hasSummary={summaryState.summary != null}
       />
+
+      {hasExploration(pathway.id) ? (
+        <Link to={buildExplorationHref(pathway.slug)} className="exploration-link mt-3">
+          {t("exploration.quizFirst")}
+          <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      ) : null}
 
       <PathwaySummaryPanel
         loading={summaryState.loading}

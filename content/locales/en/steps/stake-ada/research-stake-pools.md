@@ -1,12 +1,18 @@
 ---
 id: research-stake-pools
 title: Evaluate a Stake Pool
-whyItMatters: Pool choice affects rewards and ecosystem alignment—this is guidance, not a financial recommendation from Cardano Pathways.
-action: Browse official stake pool documentation and note criteria you care about (uptime, mission, fees).
+whyItMatters: No single number is enough. A pool with a 0% margin can be saturated or often offline.
+action: Write down two or three pools and compare them on these five points. Take your time, there is no rush.
 ---
 
-Before choosing a pool, consider information you can verify publicly rather than marketing claims alone. Useful signals often include whether the pool appears active and reachable, how fees and margin are disclosed, whether the operator publishes a mission or contact path, and whether the pool’s history is visible in explorer tools.
+You don't need to find the perfect pool. Rule out the ones with a problem, then choose among the rest. You can always switch.
 
-Cardano Pathways does not recommend specific pools or promise outcomes. Rewards depend on protocol rules, pool performance, saturation, and other network factors. A pool with a mission you support may still differ in performance from another pool with similar fees.
+Five things to look at:
 
-Take notes on what matters to you—reliability, geography, ecosystem contribution, fee level—so you can compare a short list calmly. If you are not ready to decide, it is reasonable to pause and return when you have clearer criteria.
+- **Blocks made.** Has the pool made about as many as expected? Look at several months, because a single epoch depends a lot on luck.
+- **Saturation.** Keep some distance from the limit, because a pool that is close to it can go past it later.
+- **Fees.** Look at the fixed fee and the margin together. The fixed fee weighs most in small pools.
+- **Operator's commitment.** A pool that doesn't keep the amount of ADA it promised to leave there, called the “pledge”, earns nothing for that epoch.
+- **Presence.** Does the operator say who they are and how to reach them?
+
+Then choose by your own values: support a small pool, a cause or a team from your region. Cardano Pathways doesn't rank or recommend any pool.

@@ -1,4 +1,4 @@
-﻿id: choose-delegation-approach
+id: choose-delegation-approach
 pathwayId: stake-ada
-resourceIds: [docs-cardano-how-to-delegate]
+resourceIds: [docs-cardano-stake-pools, cardano-org-pool-saturation]
 nextStepId: research-stake-pools

@@ -1,12 +1,18 @@
 ---
 id: stake-next-steps
 title: After Delegation and Where to Go Next
-whyItMatters: Staking is one part of participating in Cardano; understanding what follows helps you stay oriented.
-action: Choose another pathway, direction, or verified resource below.
+whyItMatters: Receiving nothing for the first two weeks is normal. Your delegation is recorded.
+action: Write down the date you delegated and set a reminder for three weeks later.
 ---
 
-After delegation, your wallet reflects your chosen pool. Rewards, when applicable, follow protocol and pool behavior over time—Cardano Pathways does not track your wallet or predict returns. It is reasonable to occasionally review public pool information and confirm your wallet still shows the delegation you expect.
+Your first reward arrives about **15 to 20 days** after you delegate, if the pool makes blocks. Here is what happens in the meantime:
 
-Your first rewards usually arrive about 15 to 20 days after you delegate, if the pool produces blocks. To withdraw them, you also need to delegate your vote: to a representative (DRep), or to one of the built-in choices, abstain or no confidence. Until you do, rewards keep adding up.
+1. **Next epoch:** the network records who delegates to which pool.
+2. **The one after:** your delegation becomes active and counts in the draw.
+3. **Then:** the network calculates rewards and pays them at the start of the following epoch.
 
-From here, many people explore governance participation, development, or broader ecosystem learning. Use the suggestions below to continue with verified pathways and resources rather than treating staking as the end of the journey.
+After that, payments can happen every epoch. Rewards are added to your delegation automatically, with nothing to do. Write down the date you delegated and set a reminder for three weeks later to check.
+
+**To withdraw them, you also need to delegate your vote.** You can choose a representative (DRep), abstain or no confidence. Until you do, your rewards keep adding up.
+
+Check on your pool now and then, for example every two or three months. If it is saturated or has stopped making blocks, you can switch without losing anything: the old one keeps earning for you until the new one takes over.

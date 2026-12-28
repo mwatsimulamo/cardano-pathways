@@ -135,9 +135,21 @@ Pathways are **canonical** — one ID per topic. Multiple directions or intents 
 
 See also [resources.md](resources.md), [content-style.md](content-style.md), and [review-process.md](review-process.md).
 
-## Explorations: the hands-on version
+## Writing the text of a step
 
-A pathway can also have an exploration, which readers open first. Each stop asks one question the reader really has. They guess, try a small scene, then keep one sentence in their notebook. The full text stays available.
+Use **Stake ADA** as the model (`content/locales/<locale>/steps/stake-ada`). Each step:
+
+- Answers one question a beginner has, starting with the answer.
+- Explains a term the first time it appears, in the same sentence.
+- Uses short paragraphs, and a list when there are several points or an order to follow.
+- Ends with an `action` the reader can really do. "Read this page" is not an action.
+- Links one or two resources that help at that exact moment, not a general list.
+
+Three kinds of Markdown are supported in step texts: `**bold**`, lists (`- ` or `1. `), and `> ` for a safety warning.
+
+## Explorations: the optional quiz
+
+The text is what readers see first. A pathway can also offer an exploration: an optional quiz placed after the text, which readers can start or skip. Each stop asks one question the reader really has. They guess, try a small scene, then keep one sentence in their notebook.
 
 | File                                                      | Content                                     |
 | --------------------------------------------------------- | ------------------------------------------- |

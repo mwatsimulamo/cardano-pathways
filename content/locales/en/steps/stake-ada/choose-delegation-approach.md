@@ -1,12 +1,16 @@
 ---
 id: choose-delegation-approach
 title: Understand Stake Pools
-whyItMatters: Stake pools operate the infrastructure that supports block production; understanding their role makes later decisions clearer.
-action: Read how stake pools fit into Cardano and decide whether you will delegate now or after more research.
+whyItMatters: A pool's fees come out of the rewards before they are shared. They are never taken from your ADA.
+action: Open a pool's page in your wallet or an explorer, then find its fixed fee, its margin and its saturation.
 ---
 
-A stake pool is run by an operator who maintains node infrastructure. Delegators assign stake to a pool; the pool’s combined stake influences how often it may produce blocks under Cardano’s proof-of-stake design. Operators charge a margin and may donate to ecosystem efforts—details vary by pool.
+A stake pool is run by an **operator**, a person or a team who keeps the server online. You have nothing to install.
 
-As a delegator, you do not run the infrastructure yourself. Your role is to assign stake to a pool whose performance and public information you are comfortable relying on. Cardano Pathways does not rank or endorse pools.
+When a pool earns rewards, they are shared in this order:
 
-Some people delegate as soon as their wallet is ready; others prefer to research pools first. Both approaches are valid. If you are new to wallets or still setting up, completing basic ADA and wallet setup first may be more helpful than rushing into delegation.
+1. The operator takes a **fixed fee**, an amount in ADA per epoch. An epoch lasts 5 days.
+2. The operator then takes a **margin**, a percentage of what is left.
+3. The rest is shared among all delegators, according to each one's weight.
+
+Pool size matters too. A small pool makes blocks less often, so its rewards vary more from one epoch to the next. A pool that grows too large becomes **saturated**: past a limit set by the protocol, everyone's rewards shrink. This rule keeps a few pools from taking over.

@@ -1,12 +1,18 @@
 ---
 id: delegation-fundamentals
 title: Comment fonctionne le staking sur Cardano
-whyItMatters: La délégation soutient la sécurité du réseau tout en gardant la garde de vos ADA.
-action: Lisez comment fonctionne la délégation sur Cardano et notez ce qui reste sous votre contrôle.
+whyItMatters: Déléguer, c'est confier un poids, pas vos ADA. Ils restent chez vous et vous pouvez les dépenser à tout moment.
+action: Expliquez la délégation à un proche en une phrase, sans dire « envoyer » ni « bloquer ». Si vous y arrivez, le plus important est acquis.
 ---
 
-Sur Cardano, le staking consiste à assigner votre stake à un stake pool. Vos ADA ne quittent jamais votre portefeuille et ne sont pas envoyés à l'opérateur du pool. Vous conservez la garde complète et pouvez dépenser ou déplacer vos ADA selon les règles de votre portefeuille, dans le cadre du modèle UTxO habituel.
+Cardano n'a pas d'autorité centrale pour valider les transactions. Ce travail revient à des **stake pools**, des serveurs allumés jour et nuit. Pour chaque bloc, le protocole en tire un au sort. Plus un pool réunit d'ADA délégués, plus il a de chances d'être choisi.
 
-La délégation aide le réseau à atteindre le consensus. Les pools produisent des blocs lorsqu'ils sont sélectionnés par le protocole ; les délégants y participent indirectement en soutenant le poids de stake d'un pool. Les récompenses, lorsqu'elles sont obtenues, suivent les règles du protocole et la performance du pool — elles ne sont pas garanties et peuvent évoluer avec les conditions du réseau.
+C'est là que vous intervenez. En déléguant, vous ajoutez le poids de vos ADA à celui d'un pool. S'il produit des blocs, il gagne des récompenses, et vous en recevez une part.
 
-Avant de choisir un pool, il est utile de retenir trois idées : vos ADA restent dans votre portefeuille, la délégation est une assignation de stake (pas un transfert), et vous pouvez modifier votre délégation plus tard via votre portefeuille. Cardano Pathways explique ces mécanismes pour vous aider à déléguer avec des attentes plus claires — sans recommander un pool précis ni fournir de conseil financier.
+Ce qui change et ce qui ne change pas :
+
+- **Vos ADA ne bougent pas.** L'opérateur du pool ne les reçoit jamais et ne peut pas les dépenser.
+- **Rien n'est bloqué.** Vous pouvez dépenser, recevoir ou changer de pool quand vous voulez.
+- **Les récompenses ne sont pas garanties.** Elles dépendent des blocs produits par le pool et des règles du protocole.
+
+Si vous dépensez une partie de vos ADA, votre poids baisse d'autant. Si vous en recevez, il augmente. Vous n'avez rien à refaire.

@@ -22,8 +22,7 @@
 }
 
 .exploration-invite {
-  max-width: 44rem;
-  margin-top: 2rem;
+  margin-top: 4rem;
   border-color: transparent;
   background-color: color-mix(in srgb, var(--line) 7%, var(--color-canvas));
 }

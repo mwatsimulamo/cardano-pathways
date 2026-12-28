@@ -269,6 +269,7 @@
       "yourNextStep": "Votre prochaine étape",
       "beforeYouContinue": "Avant de continuer",
       "beforeYouDelegate": "Avant de déléguer",
+      "staySafe": "Restez en sécurité",
       "goDeeper": "Pour approfondir",
       "continueTo": "Continuer vers",
       "pathwayComplete": "Parcours terminé",
@@ -327,6 +328,14 @@
     }
   },
   "resource": {
+    "types": {
+      "community": "Communauté",
+      "documentation": "Documentation",
+      "governance": "Gouvernance",
+      "repository": "Dépôt de code",
+      "tool": "Outil",
+      "wallet": "Portefeuille"
+    },
     "publishedBy": "Publié par",
     "verified": "Vérifié par Cardano Pathways le {{date}}",
     "pendingReview": "En attente de vérification par Cardano Pathways",
@@ -502,8 +511,10 @@
     "ctaSecondary": "Voir le dépôt GitHub"
   },
   "exploration": {
-    "badge": "à essayer",
-    "invite": "À vous d'essayer : {{total}} questions, environ {{minutes}} minutes",
+    "badge": "quiz facultatif",
+    "invite": "Quiz facultatif : {{total}} questions, environ {{minutes}} minutes",
+    "skipQuiz": "Passer le quiz",
+    "quizFirst": "Commencer par le quiz, facultatif",
     "betHint": "À votre avis ? Aucune note, juste un pari.",
     "stopOf": "Arrêt {{current}} sur {{total}}",
     "skip": "Passer et voir l'essentiel",

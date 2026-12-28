@@ -470,11 +470,35 @@
   border-left-color: var(--line-ink);
 }
 
-/* Comfortable line length for long texts */
-.pathway-reading-prose,
-.pathway-step-section__paragraph,
-.pathway-reading-page .pathway-callout {
-  max-width: 44rem;
+/* Texts reach the right edge of the header. Larger type keeps long lines readable. */
+@media (min-width: 1024px) {
+  .pathway-reading-page :is(.pathway-reading-prose, .pathway-callout__content) {
+    font-size: 1.125rem;
+    line-height: 1.75;
+  }
+
+  .pathway-reading-page .pathway-reading-prose .type-body {
+    font-size: inherit;
+    line-height: inherit;
+  }
+}
+
+.pathway-step-list {
+  padding-left: 1.5rem;
+  list-style: disc outside;
+}
+
+ol.pathway-step-list {
+  list-style: decimal outside;
+}
+
+.pathway-step-list li + li {
+  margin-top: 0.625rem;
+}
+
+.pathway-step-list li::marker {
+  font-weight: var(--font-weight-bold);
+  color: var(--line-ink);
 }
 
 /* Library */

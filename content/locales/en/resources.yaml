@@ -154,3 +154,23 @@ resources:
   - id: docs-govtool-delegate-drep
     title: Delegate to a DRep
     description: GovTool documentation for delegating voting power to a DRep.
+
+  - id: cardano-org-pool-saturation
+    title: Pool saturation
+    description: "See why a pool that grows too large pays each delegator less."
+
+  - id: cardano-org-pool-tools
+    title: Pool comparison tools
+    description: "Compare blocks, fees and saturation before you choose a pool."
+
+  - id: cardano-org-staking-calculator
+    title: Staking calculator
+    description: "Get a rough idea of possible rewards. It is an estimate, not a promise."
+
+  - id: cardano-org-common-scams
+    title: Common Cardano scams
+    description: "Learn to spot fake support and fake giveaways before you sign anything."
+
+  - id: cardano-org-delegate-vote
+    title: Delegate your vote
+    description: "Choose a representative or abstain, so you can withdraw your rewards."
