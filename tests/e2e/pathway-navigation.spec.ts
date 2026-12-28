@@ -53,7 +53,7 @@ test("guided discovery recommends explore pathway", async ({ page }) => {
   await page.getByRole("button", { name: /use guided finder/i }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
 
-  await page.getByLabel(/new to cardano/i).check();
+  await page.getByRole("radio", { name: /new to cardano/i }).check();
   await page.getByRole("button", { name: /continue/i }).click();
 
   await page.getByLabel(/understand cardano/i).check();

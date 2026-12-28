@@ -6,12 +6,12 @@ intents:
   staking:
     label: Staker ADA
   build:
-    label: Developper sur Cardano
+    label: Développer sur Cardano
   governance:
-    label: Participer a la gouvernance
+    label: Participer à la gouvernance
   infrastructure:
-    label: Operer l'infrastructure
+    label: Opérer l'infrastructure
   contribute:
-    label: Contribuer a l'ecosysteme
+    label: Contribuer à l'écosystème
   unsure:
-    label: Je ne suis pas encore sur
+    label: Je ne suis pas encore sûr

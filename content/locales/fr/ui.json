@@ -34,8 +34,7 @@
   },
   "home": {
     "heroTitle": "Trouvez votre chemin dans <highlight>l'écosystème Cardano</highlight>",
-    "heroLead": "Apprenez, utilisez, développez, gouvernez, créez et contribuez grâce à des parcours clairs, construits autour de ce que vous voulez accomplir.",
-    "heroExploreCta": "Explorer les parcours",
+    "heroLead": "Dites ce que vous voulez faire. Obtenez un itinéraire clair, étape par étape, avec des ressources fiables à chaque arrêt.",
     "heroEyebrow": "Trouvez votre chemin dans l'écosystème Cardano",
     "introTitleLead": "Que souhaitez-vous",
     "introTitleHighlight": "accomplir avec Cardano ?",
@@ -63,18 +62,17 @@
       }
     },
     "explorePathwaysHeading": "Commencer par un parcours",
-    "explorePathwaysDescription": "Explorez quelques parcours à travers l'écosystème Cardano.",
+    "explorePathwaysDescription": "Chaque parcours est un itinéraire : quelques étapes, dans l'ordre, pour atteindre un but.",
     "browseAllPathways": "Parcourir tous les parcours",
     "newToCardanoEyebrow": "Nouveau sur Cardano ?",
     "newToCardanoTitle": "Commencez par les fondamentaux.",
     "newToCardanoDescription": "Explorer Cardano vous aide à comprendre l'écosystème avant de choisir votre direction.",
     "findDirectionHeading": "Trouver votre direction",
-    "findDirectionDescription": "Parcourez l'écosystème par domaine lorsque vous voulez une vue plus large.",
+    "findDirectionDescription": "Huit façons de participer à Cardano. Choisissez celle qui vous ressemble.",
     "directionPathwaysCount_one": "{{count}} parcours",
     "directionPathwaysCount_other": "{{count}} parcours",
     "directionExploreResources": "Explorer les ressources",
     "directionComingSoon": "Bientôt disponible",
-    "contributeTeaserEyebrow": "Cardano Pathways est construit par la communauté",
     "contributeTeaserTitle": "Aidez à améliorer les parcours, ressources et traductions.",
     "contributeTeaserDescription": "Les contributions sont revues ouvertement sur GitHub avant publication.",
     "contributeTeaserLink": "Apprendre à contribuer",
@@ -102,12 +100,12 @@
     "contributeCodeLong": "Contribuer au code",
     "contributeGithub": "Lire le guide de contribution",
     "contributeOpenRepo": "Ouvrir le dépôt GitHub",
-    "contributeAction": "Toutes les modifications sont revues sur GitHub avant publication."
+    "contributeAction": "Toutes les modifications sont revues sur GitHub avant publication.",
+    "moreSteps_one": "{{count}} autre étape",
+    "moreSteps_other": "{{count}} autres étapes"
   },
   "discovery": {
-    "sectionEyebrow": "Trouvez votre parcours",
     "sectionHeading": "Que souhaitez-vous accomplir avec Cardano ?",
-    "sectionDescription": "Décrivez votre objectif avec vos mots. Nous vous aiderons à trouver le parcours ou les ressources les plus pertinents dans Cardano Pathways.",
     "examplesLabel": "Essayer :",
     "examples": {
       "stake": "Staker mon ADA",
@@ -121,7 +119,7 @@
     },
     "guidedPrompt": "Vous ne savez pas par où commencer ?",
     "useGuidedFinder": "Utiliser le parcours guidé →",
-    "intentPlaceholderDiscovery": "Je veux commencer à développer sur Cardano...",
+    "intentPlaceholderDiscovery": "Par exemple : je veux créer une dApp",
     "intentAriaLabel": "Décrivez votre objectif avec Cardano",
     "submitFind": "Trouver",
     "sectionTitle": "Que voulez-vous accomplir ?",
@@ -202,6 +200,13 @@
         "noDirectPathway": "Nous comprenons ce que vous voulez faire, mais Cardano Pathways n'a pas encore de parcours complet pour cet objectif.",
         "noDirectInfrastructure": "Nous n'avons pas encore de parcours dédié pour devenir opérateur de stake pool. Ces ressources vérifiées peuvent vous aider en attendant."
       }
+    },
+    "suggestionsLabel": "Exemples d'objectifs",
+    "suggestions": {
+      "understand": "Comprendre Cardano",
+      "stake": "Staker ADA",
+      "build": "Développer sur Cardano",
+      "govern": "Participer à la gouvernance"
     }
   },
   "direction": {
@@ -252,7 +257,6 @@
     "prerequisiteGuidanceHint": "Ce sont des suggestions, pas des obligations. Les utilisateurs expérimentés peuvent continuer directement si leur contexte le permet.",
     "expectedOutcome": "Résultat attendu",
     "reading": {
-      "currentSection": "Section actuelle",
       "currentSectionShort": "{{current}} / {{total}}",
       "pathwayOverview": "Aperçu",
       "whatYouAccomplish": "Ce que vous accomplirez",
@@ -315,7 +319,12 @@
     "browseAllPathways": "Parcourir tous les parcours",
     "seeAllPathways": "Voir tous les parcours",
     "guidanceNote": "Vous hésitez sur le parcours adapté ?",
-    "needGuidance": "Utiliser le Guide"
+    "needGuidance": "Utiliser le Guide",
+    "groupTitle": {
+      "foundation": "Commencez ici",
+      "action": "Faites vos premiers pas",
+      "specialization": "Allez plus loin"
+    }
   },
   "resource": {
     "publishedBy": "Publié par",
@@ -332,7 +341,7 @@
     }
   },
   "footer": {
-    "tagline": "Trouvez votre chemin, Passez à l'action, Grandissez ensemble.",
+    "tagline": "Trouvez votre chemin. Passez à l'action. Grandissez ensemble.",
     "description": "Une porte ouverte vers Cardano. Choisissez une direction et comprenez votre prochaine étape.",
     "exploreHeading": "Explorer",
     "navigateHeading": "Navigation",
@@ -344,9 +353,9 @@
     "openSource": "Open source",
     "independence": "Cardano Pathways est un projet open source indépendant. Ce n'est pas un produit officiel de la Cardano Foundation.",
     "faq": "FAQ",
-    "contactHeading": "Connect",
+    "contactHeading": "Contact",
     "contactDescription": "Questions, idées ou retours ? Écrivez-nous.",
-    "copyright": "© 2026 cardano pathways. tous droits réservés.",
+    "copyright": "© 2026 Cardano Pathways. Open source sous licence MIT.",
     "socialGithub": "GitHub"
   },
   "faq": {
@@ -402,7 +411,7 @@
   "contributePage": {
     "title": "Contribuer à Cardano Pathways",
     "intro": "Cardano Pathways est open source et porté par la communauté. Chacun peut aider à rendre Cardano plus facile à parcourir en améliorant les parcours, en relisant les ressources, en traduisant le contenu, en signalant des informations obsolètes ou en proposant de nouveaux parcours d'apprentissage.",
-    "areasHeading": "Que pouvez-vous contribuer ?",
+    "areasHeading": "À quoi pouvez-vous contribuer ?",
     "areas": {
       "pathways": {
         "title": "Parcours",

@@ -18,23 +18,18 @@ export function HomeHowItWorksSection() {
             wide
             size="large"
           />
-          <ol className="mt-14 grid gap-12 p-0 list-none lg:grid-cols-2 lg:gap-x-16 lg:gap-y-14">
+          <ol className="mt-10 grid list-none gap-8 p-0 sm:grid-cols-2 lg:grid-cols-4">
             {STEP_KEYS.map((key, index) => (
-              <li
-                key={key}
-                className="home-how-step grid gap-4 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-8"
-              >
+              <li key={key}>
                 <span className="home-how-step__number" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
+                  {index + 1}
                 </span>
-                <div className="min-w-0">
-                  <h3 className="type-item-title text-[var(--color-text-primary)]">
-                    {t(`home.howItWorksSteps.${key}.title`)}
-                  </h3>
-                  <p className="type-support mt-2 text-[var(--color-text-secondary)]">
-                    {t(`home.howItWorksSteps.${key}.description`)}
-                  </p>
-                </div>
+                <h3 className="type-item-title mt-4 text-[var(--color-text-primary)]">
+                  {t(`home.howItWorksSteps.${key}.title`)}
+                </h3>
+                <p className="type-support mt-2 text-[var(--color-text-secondary)]">
+                  {t(`home.howItWorksSteps.${key}.description`)}
+                </p>
               </li>
             ))}
           </ol>

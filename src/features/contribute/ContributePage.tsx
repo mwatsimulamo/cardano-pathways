@@ -116,7 +116,7 @@ export function ContributePage() {
                 className="home-how-step grid gap-4 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-8"
               >
                 <span className="home-how-step__number" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
+                  {index + 1}
                 </span>
                 <div className="min-w-0">
                   <h3 className="type-item-title text-[var(--color-text-primary)]">

@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import { usePageMeta } from "@/app/use-page-meta";
 import { contentRepository } from "@/integrations/git-content/loader";
 import { buildPathwayHref } from "@/domain/pathway-library";
-import { HomeHeroSection } from "@/features/home/HomeHeroSection";
 import { DiscoverySection } from "@/features/discovery/DiscoverySection";
 import {
   HOME_FEATURED_PATHWAY_SLUGS,
@@ -29,6 +28,8 @@ export function HomePage() {
     () => contentRepository.getPathwayLibraryEntries(locale),
     [locale],
   );
+
+  const directionLabels = contentRepository.getDirectionLabels(locale);
 
   const featuredPathways = useMemo(
     () =>
@@ -55,8 +56,23 @@ export function HomePage() {
 
   return (
     <>
-      <HomeHeroSection />
       <DiscoverySection />
+
+      <HomeDirectionsSection locale={locale} />
+
+      {foundationEntry && (
+        <HomeFoundationSection
+          title={foundationEntry.pathway.title}
+          href={foundationHref}
+          stops={contentRepository
+            .getPathwaySteps(foundationEntry.pathway.id, locale)
+            .map((step) => ({
+              id: step.id,
+              title: step.title,
+              href: buildPathwayHref(foundationEntry.pathway, step.id),
+            }))}
+        />
+      )}
 
       <Section variant="canvas" aria-labelledby="home-pathways-heading">
         <div className="layout-page home-section px-4 sm:px-8">
@@ -68,7 +84,7 @@ export function HomePage() {
               wide
               size="large"
             />
-            <ul className="pathways-library-grid mt-14 p-0 list-none">
+            <ul className="pathways-library-grid mt-10 list-none p-0">
               {featuredPathways.map((entry) => {
                 const href = buildPathwayHref(
                   entry.pathway,
@@ -77,22 +93,26 @@ export function HomePage() {
 
                 return (
                   <li key={entry.pathway.id} className="min-h-full">
-                    <PathwayDiscoveryCard entry={entry} href={href} />
+                    <PathwayDiscoveryCard
+                      entry={entry}
+                      href={href}
+                      directionLabel={
+                        entry.primaryDirectionId
+                          ? directionLabels[entry.primaryDirectionId]?.title
+                          : undefined
+                      }
+                      stops={contentRepository
+                        .getPathwaySteps(entry.pathway.id, locale)
+                        .map((step) => ({ id: step.id, title: step.title }))}
+                    />
                   </li>
                 );
               })}
             </ul>
             <p className="mt-10">
-              <Link
-                to="/pathways"
-                className="inline-flex items-center gap-2 type-body font-semibold text-[var(--color-brand-text)] no-underline hover:underline"
-              >
+              <Link to="/pathways" className="btn-secondary gap-2">
                 {t("home.browseAllPathways")}
-                <ArrowRight
-                  size={16}
-                  aria-hidden="true"
-                  className="text-[var(--color-accent)]"
-                />
+                <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </p>
           </HomeScrollReveal>
@@ -100,16 +120,6 @@ export function HomePage() {
       </Section>
 
       <HomeHowItWorksSection />
-
-      {foundationEntry && (
-        <HomeFoundationSection
-          title={foundationEntry.pathway.title}
-          description={foundationEntry.pathway.description}
-          href={foundationHref}
-        />
-      )}
-
-      <HomeDirectionsSection locale={locale} />
 
       <HomeContributeTeaser />
     </>

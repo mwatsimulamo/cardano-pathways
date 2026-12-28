@@ -43,8 +43,8 @@ export function Header() {
       label: t("nav.contribute"),
       active: pathname === "/contribute",
     },
+    { to: "/faq", label: t("nav.faq"), active: pathname === "/faq" },
   ];
-  const faqLink = { to: "/faq", label: t("nav.faq"), active: pathname === "/faq" };
 
   const navLinkClass = (active: boolean) =>
     `site-nav-link min-h-11 inline-flex items-center border-b-2 px-1 no-underline ${
@@ -82,13 +82,6 @@ export function Header() {
         </nav>
 
         <div className="header-utilities hidden items-center justify-end gap-2.5 lg:flex">
-          <Link
-            to={faqLink.to}
-            aria-current={faqLink.active ? "page" : undefined}
-            className="header-utility-link site-nav-link type-body inline-flex min-h-11 items-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-canvas)] px-3 text-[var(--color-text-secondary)] no-underline hover:border-[var(--color-brand-text)] hover:text-[var(--color-brand-text)]"
-          >
-            {faqLink.label}
-          </Link>
           <ThemeToggle />
           <LanguageSwitcher />
         </div>
@@ -117,7 +110,7 @@ export function Header() {
         >
           <nav aria-label={t("nav.main")}>
             <ul className="m-0 list-none p-0">
-              {[...mainLinks, faqLink].map((link) => (
+              {mainLinks.map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}

@@ -34,8 +34,7 @@
   },
   "home": {
     "heroTitle": "Find your path in the <highlight>Cardano ecosystem</highlight>",
-    "heroLead": "Learn, use, build, govern, create, and contribute through clear pathways built around what you want to achieve.",
-    "heroExploreCta": "Explore pathways",
+    "heroLead": "Say what you want to do. Get a clear route, step by step, with trusted resources at every stop.",
     "heroEyebrow": "Find your path in the Cardano ecosystem",
     "introTitleLead": "What would you like to",
     "introTitleHighlight": "achieve with Cardano?",
@@ -63,18 +62,17 @@
       }
     },
     "explorePathwaysHeading": "Start with a pathway",
-    "explorePathwaysDescription": "Explore a few pathways from across the Cardano ecosystem.",
+    "explorePathwaysDescription": "Each pathway is a route: a few steps, in order, to reach a goal.",
     "browseAllPathways": "Browse all pathways",
     "newToCardanoEyebrow": "New to Cardano?",
     "newToCardanoTitle": "Start with the foundations.",
     "newToCardanoDescription": "Explore Cardano helps you understand the ecosystem before deciding where you want to go.",
     "findDirectionHeading": "Find your direction",
-    "findDirectionDescription": "Browse the ecosystem by area when you want a broader view.",
+    "findDirectionDescription": "Eight ways to take part in Cardano. Pick the one that looks like you.",
     "directionPathwaysCount_one": "{{count}} pathway",
     "directionPathwaysCount_other": "{{count}} pathways",
     "directionExploreResources": "Explore resources",
     "directionComingSoon": "Coming soon",
-    "contributeTeaserEyebrow": "Cardano Pathways is community-built",
     "contributeTeaserTitle": "Help improve pathways, resources and translations.",
     "contributeTeaserDescription": "Contributions are reviewed openly on GitHub before they go live.",
     "contributeTeaserLink": "Learn how to contribute",
@@ -101,12 +99,12 @@
     "contributeCodeLong": "Contribute code",
     "contributeGithub": "Read the contribution guide",
     "contributeOpenRepo": "Open the GitHub repository",
-    "contributeAction": "All changes are reviewed on GitHub before they go live."
+    "contributeAction": "All changes are reviewed on GitHub before they go live.",
+    "moreSteps_one": "{{count}} more step",
+    "moreSteps_other": "{{count}} more steps"
   },
   "discovery": {
-    "sectionEyebrow": "Find your pathway",
     "sectionHeading": "Where do you want to go with Cardano?",
-    "sectionDescription": "Describe your goal in your own words. We'll help you find the most relevant pathway or resources available in Cardano Pathways.",
     "examplesLabel": "Try:",
     "examples": {
       "stake": "Stake my ADA",
@@ -120,7 +118,7 @@
     },
     "guidedPrompt": "Not sure where to start?",
     "useGuidedFinder": "Use Guided Finder →",
-    "intentPlaceholderDiscovery": "I want to start building on Cardano...",
+    "intentPlaceholderDiscovery": "For example: I want to build a dApp",
     "intentAriaLabel": "Describe your goal in Cardano",
     "submitFind": "Find",
     "sectionTitle": "What do you want to achieve?",
@@ -201,6 +199,13 @@
         "noDirectPathway": "We understand what you want to do, but Cardano Pathways does not currently have a complete pathway for this goal.",
         "noDirectInfrastructure": "We do not currently have a dedicated pathway for becoming a Stake Pool Operator. These verified resources can help you continue while pathway coverage grows."
       }
+    },
+    "suggestionsLabel": "Example goals",
+    "suggestions": {
+      "understand": "Understand Cardano",
+      "stake": "Stake ADA",
+      "build": "Build on Cardano",
+      "govern": "Participate in governance"
     }
   },
   "direction": {
@@ -251,7 +256,6 @@
     "prerequisiteGuidanceHint": "These are suggestions, not requirements. Experienced users can continue directly when their context supports it.",
     "expectedOutcome": "Expected outcome",
     "reading": {
-      "currentSection": "Current section",
       "currentSectionShort": "{{current}} / {{total}}",
       "pathwayOverview": "Overview",
       "whatYouAccomplish": "What you'll accomplish",
@@ -314,7 +318,12 @@
     "browseAllPathways": "Browse all pathways",
     "seeAllPathways": "See all pathways",
     "guidanceNote": "Not sure which pathway fits?",
-    "needGuidance": "Use Guided Finder"
+    "needGuidance": "Use Guided Finder",
+    "groupTitle": {
+      "foundation": "Start here",
+      "action": "Take your first steps",
+      "specialization": "Go further"
+    }
   },
   "resource": {
     "publishedBy": "Published by",
@@ -331,7 +340,7 @@
     }
   },
   "footer": {
-    "tagline": "Find your path, Take action, Grow together.",
+    "tagline": "Find your path. Take action. Grow together.",
     "description": "An open gateway into Cardano. Choose a direction and understand your next step.",
     "exploreHeading": "Explore",
     "navigateHeading": "Navigate",
@@ -345,7 +354,7 @@
     "faq": "FAQ",
     "contactHeading": "Connect",
     "contactDescription": "Questions, ideas, or feedback? Reach out.",
-    "copyright": "© 2026 cardano pathways. all rights reserved.",
+    "copyright": "© 2026 Cardano Pathways. Open source under the MIT license.",
     "socialGithub": "GitHub"
   },
   "faq": {

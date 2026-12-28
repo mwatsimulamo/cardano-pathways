@@ -3,15 +3,15 @@ familiarity:
   options:
     new: Nouveau sur Cardano
     basic: Je connais les bases
-    user: J'utilise deja Cardano
-    contributor: Je developpe ou contribue a Cardano
+    user: J'utilise déjà Cardano
+    contributor: Je développe ou contribue à Cardano
 achievement:
   question: Que souhaitez-vous accomplir ?
 contextual:
   devExperience:
-    question: Quelle est votre experience en developpement ?
+    question: Quelle est votre expérience en développement ?
     options:
-      beginner: Nouveau en developpement
-      web2: Developpeur Web2
-      blockchain: Developpeur blockchain
-      cardano: Developpeur Cardano
+      beginner: Nouveau en développement
+      web2: Développeur Web2
+      blockchain: Développeur blockchain
+      cardano: Développeur Cardano
