@@ -499,5 +499,28 @@
     "ctaDescription": "Choose an area where you can help, or explore the contribution guide to get started.",
     "ctaPrimary": "Read the contribution guide",
     "ctaSecondary": "View GitHub repository"
+  },
+  "exploration": {
+    "badge": "hands-on",
+    "invite": "Try it: {{total}} questions, about {{minutes}} minutes",
+    "betHint": "What do you think? No score, just a guess.",
+    "stopOf": "Stop {{current}} of {{total}}",
+    "skip": "Skip and see the takeaway",
+    "next": "Next stop",
+    "previous": "Previous stop",
+    "seeNotebook": "See my notebook",
+    "noteAdded": "Added to your notebook",
+    "notebook": "My notebook",
+    "notebookEmpty": "One sentence is added here at each stop.",
+    "finishedTitle": "You made it. Here is your notebook.",
+    "finishedLead": "Here is what you can now explain to someone else.",
+    "copy": "Copy my notebook",
+    "copied": "Notebook copied.",
+    "copyFailed": "Your browser blocked the copy. You can select the text instead.",
+    "restart": "Start again",
+    "realStepTitle": "The real thing",
+    "officialPage": "Official page, {{publisher}}",
+    "continueTitle": "Keep exploring",
+    "readAll": "Read the full text"
   }
 }

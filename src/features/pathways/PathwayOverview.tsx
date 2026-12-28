@@ -8,6 +8,7 @@ import type {
 } from "../../../content/schemas/content";
 import { contentRepository } from "@/integrations/git-content/loader";
 import { resolvePathwayDirectionId } from "@/features/pathways/resolve-pathway-direction";
+import { ExplorationInvite } from "@/features/explorations/ExplorationInvite";
 import { usePathwaySummary } from "@/features/pathways/hooks/usePathwaySummary";
 import {
   PathwaySummaryActions,
@@ -78,6 +79,8 @@ export function PathwayOverview({
       <p className="pathway-overview__lead pathway-reading-prose type-body mt-5 text-[var(--color-text-secondary)]">
         {pathway.description}
       </p>
+
+      <ExplorationInvite pathwayId={pathway.id} slug={pathway.slug} />
 
       {pathway.audience ? (
         <p className="pathway-overview__audience pathway-reading-prose type-support mt-4 text-[var(--color-text-muted)]">

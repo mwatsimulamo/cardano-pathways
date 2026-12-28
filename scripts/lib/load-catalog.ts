@@ -73,6 +73,12 @@ function listLocaleFiles(locale: string): string[] {
   return files;
 }
 
+import {
+  catalogExplorationSchema,
+  localeExplorationSchema,
+  resolveExploration,
+  type Exploration,
+} from "../../content/schemas/exploration.js";
 import type { CatalogSnapshot } from "../../content/schemas/catalog-snapshot.js";
 
 export type LoadedCatalog = CatalogSnapshot;
@@ -170,4 +176,19 @@ export function loadCatalogFromDisk(): CatalogSnapshot {
     localeGoals,
     localeFiles,
   };
+}
+
+/** Reads every exploration in every language. Throws when a text is missing. */
+export function loadExplorationsFromDisk(): Exploration[] {
+  return listYamlFiles(join(CATALOG, "explorations")).flatMap((file) => {
+    const catalog = catalogExplorationSchema.parse(readYaml(file));
+    return ["en", "fr"].map((locale) =>
+      resolveExploration(
+        catalog,
+        localeExplorationSchema.parse(
+          readYaml(join(LOCALES, locale, "explorations", `${catalog.pathwayId}.yaml`)),
+        ),
+      ),
+    );
+  });
 }

@@ -6,6 +6,7 @@ import { initTheme } from "@/app/theme";
 import { AppRouter } from "@/app/router";
 import "@/index.css";
 import "@/wayfinding.css";
+import "@/explorations.css";
 
 initTheme();
 

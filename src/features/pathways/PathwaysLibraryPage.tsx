@@ -3,6 +3,10 @@ import { Link, useSearchParams } from "react-router";
 import { Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { usePageMeta } from "@/app/use-page-meta";
+import {
+  buildExplorationHref,
+  hasExploration,
+} from "@/integrations/git-content/explorations";
 import { contentRepository } from "@/integrations/git-content/loader";
 import {
   buildPathwayHref,
@@ -148,7 +152,10 @@ export function PathwaysLibraryPage() {
     const defaultEntryStepId = contentRepository.resolveDefaultEntryStepId(
       entry.pathway.id,
     );
-    const href = buildPathwayHref(entry.pathway, defaultEntryStepId);
+    const interactive = hasExploration(entry.pathway.id);
+    const href = interactive
+      ? buildExplorationHref(entry.pathway.slug)
+      : buildPathwayHref(entry.pathway, defaultEntryStepId);
 
     return (
       <PathwayDiscoveryCard
@@ -156,6 +163,7 @@ export function PathwaysLibraryPage() {
         entry={entry}
         href={href}
         wide={wide}
+        interactive={interactive}
         stops={
           wide
             ? contentRepository

@@ -1,0 +1,120 @@
+pathwayId: stake-ada
+realStep: Quand vous serez prêt, la délégation se fait depuis votre portefeuille. La page officielle montre comment. Rien ne presse.
+stops:
+  where-ada-goes:
+    question: Si je délègue mes ADA à un pool, où vont-ils ?
+    options:
+      operator:
+        label: Chez l'opérateur du pool
+        reply: C'est ce que le mot « déléguer » laisse penser. Pourtant, l'opérateur ne reçoit rien.
+      locked:
+        label: Dans un coffre bloqué
+        reply: C'est vrai sur d'autres blockchains. Sur Cardano, rien n'est bloqué.
+      stays:
+        label: Nulle part, ils restent chez moi
+        reply: Oui. Et vous pouvez même les dépenser.
+    tryIt: Vous avez 100 ADA. Déléguez-les, puis dépensez-en une partie.
+    scene:
+      wallet: Mon portefeuille
+      pool: Le pool
+      received: "ADA reçus : 0"
+      weight: "Poids confié : {{amount}}"
+      delegate: Déléguer
+      spend: Dépenser 30 ADA
+      simplified: Exemple simplifié. En vrai, il y a de petits frais et, la première fois, un dépôt remboursable.
+    note: Déléguer, c'est confier un poids, pas mes ADA. Ils restent chez moi et je peux les dépenser quand je veux.
+  first-rewards:
+    question: Je délègue aujourd'hui. Quand arrive ma première récompense ?
+    options:
+      tomorrow:
+        label: Demain
+        reply: Pas si vite. Le réseau avance par périodes de 5 jours, appelées époques.
+      five-days:
+        label: Dans 5 jours
+        reply: Une époque dure bien 5 jours, mais il en faut plusieurs.
+      weeks:
+        label: Dans 2 à 3 semaines
+        reply: Oui, et voici pourquoi c'est si long.
+    tryIt: Avancez dans le temps, une époque à la fois.
+    scene:
+      day: Jour {{day}}
+      advance: Avancer de 5 jours
+      event0: Je délègue au début d'une époque.
+      event1: Le réseau prend une photo de qui délègue à qui.
+      event2: Ma délégation compte. Le pool peut produire des blocs avec.
+      event3: Le réseau calcule les récompenses.
+      event4: Première récompense, si le pool a produit des blocs.
+    note: La première récompense met environ 15 à 20 jours, et elle n'est pas garantie. Ne rien voir au début est normal.
+  choose-pool:
+    question: Un pool qui prend 0 % de marge, c'est le meilleur choix ?
+    options:
+      lowest-fee:
+        label: Oui, je garde tout
+        reply: C'est tentant. Regardons ce que la marge ne dit pas.
+      more-than-fee:
+        label: Pas forcément
+        reply: Bon réflexe. La marge n'est qu'un indice parmi d'autres.
+    tryIt: Voici trois pools. Découvrez les indices un par un.
+    scene:
+      fee: Marge
+      feeHelp: La part des récompenses que garde l'opérateur. Un coût fixe s'y ajoute.
+      saturation: Remplissage
+      saturationHelp: Au-delà de 100 %, le pool est saturé et chacun reçoit moins.
+      blocks: Blocs produits
+      blocksHelp: Un pool hors ligne rate des blocs, et les récompenses qui vont avec.
+      hidden: "?"
+      fictional: Pools inventés pour l'exemple. Nous ne recommandons aucun pool.
+      pool1: Phare
+      pool1Fee: 0 %
+      pool1Saturation: 130 %, saturé
+      pool1Blocks: 99 %
+      pool2: Baobab
+      pool2Fee: 2 %
+      pool2Saturation: 60 %
+      pool2Blocks: 99 %
+      pool3: Horizon
+      pool3Fee: 1 %
+      pool3Saturation: 40 %
+      pool3Blocks: 70 %
+    note: Pour choisir un pool, je regarde la marge, le remplissage et les blocs produits. Je peux en changer quand je veux.
+  withdraw-rewards:
+    question: Mes récompenses sont là. Puis-je les retirer tout de suite ?
+    options:
+      automatic:
+        label: Oui, elles sont à moi
+        reply: Elles sont bien à vous. Mais il manque peut-être une étape.
+      extra-step:
+        label: Il faut faire autre chose avant
+        reply: Bien vu. Cherchons laquelle.
+    tryIt: Essayez de retirer ces récompenses.
+    scene:
+      withdraw: Retirer
+      delegateVote: Confier mon vote à un représentant
+      abstain: Choisir l'abstention
+      waiting: "Récompenses en attente : 1,2 ADA"
+      refused: "Retrait refusé : je n'ai encore rien choisi pour mon vote."
+      ready: "Mon choix de vote est enregistré. Récompenses en attente : 1,2 ADA"
+      withdrawn: 1,2 ADA sont arrivés dans mon portefeuille.
+    note: Pour retirer mes récompenses, je dois aussi déléguer mon vote, à un représentant (DRep) ou à l'abstention. En attendant, elles s'accumulent.
+  suspicious-message:
+    question: Un « support » m'écrit que ma délégation va être annulée. Je réponds ?
+    options:
+      reply:
+        label: Oui, pour ne rien perdre
+        reply: C'est exactement ce que ce message cherche. Lisons-le de plus près.
+      ignore:
+        label: Non, je me méfie
+        reply: Bon réflexe. Voyons ce qui le trahit.
+    tryIt: Touchez les phrases qui vous semblent suspectes. Il y en a trois.
+    scene:
+      sender: Support Cardano, message privé
+      found: "Signaux trouvés : {{count}} sur 3"
+      part1: Bonjour, ici le support officiel.
+      part1Help: "Signal d'alerte : un vrai support ne vous écrit pas en premier en privé."
+      part2: Votre délégation sera annulée ce soir.
+      part2Help: "Signal d'alerte : l'urgence sert à vous empêcher de réfléchir."
+      part3: Envoyez vos 24 mots pour la garder.
+      part3Help: "Signal d'alerte : qui a vos mots a vos ADA. Personne d'honnête ne les demande."
+      part4: Merci de votre confiance.
+      part4Help: Pas un signal en soi. La politesse est là pour rassurer.
+    note: Ma phrase de récupération ne se partage avec personne. Déléguer ne la demande jamais.

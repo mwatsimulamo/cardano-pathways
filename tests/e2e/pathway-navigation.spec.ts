@@ -296,7 +296,7 @@ test("Sprint 6 A: home browse all pathways opens Stake ADA", async ({ page }) =>
   await page.getByRole("link", { name: /browse all pathways/i }).click();
   await expect(page).toHaveURL(/\/pathways$/);
   await page.getByRole("link", { name: /Stake ADA, Explore pathway/i }).click();
-  await expect(page).toHaveURL(/\/pathways\/stake-ada\/delegation-fundamentals/);
+  await expect(page).toHaveURL(/\/pathways\/stake-ada\/explore/);
 });
 
 test("Sprint 6 B: build filter shows build pathways", async ({ page }) => {
@@ -323,7 +323,7 @@ test("Sprint 6 C: search stake finds Stake ADA", async ({ page }) => {
     .getByRole("link", { name: /Stake ADA/i })
     .first()
     .click();
-  await expect(page).toHaveURL(/\/pathways\/stake-ada\/delegation-fundamentals/);
+  await expect(page).toHaveURL(/\/pathways\/stake-ada\/explore/);
 });
 
 test("Sprint 6 D: French library search matches localized pathway", async ({

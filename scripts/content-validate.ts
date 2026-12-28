@@ -1,5 +1,5 @@
 #!/usr/bin/env tsx
-import { loadCatalogFromDisk } from "./lib/load-catalog.js";
+import { loadCatalogFromDisk, loadExplorationsFromDisk } from "./lib/load-catalog.js";
 import { validateContentCatalog } from "../src/integrations/git-content/validate-content-catalog.js";
 
 function main(): void {
@@ -8,6 +8,25 @@ function main(): void {
 
   try {
     validateContentCatalog(catalog);
+    const resourceIds = new Set(catalog.resources.map((resource) => resource.id));
+    const pathwayIds = new Set(
+      catalog.pathways
+        .filter((pathway) => pathway.status === "published")
+        .map((pathway) => pathway.id),
+    );
+    for (const exploration of loadExplorationsFromDisk()) {
+      const { pathwayId, nextPathwayId, realStepResourceId } = exploration;
+      for (const id of [pathwayId, nextPathwayId]) {
+        if (!pathwayIds.has(id)) {
+          throw new Error(`Exploration "${pathwayId}": unknown pathway "${id}"`);
+        }
+      }
+      if (!resourceIds.has(realStepResourceId)) {
+        throw new Error(
+          `Exploration "${pathwayId}": unknown resource "${realStepResourceId}"`,
+        );
+      }
+    }
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error("Content validation failed:\n");

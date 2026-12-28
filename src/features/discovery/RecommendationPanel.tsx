@@ -6,6 +6,10 @@ import type {
   ResolvedPathway,
   ResolvedResource,
 } from "../../../content/schemas/content";
+import {
+  buildExplorationHref,
+  hasExploration,
+} from "@/integrations/git-content/explorations";
 import { contentRepository } from "@/integrations/git-content/loader";
 import {
   getRecommendationMatchLabelKey,
@@ -28,6 +32,22 @@ interface RecommendationPanelProps {
 
 function pathwayHref(slug: string, entryStepId?: string): string {
   return entryStepId ? `/pathways/${slug}/${entryStepId}` : `/pathways/${slug}`;
+}
+
+/** Opens the exploration when there is one, unless a later step fits the reader better. */
+function recommendedPathwayHref(
+  pathway: ResolvedPathway,
+  recommendation: PathwayRecommendation,
+): string {
+  const stepId =
+    recommendation.entryStepId ??
+    contentRepository.resolveEntryStepId(pathway.id, { completedFoundation: true });
+  const startsAtFirstStep =
+    !stepId || stepId === contentRepository.resolveDefaultEntryStepId(pathway.id);
+
+  return startsAtFirstStep && hasExploration(pathway.id)
+    ? buildExplorationHref(pathway.slug)
+    : pathwayHref(pathway.slug, stepId);
 }
 
 function directionLabel(
@@ -72,11 +92,7 @@ function PrimaryPathwayCard({
   t: (key: string) => string;
 }) {
   const steps = contentRepository.getPathwaySteps(pathway.id, locale);
-  const href = pathwayHref(
-    pathway.slug,
-    recommendation.entryStepId ??
-      contentRepository.resolveEntryStepId(pathway.id, { completedFoundation: true }),
-  );
+  const href = recommendedPathwayHref(pathway, recommendation);
 
   return (
     <div className="recommendation-primary">
@@ -137,11 +153,7 @@ function ClosestPathwayRow({
   recommendation: PathwayRecommendation;
   t: (key: string) => string;
 }) {
-  const href = pathwayHref(
-    pathway.slug,
-    recommendation.entryStepId ??
-      contentRepository.resolveEntryStepId(pathway.id, { completedFoundation: true }),
-  );
+  const href = recommendedPathwayHref(pathway, recommendation);
   return (
     <div className="recommendation-closest">
       <AlternativePathwayRow pathway={pathway} />

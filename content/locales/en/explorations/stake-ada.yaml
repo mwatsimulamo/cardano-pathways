@@ -1,0 +1,120 @@
+pathwayId: stake-ada
+realStep: When you are ready, you delegate from your own wallet. The official page shows how. There is no rush.
+stops:
+  where-ada-goes:
+    question: If I delegate my ADA to a pool, where does it go?
+    options:
+      operator:
+        label: To the pool operator
+        reply: The word "delegate" suggests that. Yet the operator receives nothing.
+      locked:
+        label: Into a locked vault
+        reply: That is true on some other blockchains. On Cardano, nothing is locked.
+      stays:
+        label: Nowhere, it stays with me
+        reply: Yes. And you can even spend it.
+    tryIt: You have 100 ADA. Delegate it, then spend some.
+    scene:
+      wallet: My wallet
+      pool: The pool
+      received: "ADA received: 0"
+      weight: "Weight entrusted: {{amount}}"
+      delegate: Delegate
+      spend: Spend 30 ADA
+      simplified: Simplified example. In real life there is a small fee and, the first time, a refundable deposit.
+    note: Delegating means lending weight, not my ADA. It stays with me and I can spend it whenever I want.
+  first-rewards:
+    question: I delegate today. When does my first reward arrive?
+    options:
+      tomorrow:
+        label: Tomorrow
+        reply: Not that fast. The network moves in 5-day periods called epochs.
+      five-days:
+        label: In 5 days
+        reply: An epoch does last 5 days, but it takes several of them.
+      weeks:
+        label: In 2 to 3 weeks
+        reply: Yes, and here is why it takes so long.
+    tryIt: Move through time, one epoch at a time.
+    scene:
+      day: Day {{day}}
+      advance: Move 5 days ahead
+      event0: I delegate at the start of an epoch.
+      event1: The network takes a snapshot of who delegates to whom.
+      event2: My delegation counts. The pool can produce blocks with it.
+      event3: The network calculates the rewards.
+      event4: First reward, if the pool produced blocks.
+    note: The first reward takes about 15 to 20 days, and it is not guaranteed. Seeing nothing at first is normal.
+  choose-pool:
+    question: Is a pool with a 0% margin the best choice?
+    options:
+      lowest-fee:
+        label: Yes, I keep everything
+        reply: Tempting. Let's look at what the margin does not say.
+      more-than-fee:
+        label: Not necessarily
+        reply: Good instinct. The margin is only one clue among others.
+    tryIt: Here are three pools. Reveal the clues one by one.
+    scene:
+      fee: Margin
+      feeHelp: The share of rewards the operator keeps. A fixed cost comes on top.
+      saturation: How full it is
+      saturationHelp: Above 100%, the pool is saturated and everyone in it receives less.
+      blocks: Blocks produced
+      blocksHelp: An offline pool misses blocks, and the rewards that come with them.
+      hidden: "?"
+      fictional: Pools invented for this example. We do not recommend any pool.
+      pool1: Lighthouse
+      pool1Fee: 0%
+      pool1Saturation: 130%, saturated
+      pool1Blocks: 99%
+      pool2: Baobab
+      pool2Fee: 2%
+      pool2Saturation: 60%
+      pool2Blocks: 99%
+      pool3: Horizon
+      pool3Fee: 1%
+      pool3Saturation: 40%
+      pool3Blocks: 70%
+    note: To choose a pool, I look at its margin, how full it is and the blocks it produces. I can switch whenever I want.
+  withdraw-rewards:
+    question: My rewards are here. Can I withdraw them right away?
+    options:
+      automatic:
+        label: Yes, they are mine
+        reply: They are yours. But a step may be missing.
+      extra-step:
+        label: Something else comes first
+        reply: Well spotted. Let's find out what.
+    tryIt: Try to withdraw these rewards.
+    scene:
+      withdraw: Withdraw
+      delegateVote: Give my vote to a representative
+      abstain: Choose to abstain
+      waiting: "Rewards waiting: 1.2 ADA"
+      refused: "Withdrawal refused: I have not chosen anything for my vote yet."
+      ready: "My voting choice is recorded. Rewards waiting: 1.2 ADA"
+      withdrawn: 1.2 ADA arrived in my wallet.
+    note: To withdraw my rewards, I also need to delegate my vote, to a representative (DRep) or to abstain. Until then, they keep adding up.
+  suspicious-message:
+    question: A "support agent" writes that my delegation will be cancelled. Do I reply?
+    options:
+      reply:
+        label: Yes, so I lose nothing
+        reply: That is exactly what this message wants. Let's read it closely.
+      ignore:
+        label: No, I am suspicious
+        reply: Good instinct. Let's see what gives it away.
+    tryIt: Tap the sentences that look suspicious. There are three.
+    scene:
+      sender: Cardano Support, private message
+      found: "Warning signs found: {{count}} of 3"
+      part1: Hello, this is official support.
+      part1Help: "Warning sign: real support does not message you first in private."
+      part2: Your delegation will be cancelled tonight.
+      part2Help: "Warning sign: urgency is there to stop you from thinking."
+      part3: Send your 24 words to keep it.
+      part3Help: "Warning sign: whoever has your words has your ADA. Nobody honest asks for them."
+      part4: Thank you for your trust.
+      part4Help: Not a sign in itself. Politeness is there to reassure you.
+    note: I never share my recovery phrase with anyone. Delegating never asks for it.
