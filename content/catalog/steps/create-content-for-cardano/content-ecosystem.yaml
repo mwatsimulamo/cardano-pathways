@@ -1,4 +1,4 @@
-﻿id: content-ecosystem
+id: content-ecosystem
 pathwayId: create-content-for-cardano
-resourceIds: [cardano-org-what-is]
+resourceIds: [cardano-org-what-is, cardano-org-translations]
 nextStepId: choose-content-format

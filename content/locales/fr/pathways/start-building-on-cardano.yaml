@@ -1,4 +1,5 @@
 id: start-building-on-cardano
-title: Commencer à développer sur Cardano
-description: Trouver le bon point d'entrée technique selon votre expérience et faire votre première action concrète vers le développement Cardano.
-audience: Développeurs ou futurs développeurs cherchant un parcours crédible dans l'écosystème builder Cardano.
+title: "Commencer à développer sur Cardano"
+description: "Passez de « je sais coder » à une première transaction envoyée par votre programme, sur un réseau d'essai gratuit."
+audience: "Pour vous si vous écrivez déjà un peu de code, dans n'importe quel langage, et voulez essayer Cardano."
+expectedOutcome: "Vous aurez fait tourner un projet sur un réseau d'essai et saurez quelle piste suivre ensuite."

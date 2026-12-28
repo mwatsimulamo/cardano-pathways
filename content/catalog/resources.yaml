@@ -90,13 +90,13 @@ resources:
     type: documentation
 
   - id: devportal-smart-contracts-overview
-    url: https://developers.cardano.org/docs/build/smart-contracts/overview/
+    url: https://cardano.org/smart-contracts/
     publisher: Cardano Foundation
     publisherType: cardano-organization
     reviewStatus: verified-by-maintainers
-    lastReviewedAt: "2026-07-31"
+    lastReviewedAt: "2026-12-28"
     reviewedBy: "@cardano-pathways-maintainers"
-    sourceNotes: "Smart contract concepts on Cardano (eUTXO validators)"
+    sourceNotes: "How contracts work on Cardano and which languages exist"
     type: documentation
 
   - id: cardano-stackexchange
@@ -180,11 +180,11 @@ resources:
     type: community
 
   - id: cardano-org-communities
-    url: https://cardano.org/docs/communities/
+    url: https://cardano.org/community/
     publisher: Cardano Foundation
     publisherType: cardano-organization
     reviewStatus: verified-by-maintainers
-    lastReviewedAt: "2026-07-31"
+    lastReviewedAt: "2026-12-28"
     reviewedBy: "@cardano-pathways-maintainers"
     sourceNotes: "Official list of Cardano community channels"
     type: documentation
@@ -438,3 +438,203 @@ resources:
     reviewedBy: "@cardano-pathways-maintainers"
     sourceNotes: "Official vote delegation page"
     type: governance
+
+  - id: cardano-org-learn
+    url: https://cardano.org/learn/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Learning path on cardano.org"
+    type: documentation
+
+  - id: cardano-org-how-it-works
+    url: https://cardano.org/how-cardano-works/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Consensus, ledger, fees and upgrades"
+    type: documentation
+
+  - id: cardano-org-what-is-wallet
+    url: https://cardano.org/what-is-a-wallet/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Wallet types, keys and recovery"
+    type: documentation
+
+  - id: cardano-org-what-is-ada
+    url: https://cardano.org/what-is-ada/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Uses of ADA"
+    type: documentation
+
+  - id: cardano-org-get-started
+    url: https://cardano.org/get-started/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Guided first steps with a demo recovery phrase"
+    type: tool
+
+  - id: cardano-org-where-to-get-ada
+    url: https://cardano.org/where-to-get-ada/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Ways to obtain ADA, without endorsement"
+    type: documentation
+
+  - id: cardano-org-apps
+    url: https://cardano.org/apps/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Directory of applications on Cardano"
+    type: tool
+
+  - id: cardano-org-glossary
+    url: https://cardano.org/glossary/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Definitions of Cardano terms"
+    type: documentation
+
+  - id: cardano-org-governance-how
+    url: https://cardano.org/governance/how-it-works/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "How votes are counted, with real examples"
+    type: governance
+
+  - id: cardano-org-constitution
+    url: https://cardano.org/constitution/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Full text of the Cardano Constitution"
+    type: governance
+
+  - id: cardano-org-governance-accountability
+    url: https://cardano.org/governance/accountability/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Expectations for each governance role"
+    type: governance
+
+  - id: docs-cardano-faucet
+    url: https://docs.cardano.org/cardano-testnets/tools/faucet
+    publisher: Input Output Global
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Official test ADA faucet"
+    type: tool
+
+  - id: cardano-org-eutxo
+    url: https://cardano.org/glossary/eutxo/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Definition of the eUTXO model"
+    type: documentation
+
+  - id: devportal-fundamentals
+    url: https://developers.cardano.org/docs/developers/curriculum/fundamentals/overview/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "First module of the developer curriculum"
+    type: documentation
+
+  - id: devportal-first-transaction
+    url: https://developers.cardano.org/docs/developers/curriculum/start-building/your-first-transaction/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Build, sign and submit on Preprod"
+    type: documentation
+
+  - id: devportal-tutorial
+    url: https://developers.cardano.org/docs/developers/onboarding/tutorial/overview/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "End-to-end atomic swap tutorial"
+    type: documentation
+
+  - id: devportal-contract-security
+    url: https://developers.cardano.org/docs/developers/curriculum/smart-contracts/security/vulnerabilities/overview/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Known smart contract vulnerabilities"
+    type: documentation
+
+  - id: aiken-lang
+    url: https://aiken-lang.org/
+    publisher: Aiken
+    publisherType: ecosystem-project
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Aiken language site"
+    type: tool
+
+  - id: github-cardano-org-issues
+    url: https://github.com/cardano-foundation/cardano-org/issues
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Open tasks for the cardano.org website"
+    type: repository
+
+  - id: cardano-org-brand-assets
+    url: https://cardano.org/brand-assets/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Official logos and usage rules"
+    type: documentation

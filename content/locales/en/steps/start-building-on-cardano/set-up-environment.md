@@ -1,10 +1,17 @@
 ---
 id: set-up-environment
 title: Set Up Your Environment
-whyItMatters: A working environment turns documentation into progress. Most beginners stall here without a clear setup path.
-action: Follow the Get Started guides on the developer portal for your chosen track. Install only tools from official sources.
+whyItMatters: Work on a test network from the first minute. Mistakes there cost nothing.
+action: Prepare your test wallet and get some test ADA. When the balance appears, your environment is ready.
 ---
 
-If you already develop on web2, reuse your editor and Git skills—Cardano adds specific CLI or SDK tooling on top.
+If you already build for the web, you have almost everything: an editor, Git and Node.js. You only need to add a few things:
 
-If you entered this pathway with web2 experience, you skipped introductory landscape steps intentionally. Focus on setup now.
+1. **A wallet just for testing.** Create a new one and switch it to the **Preprod** network.
+2. **Test ADA.** Ask the official faucet for some. It is free and has no value.
+3. **A library** for your language. The portal's Builder Tools page lists them by language.
+4. **A key for a provider**, so that your code can read the blockchain without running a node.
+
+Then start from a template on the developer portal instead of an empty folder. You will have a project that runs, and you can change it bit by bit.
+
+> Never put the recovery phrase of a real wallet in your code or in a configuration file. Keep your provider keys out of Git as well.

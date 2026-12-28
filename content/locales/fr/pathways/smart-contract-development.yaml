@@ -1,5 +1,5 @@
 id: smart-contract-development
-title: Développement de smart contracts
-description: Vous orienter dans les smart contracts Cardano et passer à une première action technique significative—sans remplacer les plateformes d'apprentissage spécialisées.
-audience: Développeurs cherchant une orientation structurée avant un apprentissage Plutus plus profond.
-expectedOutcome: Vous savez où les contrats Cardano se situent dans la stack et quoi construire ou lire ensuite.
+title: "Développement de smart contracts"
+description: "Comprenez ce que fait vraiment un contrat sur Cardano, puis écrivez et testez-en un premier."
+audience: "Pour vous si vous avez déjà envoyé une transaction avec du code et voulez protéger des fonds avec des règles."
+expectedOutcome: "Vous aurez un petit contrat testé et connaîtrez les erreurs à chercher avant de l'utiliser pour de vrai."

@@ -1,10 +1,19 @@
 ---
 id: choose-participation-path
-title: Choisir votre voie de participation
-whyItMatters: La participation va de l'observation à la représentation active. La clarté évite les décisions précipitées.
-action: Décidez de votre chemin à court terme — observer, déléguer le vote, explorer le rôle DRep, ou suivre les propositions — sans vous engager sur un vote ou DRep précis.
+title: Choisir comment participer
+whyItMatters: Participer peut prendre cinq minutes ou plusieurs heures par semaine. Les deux sont utiles.
+action: Choisissez un niveau pour les trois prochains mois. Notez pourquoi, pour vérifier plus tard s'il vous convient toujours.
 ---
 
-Observer est valide. Déléguer est valide. Devenir DRep demande plus de préparation. Il n'y a pas un seul « bon » niveau.
+Votre pouvoir de vote correspond aux ADA de votre portefeuille, plus vos récompenses de staking. Il ne compte dans aucun vote tant que vous n'avez pas fait de choix.
 
-Cardano Pathways explique comment participer, pas quel résultat soutenir.
+Quatre façons de participer :
+
+- **Observer.** Vous lisez les propositions et les résultats. Rien à signer, et vous apprenez comment ça marche.
+- **Confier votre vote à un DRep.** Cela prend quelques minutes et de petits frais. Vous pouvez changer à tout moment.
+- **Choisir une option automatique.** « Abstention » garde vos ADA hors des votes. « Défiance » vote non à presque tout, pour exprimer un manque de confiance envers le comité en place.
+- **Devenir DRep.** Vous votez vous-même, et d'autres peuvent vous confier leur poids. Il faut du temps régulier et une caution de 500 ADA, rendue quand vous arrêtez.
+
+Si vous déléguez à un stake pool, vous avez une raison de plus de choisir : aujourd'hui, vous ne pouvez retirer vos récompenses qu'après avoir pris l'une de ces options. Observer ne suffit pas.
+
+Votre choix est public et lié à votre adresse, mais pas à votre nom.

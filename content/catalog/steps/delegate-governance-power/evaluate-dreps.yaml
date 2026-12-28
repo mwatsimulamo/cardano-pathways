@@ -1,4 +1,4 @@
-﻿id: evaluate-dreps
+id: evaluate-dreps
 pathwayId: delegate-governance-power
-resourceIds: [gov-tools]
+resourceIds: [gov-tools, cardano-org-delegate-vote]
 nextStepId: delegate-voting-power

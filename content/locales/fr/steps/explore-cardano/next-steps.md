@@ -1,12 +1,17 @@
 ---
 id: next-steps
 title: Choisissez votre prochaine direction
-whyItMatters: Comprendre les bases n'a de valeur que si cela mène à une prochaine étape claire dans l'écosystème Cardano.
-action: Choisissez ci-dessous la direction qui correspond le mieux à ce que vous voulez faire ensuite. Cardano Pathways suggérera un parcours publié ou des ressources vérifiées—jamais une impasse.
+whyItMatters: Vous n'avez pas besoin de tout comprendre avant de commencer. Une petite action réelle apprend plus qu'une page de plus.
+action: Choisissez une direction ci-dessous. Vous pourrez revenir et en changer à tout moment.
 ---
 
-Vous avez désormais des bases sur ce qu'est Cardano, comment cela fonctionne et comment l'écosystème est organisé.
+Vous connaissez maintenant les idées principales : un registre public, des pools qui l'écrivent, des portefeuilles qui gardent vos clés et des gens qui décident ensemble.
 
-La question n'est plus « Qu'est-ce que Cardano ? » mais **où vous voulez aller ensuite**—apprendre, utiliser l'ADA, développer, gouverner, créer, exploiter de l'infrastructure, contribuer ou vous connecter à la communauté.
+Pour choisir la suite, partez de ce que vous voulez faire :
 
-Sélectionnez une direction ci-dessous pour avancer sans retomber dans une boucle générique. Des parcours dédiés apparaîtront ici au fur et à mesure de leur publication et de leur revue.
+- **Utiliser :** créer un portefeuille et faire une première transaction.
+- **Donner votre avis :** comprendre comment les décisions se prennent, puis confier ou utiliser votre vote.
+- **Construire :** créer une application ou un smart contract.
+- **Partager :** expliquer, traduire ou aider un projet open source.
+
+Si un mot vous arrête en chemin, le glossaire explique les termes de Cardano simplement, en anglais.

@@ -1,7 +1,7 @@
 resources:
   - id: cardano-org-what-is
     title: Qu'est-ce que Cardano ?
-    description: Commencez ici pour une vue d'ensemble claire de Cardano avant de créer ou d'expliquer du contenu.
+    description: Obtenez une vue d'ensemble claire de ce qu'est Cardano et de ce à quoi il sert.
 
   - id: docs-cardano-intro
     title: Documentation Cardano
@@ -36,8 +36,8 @@ resources:
     description: Guides pratiques lorsque vous êtes prêt à écrire des transactions et explorer la chaîne.
 
   - id: devportal-smart-contracts-overview
-    title: Aperçu des smart contracts
-    description: Comprenez les smart contracts Cardano (validateurs eUTXO) avant le code on-chain.
+    title: Les smart contracts sur Cardano
+    description: Voyez comment un contrat décide et quels langages les développeurs utilisent.
 
   - id: cardano-stackexchange
     title: Cardano Stack Exchange
@@ -174,3 +174,83 @@ resources:
   - id: cardano-org-delegate-vote
     title: Déléguer votre vote
     description: "Choisissez un représentant ou l'abstention pour pouvoir retirer vos récompenses."
+
+  - id: cardano-org-learn
+    title: "Apprendre Cardano"
+    description: "Suivez un parcours guidé du débutant au plus avancé, avec de petits quiz."
+
+  - id: cardano-org-how-it-works
+    title: "Cardano étape par étape"
+    description: "Approfondissez les blocs, les frais et les transactions, en mots simples."
+
+  - id: cardano-org-what-is-wallet
+    title: "Qu'est-ce qu'un portefeuille ?"
+    description: "Comparez les types de portefeuilles et voyez à quoi servent vos clés."
+
+  - id: cardano-org-what-is-ada
+    title: "Qu'est-ce que l'ADA ?"
+    description: "Voyez à quoi sert l'ADA sur le réseau."
+
+  - id: cardano-org-get-started
+    title: "Premiers pas guidés"
+    description: "Entraînez-vous à vérifier une phrase de démonstration, sans risque."
+
+  - id: cardano-org-where-to-get-ada
+    title: "Où obtenir des ADA"
+    description: "Voyez les moyens d'obtenir des ADA par pays. Figurer dans la liste n'est pas une recommandation."
+
+  - id: cardano-org-apps
+    title: "Annuaire des applications"
+    description: "Découvrez ce que les gens créent et utilisent sur Cardano."
+
+  - id: cardano-org-glossary
+    title: "Glossaire Cardano"
+    description: "Cherchez un mot inconnu et obtenez une définition simple."
+
+  - id: cardano-org-governance-how
+    title: "Comment Cardano décide"
+    description: "Rejouez de vrais votes et voyez comment ils sont comptés."
+
+  - id: cardano-org-constitution
+    title: "Constitution de Cardano"
+    description: "Lisez les principes et les limites que toute proposition doit respecter."
+
+  - id: cardano-org-governance-accountability
+    title: "Ce que la communauté attend"
+    description: "Voyez ce qu'un bon représentant doit faire et déclarer."
+
+  - id: docs-cardano-faucet
+    title: "Faucet d'ADA de test"
+    description: "Obtenez gratuitement des ADA sans valeur, pour vous entraîner sur un réseau d'essai."
+
+  - id: cardano-org-eutxo
+    title: "Le modèle eUTXO"
+    description: "Comprenez en quelques lignes l'idée derrière les transactions Cardano."
+
+  - id: devportal-fundamentals
+    title: "Bases pour développeurs"
+    description: "Voyez les portefeuilles, les UTXO et les transactions avant de choisir une piste."
+
+  - id: devportal-first-transaction
+    title: "Votre première transaction"
+    description: "Suivez le code pour envoyer des ADA de test, avec plusieurs bibliothèques."
+
+  - id: devportal-tutorial
+    title: "Créer un échange de jetons"
+    description: "Faites tourner une petite application complète et voyez comment ses parties s'assemblent."
+
+  - id: devportal-contract-security
+    title: "Failles connues des contrats"
+    description: "Comparez votre contrat aux attaques les plus courantes."
+
+  - id: aiken-lang
+    title: "Aiken"
+    description: "Installez le langage et suivez ses premiers exemples."
+
+  - id: github-cardano-org-issues
+    title: "Tâches ouvertes sur cardano.org"
+    description: "Cherchez l'étiquette « good first issue » pour trouver une tâche simple."
+
+  - id: cardano-org-brand-assets
+    title: "Logos et règles d'usage"
+    description: "Téléchargez les logos officiels et voyez comment les utiliser."

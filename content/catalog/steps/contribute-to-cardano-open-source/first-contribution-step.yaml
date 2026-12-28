@@ -1,4 +1,4 @@
-﻿id: first-contribution-step
+id: first-contribution-step
 pathwayId: contribute-to-cardano-open-source
-resourceIds: [cardano-stackexchange]
+resourceIds: [github-cardano-org-issues]
 nextStepId: oss-next-steps

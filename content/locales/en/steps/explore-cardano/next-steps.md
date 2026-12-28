@@ -1,12 +1,17 @@
 ---
 id: next-steps
 title: Choose your next direction
-whyItMatters: Understanding the foundations is only useful when it leads to a clear next step in the real Cardano ecosystem.
-action: Choose the direction below that best matches what you want to do next. Cardano Pathways will suggest a published pathway or verified ecosystem resources—never a dead end.
+whyItMatters: You don't need to understand everything before you start. One small real action teaches more than another page.
+action: Choose a direction below. You can come back and change it at any time.
 ---
 
-You now have a foundation in what Cardano is, how it works, and how the ecosystem is organized.
+You now know the main ideas: a public record, pools that write it, wallets that hold your keys, and people who decide together.
 
-The question is no longer "What is Cardano?" but **where you want to go next**—learning more, using ADA, building, governing, creating, running infrastructure, contributing, or connecting with the community.
+To choose what comes next, start from what you want to do:
 
-Select a direction below to continue outside a generic loop. Dedicated pathways will appear here as they are published and reviewed.
+- **Use it:** set up a wallet and make a first transaction.
+- **Have a say:** understand how decisions are made, then entrust or use your vote.
+- **Build:** create an application or a smart contract.
+- **Share:** explain, translate or help an open source project.
+
+If a word stops you along the way, the glossary explains Cardano terms in plain language.

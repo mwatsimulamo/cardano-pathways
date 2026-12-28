@@ -169,7 +169,7 @@ test("foundation exit connect shows community destinations", async ({ page }) =>
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: /online communities/i }).first(),
-  ).toHaveAttribute("href", "https://cardano.org/docs/communities/");
+  ).toHaveAttribute("href", "https://cardano.org/community/");
 });
 
 test("guided contribute content recommends create content pathway", async ({

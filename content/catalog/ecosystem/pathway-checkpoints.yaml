@@ -7,3 +7,59 @@ checkpoints:
       - pool-evaluation
       - wallet-delegation
       - rewards-not-guaranteed
+  - pathwayId: get-started-with-ada
+    type: checklist
+    optional: true
+    itemIds:
+      - backup-tested
+      - words-secret
+      - small-test
+      - irreversible
+  - pathwayId: get-started-with-cardano-governance
+    type: checklist
+    optional: true
+    itemIds:
+      - three-groups
+      - proposal-journey
+      - read-first
+      - own-level
+  - pathwayId: delegate-governance-power
+    type: checklist
+    optional: true
+    itemIds:
+      - two-delegations
+      - past-votes
+      - id-checked
+      - can-change
+  - pathwayId: start-building-on-cardano
+    type: checklist
+    optional: true
+    itemIds:
+      - utxo-idea
+      - test-network
+      - first-transaction
+      - secrets-safe
+  - pathwayId: smart-contract-development
+    type: checklist
+    optional: true
+    itemIds:
+      - yes-or-no
+      - refusals-tested
+      - preprod-tried
+      - review-needed
+  - pathwayId: contribute-to-cardano-open-source
+    type: checklist
+    optional: true
+    itemIds:
+      - project-chosen
+      - guide-read
+      - one-subject
+      - no-secrets
+  - pathwayId: create-content-for-cardano
+    type: checklist
+    optional: true
+    itemIds:
+      - audience-named
+      - facts-sourced
+      - no-promises
+      - links-disclosed

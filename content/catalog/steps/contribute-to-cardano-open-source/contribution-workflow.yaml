@@ -1,4 +1,4 @@
-﻿id: contribution-workflow
+id: contribution-workflow
 pathwayId: contribute-to-cardano-open-source
-resourceIds: [devportal-portal-contribute]
+resourceIds: [docs-cardano-contributions, devportal-portal-contribute]
 nextStepId: first-contribution-step

@@ -8,3 +8,66 @@ checkpoints:
       pool-evaluation: Je sais quoi examiner lors de l'évaluation d'un stake pool.
       wallet-delegation: Je sais où initier la délégation depuis mon portefeuille.
       rewards-not-guaranteed: Je comprends que les récompenses de staking ne sont pas garanties.
+  get-started-with-ada:
+    title: Avant de continuer
+    intro: Un bref contrôle avant votre prochaine étape.
+    continueLabel: Continuer
+    items:
+      backup-tested: "J'ai restauré mon portefeuille une fois à partir de sa sauvegarde."
+      words-secret: "Je sais que personne ne doit jamais me demander mes mots de récupération."
+      small-test: "J'envoie un petit essai avant un gros montant."
+      irreversible: "Je comprends qu'une transaction ne s'annule pas."
+  get-started-with-cardano-governance:
+    title: Avant de continuer
+    intro: Un bref contrôle avant votre prochaine étape.
+    continueLabel: Continuer
+    items:
+      three-groups: "Je peux nommer les trois groupes qui votent."
+      proposal-journey: "Je peux expliquer ce qui arrive à une proposition en 30 jours environ."
+      read-first: "Je lis une proposition avant les avis sur elle."
+      own-level: "J'ai choisi jusqu'où je veux participer pour l'instant."
+  delegate-governance-power:
+    title: Avant de continuer
+    intro: Un bref contrôle avant votre prochaine étape.
+    continueLabel: Continuer
+    items:
+      two-delegations: "Je connais la différence entre un stake pool et un DRep."
+      past-votes: "J'ai regardé les votes passés de mon DRep, ou choisi une option automatique."
+      id-checked: "Je vérifie l'identifiant complet avant de signer."
+      can-change: "Je sais que je peux changer de choix à tout moment."
+  start-building-on-cardano:
+    title: Avant de continuer
+    intro: Un bref contrôle avant votre prochaine étape.
+    continueLabel: Continuer
+    items:
+      utxo-idea: "Je peux expliquer pourquoi une transaction rend la monnaie."
+      test-network: "Mon portefeuille d'essai ne contient aucun fonds réel."
+      first-transaction: "J'ai envoyé des ADA de test avec mon propre code."
+      secrets-safe: "Mes clés et mes mots de récupération ne sont pas dans Git."
+  smart-contract-development:
+    title: Avant de continuer
+    intro: Un bref contrôle avant votre prochaine étape.
+    continueLabel: Continuer
+    items:
+      yes-or-no: "Je peux expliquer qu'un contrat accepte ou refuse, mais n'agit jamais."
+      refusals-tested: "Mes tests couvrent des cas qui doivent être refusés."
+      preprod-tried: "J'ai bloqué puis repris des ADA de test sur Preprod."
+      review-needed: "Je ferai relire mon contrat avant d'utiliser de vrais fonds."
+  contribute-to-cardano-open-source:
+    title: Avant de continuer
+    intro: Un bref contrôle avant votre prochaine étape.
+    continueLabel: Continuer
+    items:
+      project-chosen: "J'ai choisi un projet actif qui explique comment aider."
+      guide-read: "J'ai lu son guide de contribution."
+      one-subject: "Ma proposition traite un seul sujet."
+      no-secrets: "Elle ne contient ni mot de passe, ni clé, ni information privée."
+  create-content-for-cardano:
+    title: Avant de continuer
+    intro: Un bref contrôle avant votre prochaine étape.
+    continueLabel: Continuer
+    items:
+      audience-named: "Je sais à qui je parle et à quelle question je réponds."
+      facts-sourced: "Chaque fait a une source et une date."
+      no-promises: "Je ne promets aucun gain et ne prédis aucun prix."
+      links-disclosed: "Je dis si je suis payé ou si j'ai un intérêt dans le sujet."

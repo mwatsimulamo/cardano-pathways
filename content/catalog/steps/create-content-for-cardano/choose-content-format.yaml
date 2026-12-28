@@ -1,4 +1,4 @@
-﻿id: choose-content-format
+id: choose-content-format
 pathwayId: create-content-for-cardano
-resourceIds: [forum-english]
+resourceIds: [cardano-org-learn, forum-english]
 nextStepId: accuracy-and-trust

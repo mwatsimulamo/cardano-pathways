@@ -1,4 +1,4 @@
-﻿id: oss-ecosystem-map
+id: oss-ecosystem-map
 pathwayId: contribute-to-cardano-open-source
-resourceIds: [docs-cardano-contributions]
+resourceIds: [cardano-org-get-involved, docs-cardano-contributions]
 nextStepId: pick-a-project

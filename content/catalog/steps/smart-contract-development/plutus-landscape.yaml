@@ -1,4 +1,4 @@
-﻿id: plutus-landscape
+id: plutus-landscape
 pathwayId: smart-contract-development
-resourceIds: [devportal-curriculum-smart-contracts]
+resourceIds: [aiken-lang, devportal-smart-contracts-overview]
 nextStepId: set-up-contract-environment

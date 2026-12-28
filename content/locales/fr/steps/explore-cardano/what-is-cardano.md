@@ -1,12 +1,19 @@
 ---
 id: what-is-cardano
 title: Qu'est-ce que Cardano ?
-whyItMatters: Avant d'explorer les outils ou les communautés, il est utile de comprendre ce que Cardano cherche à accomplir et en quoi il diffère des autres blockchains.
-action: Lisez l'aperçu officiel, puis notez un aspect de Cardano qui vous intéresse particulièrement.
+whyItMatters: Cardano est un registre public que des milliers d'ordinateurs tiennent ensemble, sans entreprise au milieu.
+action: Trouvez dans votre vie une chose qui dépend du registre d'une entreprise, comme un solde bancaire ou un billet. Demandez-vous ce qui changerait si tout le monde pouvait vérifier ce registre.
 ---
 
-Cardano est une plateforme blockchain proof-of-stake conçue pour les acteurs du changement, les innovateurs et les visionnaires. Elle vise à redistribuer le pouvoir des structures non responsables vers les individus — pour une société plus sûre, transparente et équitable.
+Votre banque tient un registre privé de qui possède quoi. Vous lui faites confiance pour le tenir correctement. Cardano est une **blockchain** : un registre semblable, mais public, et tenu à jour par des milliers d'ordinateurs indépendants.
 
-Commencez par l'introduction officielle pour comprendre les principes fondateurs de Cardano : recherche évaluée par les pairs, durabilité et interopérabilité. Aucune connaissance technique n'est requise à ce stade.
+Avec Cardano, vous pouvez :
 
-À la fin de cette lecture, vous aurez une base pour la suite de ce parcours.
+- **Envoyer de la valeur** à quelqu'un partout dans le monde, sans passer par une banque.
+- **Utiliser des applications** aux règles publiques, comme des plateformes d'échange ou des outils d'identité numérique.
+- **Créer des jetons**, qui peuvent représenter une monnaie, un billet ou une œuvre.
+- **Participer aux décisions** sur l'évolution du réseau.
+
+Le réseau fonctionne depuis septembre 2017. Sa monnaie s'appelle l'**ADA**, en hommage à Ada Lovelace, souvent présentée comme la première programmeuse de l'histoire.
+
+Cardano est une blockchain parmi d'autres, et elle a ses limites. Une transaction ne peut pas être annulée, et personne ne peut récupérer votre accès à votre place. Cette liberté demande donc de la prudence, et ce parcours en parle aussi.

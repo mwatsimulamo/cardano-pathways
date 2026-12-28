@@ -1,5 +1,4 @@
 id: staking-basics
 pathwayId: get-started-with-ada
-resourceIds:
-  - docs-cardano-staking
+resourceIds: [docs-cardano-staking]
 nextStepId: use-next-steps

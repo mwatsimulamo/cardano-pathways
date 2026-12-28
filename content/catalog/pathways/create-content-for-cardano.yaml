@@ -1,4 +1,4 @@
-﻿id: create-content-for-cardano
+id: create-content-for-cardano
 slug: create-content-for-cardano
 goalIds: []
 stepOrder:
@@ -14,4 +14,4 @@ entryPoints:
 prerequisites: []
 status: published
 kind: specialization
-lastReviewedAt: "2026-08-13"
+lastReviewedAt: "2026-12-28"

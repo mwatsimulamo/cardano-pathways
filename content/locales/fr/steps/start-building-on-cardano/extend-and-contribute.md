@@ -1,10 +1,18 @@
 ---
 id: extend-and-contribute
-title: Approfondir et contribuer
-whyItMatters: Les développeurs Cardano expérimentés avancent souvent en contribuant aux CIPs, à la documentation ou aux outils — pas en refaisant des tutos débutants.
-action: Choisissez une surface de contribution — dépôt CIPs, guide contribute du portail, ou Stack Exchange — et faites une action concrète.
+title: Aller plus loin et contribuer
+whyItMatters: Une page qui vous a embrouillé est une contribution qui n'attend que vous.
+action: Choisissez une page ou un outil qui vous a ralenti, et proposez une amélioration.
 ---
 
-Si vous avez besoin d'un rappel pratique, les tutoriels Get Started restent disponibles — mais ce chemin suppose une expérience Cardano préalable.
+Une fois votre projet en marche, on progresse le plus vite en regardant ce que font les autres et en les aidant.
 
-Contribuer améliore l'écosystème sur lequel vous construisez et vous connecte aux mainteneurs.
+Trois façons d'avancer :
+
+- **Lire les standards.** Les propositions d'amélioration de Cardano, ou **CIP**, décrivent comment les outils se comprennent. Commencez par la CIP-30, qui définit comment un site parle à un portefeuille.
+- **Améliorer un guide.** Chaque page du portail développeur a un lien « Edit this page ». Corriger une commande dépassée aide tous ceux qui viendront après vous.
+- **Répondre à une question.** Sur Stack Exchange, expliquer un problème que vous venez de résoudre est utile, même si vous débutez.
+
+Si vous connaissez déjà bien Cardano, les CIP ont aussi besoin de relecteurs. Lire un brouillon et signaler un cas mal expliqué est une vraie aide.
+
+Notez ce qui vous a bloqué. Ces notes deviennent souvent un premier tutoriel, ou une première contribution.

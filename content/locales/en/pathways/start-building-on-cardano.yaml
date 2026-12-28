@@ -1,4 +1,5 @@
 id: start-building-on-cardano
-title: Start Building on Cardano
-description: Find the right technical entry point for your experience level and take your first concrete step toward Cardano development.
-audience: Developers or aspiring developers who want a credible path into the Cardano builder ecosystem.
+title: "Start Building on Cardano"
+description: "Go from “I can code” to a first transaction sent by your own program, on a free test network."
+audience: "For you if you already write some code, in any language, and want to try Cardano."
+expectedOutcome: "You will have run a project on a test network and will know which track to follow next."

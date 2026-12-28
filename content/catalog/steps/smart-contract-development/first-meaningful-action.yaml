@@ -1,4 +1,4 @@
-﻿id: first-meaningful-action
+id: first-meaningful-action
 pathwayId: smart-contract-development
-resourceIds: [cardano-stackexchange]
+resourceIds: [devportal-curriculum-smart-contracts, cardano-stackexchange]
 nextStepId: smart-contract-next-steps

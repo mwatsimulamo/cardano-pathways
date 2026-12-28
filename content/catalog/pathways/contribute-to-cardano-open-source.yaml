@@ -1,4 +1,4 @@
-﻿id: contribute-to-cardano-open-source
+id: contribute-to-cardano-open-source
 slug: contribute-to-cardano-open-source
 goalIds: []
 stepOrder:
@@ -15,4 +15,4 @@ prerequisites:
   - start-building-on-cardano
 status: published
 kind: specialization
-lastReviewedAt: "2026-08-13"
+lastReviewedAt: "2026-12-28"

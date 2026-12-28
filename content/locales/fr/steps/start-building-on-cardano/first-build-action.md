@@ -1,10 +1,22 @@
 ---
 id: first-build-action
-title: Première action de développement
-whyItMatters: Un tutoriel terminé prouve que votre setup fonctionne et crée de l'élan mieux qu'une lecture sans fin.
-action: Complétez un tutoriel pratique de la section Get Started. Notez ce qui a fonctionné et ce qui vous a bloqué.
+title: Votre première transaction
+whyItMatters: Construire, signer, envoyer. Toutes les applications Cardano font ces trois choses.
+action: Envoyez 2 ADA de test avec votre propre code, puis changez le montant et recommencez.
 ---
 
-Choisissez le plus petit tutoriel correspondant à votre piste. Terminez-le avant de passer à des sujets avancés.
+Votre premier objectif est d'envoyer des ADA de test avec un programme. Le portail développeur vous guide en trois temps :
 
-En cas de blocage, cherchez sur Cardano Stack Exchange avec le message d'erreur exact.
+1. **Construire.** Vous donnez l'adresse du destinataire et le montant. La bibliothèque choisit les billets à dépenser et calcule les frais et la monnaie.
+2. **Signer.** Votre portefeuille d'essai approuve la transaction.
+3. **Envoyer.** La transaction part sur le réseau, et vous recevez son identifiant.
+
+Cherchez cet identifiant dans un explorateur réglé sur Preprod. Vous verrez vos billets entrer, les nouveaux sortir et les frais. Cette seule page réunit tout ce que vous avez lu jusqu'ici.
+
+Si vous êtes bloqué :
+
+- Vérifiez que le portefeuille, le provider et l'explorateur sont sur le même réseau. C'est la cause la plus fréquente.
+- Attendez une minute, le temps qu'un nouveau bloc arrive.
+- Cherchez le message d'erreur exact sur Cardano Stack Exchange.
+
+Essayez ensuite la page sur la connexion d'un portefeuille. Vous aurez la plus petite application complète possible.
