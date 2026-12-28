@@ -1,4 +1,4 @@
-﻿id: delegation-fundamentals
+id: delegation-fundamentals
 pathwayId: stake-ada
-resourceIds: [docs-cardano-delegation]
+resourceIds: [docs-cardano-staking, docs-cardano-delegation]
 nextStepId: choose-delegation-approach

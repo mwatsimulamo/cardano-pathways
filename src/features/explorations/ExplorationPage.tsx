@@ -1,7 +1,7 @@
 import { ArrowLeft, BookOpen } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, Navigate, useLocation, useParams } from "react-router";
+import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router";
 import { usePageMeta } from "@/app/use-page-meta";
 import { NotFoundPage } from "@/features/not-found/NotFoundPage";
 import { resolvePathwayDirectionId } from "@/features/pathways/resolve-pathway-direction";
@@ -42,7 +42,10 @@ function ExplorationRoute({ exploration, title, readHref }: ExplorationRouteProp
   const { t } = useTranslation();
   const location = useLocation();
   const { stops, pathwayId } = exploration;
-  const firstBet = (location.state as { optionId?: string } | null)?.optionId;
+  const navigate = useNavigate();
+  const [firstBet] = useState(
+    () => (location.state as { optionId?: string } | null)?.optionId,
+  );
 
   const [doneIds, setDoneIds] = useState(() => loadDoneStops(pathwayId));
   const [index, setIndex] = useState(() => {
@@ -54,6 +57,11 @@ function ExplorationRoute({ exploration, title, readHref }: ExplorationRouteProp
   const hasMoved = useRef(false);
 
   // After moving to another stop, start reading at its question.
+  // The browser keeps this answer on reload, which would send readers back to the first stop.
+  useEffect(() => {
+    if (location.state) navigate(location.pathname, { replace: true, state: null });
+  }, [location.pathname, location.state, navigate]);
+
   useEffect(() => {
     if (!hasMoved.current) return;
     headingRef.current?.focus({ preventScroll: true });

@@ -6,6 +6,7 @@ import { contentRepository } from "@/integrations/git-content/loader";
 import { NotFoundPage } from "@/features/not-found/NotFoundPage";
 import { PathwaySidebar } from "@/shared/ui/PathwaySidebar";
 import { resolvePathwayDirectionId } from "@/features/pathways/resolve-pathway-direction";
+import { ExplorationInvite } from "@/features/explorations/ExplorationInvite";
 import { PathwayOverview } from "@/features/pathways/PathwayOverview";
 import { PathwayStepSection } from "@/features/pathways/PathwayStepSection";
 import { PathwayMobileNav } from "@/features/pathways/PathwayMobileNav";
@@ -142,6 +143,12 @@ export function PathwayPage() {
             pathway={pathway}
             steps={steps}
             locale={locale}
+          />
+
+          <ExplorationInvite
+            pathwayId={pathway.id}
+            slug={pathway.slug}
+            onSkip={() => scrollToSection(checkpoint ? "checkpoint" : "completion")}
           />
 
           {checkpoint ? (

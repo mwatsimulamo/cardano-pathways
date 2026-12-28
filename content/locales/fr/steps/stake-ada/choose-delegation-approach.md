@@ -1,12 +1,16 @@
 ---
 id: choose-delegation-approach
 title: Comprendre les stake pools
-whyItMatters: Les stake pools exploitent l'infrastructure qui soutient la production de blocs ; comprendre leur rôle éclaire les décisions suivantes.
-action: Lisez le rôle des stake pools dans Cardano et décidez si vous déléguez maintenant ou après plus de recherche.
+whyItMatters: Les frais d'un pool sont pris sur les récompenses, avant le partage. Ils ne sont jamais prélevés sur vos ADA.
+action: Ouvrez la page d'un pool dans votre portefeuille ou un explorateur, puis repérez ses frais fixes, sa marge et sa saturation.
 ---
 
-Un stake pool est exploité par un opérateur qui maintient l'infrastructure du nœud. Les délégants assignent leur stake à un pool ; le stake combiné du pool influence la fréquence à laquelle il peut produire des blocs dans le design proof-of-stake de Cardano. Les opérateurs prélèvent une marge et peuvent contribuer à l'écosystème — les détails varient selon les pools.
+Un stake pool est tenu par un **opérateur**, une personne ou une équipe qui garde le serveur en ligne. Vous n'avez rien à installer.
 
-En tant que délégant, vous n'exploitez pas l'infrastructure vous-même. Votre rôle est d'assigner votre stake à un pool dont la performance et les informations publiques vous semblent fiables. Cardano Pathways ne classe ni ne recommande de pools.
+Quand un pool gagne des récompenses, elles sont partagées dans cet ordre :
 
-Certaines personnes délèguent dès que leur portefeuille est prêt ; d'autres préfèrent d'abord comparer les pools. Les deux approches sont valides. Si vous débutez avec les portefeuilles ou si la configuration n'est pas terminée, il peut être plus utile de finaliser les bases ADA et portefeuille avant de déléguer.
+1. L'opérateur retire ses **frais fixes**, un montant en ADA par époque. Une époque dure 5 jours.
+2. Il retire ensuite sa **marge**, un pourcentage de ce qui reste.
+3. Le reste est partagé entre tous les délégants, selon le poids de chacun.
+
+La taille du pool compte aussi. Un petit pool produit des blocs moins souvent, donc ses récompenses varient davantage d'une époque à l'autre. Un pool trop gros devient **saturé** : au-delà d'une limite fixée par le protocole, les récompenses de chacun diminuent. Cette règle évite que quelques pools prennent toute la place.

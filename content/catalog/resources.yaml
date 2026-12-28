@@ -388,3 +388,53 @@ resources:
     reviewedBy: "@cardano-pathways-maintainers"
     sourceNotes: "GovTool guide for delegating to a DRep"
     type: documentation
+
+  - id: cardano-org-pool-saturation
+    url: https://cardano.org/glossary/pool-saturation/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Official definition of pool saturation"
+    type: documentation
+
+  - id: cardano-org-pool-tools
+    url: https://cardano.org/apps/?tags=pooltool
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Directory of community pool explorers"
+    type: tool
+
+  - id: cardano-org-staking-calculator
+    url: https://cardano.org/calculator/?calculator=delegator
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Reward estimates for delegators, guidance only"
+    type: tool
+
+  - id: cardano-org-common-scams
+    url: https://cardano.org/common-scams/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Common scams targeting ADA holders"
+    type: documentation
+
+  - id: cardano-org-delegate-vote
+    url: https://cardano.org/governance/delegate/
+    publisher: Cardano Foundation
+    publisherType: cardano-organization
+    reviewStatus: verified-by-maintainers
+    lastReviewedAt: "2026-12-28"
+    reviewedBy: "@cardano-pathways-maintainers"
+    sourceNotes: "Official vote delegation page"
+    type: governance

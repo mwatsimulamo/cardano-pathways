@@ -1,12 +1,18 @@
 ---
 id: delegate-in-wallet
 title: Déléguer depuis votre portefeuille
-whyItMatters: La délégation est l'action concrète qui complète cette spécialisation.
-action: Suivez le flux de délégation de votre portefeuille ou notez précisément la prochaine étape que vous prendrez.
+whyItMatters: Déléguer tient en une transaction, signée dans votre portefeuille. Personne d'autre n'a besoin d'y accéder.
+action: Déléguez si vous êtes prêt. Sinon, notez ce qui vous manque, par exemple un portefeuille, quelques ADA pour les frais ou un pool choisi.
 ---
 
-La délégation se fait dans le portefeuille que vous utilisez déjà. Le schéma général : ouvrir la section staking ou délégation, examiner les détails du pool, confirmer la transaction de délégation, puis attendre que le portefeuille affiche le statut mis à jour. Les écrans exacts varient selon le portefeuille — suivez toujours les instructions officielles du vôtre.
+Avant de commencer, il vous faut un portefeuille dont vous seul détenez les clés, un peu d'ADA pour les frais et le nom du pool choisi. Des ADA laissés sur une plateforme d'échange ne peuvent pas être délégués de cette façon.
 
-Vous ne devez jamais partager votre phrase secrète, vos clés privées ou vos mots de récupération avec un opérateur de pool ou un tiers. Une délégation légitime ne demande pas de céder le contrôle de vos clés.
+Les écrans varient d'un portefeuille à l'autre, mais les étapes se ressemblent :
 
-Après la délégation, votre portefeuille doit indiquer le pool choisi. Modifier la délégation requiert généralement une nouvelle action dans le portefeuille et peut prendre du temps à s'enregistrer on-chain. Si quelque chose semble inattendu, consultez la documentation de support de votre portefeuille avant d'agir.
+1. Ouvrez la section « Staking » ou « Délégation ».
+2. Cherchez votre pool et vérifiez son identifiant, car deux pools peuvent porter des noms proches.
+3. Lisez le récapitulatif : de petits frais et, la première fois, un dépôt remboursable.
+4. Signez la transaction, puis attendez sa confirmation.
+5. Vérifiez que votre portefeuille affiche bien le pool choisi.
+
+> Ne partagez jamais votre phrase de récupération, même avec un opérateur ou un « support ». Déléguer ne la demande pas, et ne demande jamais d'envoyer vos ADA à quelqu'un.

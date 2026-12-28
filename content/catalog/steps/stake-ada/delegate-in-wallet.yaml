@@ -1,4 +1,4 @@
-﻿id: delegate-in-wallet
+id: delegate-in-wallet
 pathwayId: stake-ada
-resourceIds: [docs-cardano-how-to-delegate]
+resourceIds: [cardano-org-wallets, cardano-org-common-scams]
 nextStepId: stake-next-steps

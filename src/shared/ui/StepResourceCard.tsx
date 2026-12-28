@@ -54,7 +54,9 @@ export function StepResourceCard({ resource, variant = "row" }: StepResourceCard
 
 function StepResourceCardTileContent({ resource }: { resource: ResolvedResource }) {
   const { t } = useTranslation();
-  const typeLabel = formatResourceType(resource.type);
+  const typeLabel = t(`resource.types.${resource.type}`, {
+    defaultValue: formatResourceType(resource.type),
+  });
   const accessibleLabel = `${resource.title} (${t("resource.externalLink")})`;
 
   return (

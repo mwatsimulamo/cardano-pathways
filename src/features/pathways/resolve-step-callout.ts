@@ -15,7 +15,11 @@ export function isSecurityParagraph(text: string): boolean {
     lower.includes("recovery phrase") ||
     lower.includes("recovery words") ||
     lower.includes("seed phrase") ||
-    lower.includes("private key")
+    lower.includes("private key") ||
+    lower.includes("ne partagez jamais") ||
+    lower.includes("ne devez jamais partager") ||
+    lower.includes("phrase secrète") ||
+    lower.includes("phrase de récupération")
   );
 }
 
@@ -26,11 +30,7 @@ export function resolveInsightCallout(step: ResolvedStep): StepCallout | null {
   const stepId = step.id;
   let labelKey = "pathway.reading.keyIdea";
 
-  if (
-    stepId.includes("research") ||
-    stepId.includes("evaluate") ||
-    stepId.includes("choose-delegation")
-  ) {
+  if (stepId.includes("research") || stepId.includes("evaluate")) {
     labelKey = "pathway.reading.whatToLookFor";
   }
 

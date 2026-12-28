@@ -1,3 +1,4 @@
+import { ArrowDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import {
@@ -8,10 +9,11 @@ import {
 interface ExplorationInviteProps {
   pathwayId: string;
   slug: string;
+  onSkip: () => void;
 }
 
-/** Opens the exploration from the pathway page: answering the first question starts it. */
-export function ExplorationInvite({ pathwayId, slug }: ExplorationInviteProps) {
+/** Offers the exploration as an optional quiz: answering starts it, and readers can skip it. */
+export function ExplorationInvite({ pathwayId, slug, onSkip }: ExplorationInviteProps) {
   const { t, i18n } = useTranslation();
   const exploration = getExploration(pathwayId, i18n.language);
   if (!exploration) return null;
@@ -29,7 +31,7 @@ export function ExplorationInvite({ pathwayId, slug }: ExplorationInviteProps) {
       <h2 id="exploration-invite-title" className="exploration-question">
         {firstStop.question}
       </h2>
-      <div className="mt-4 grid gap-2.5">
+      <div className="mt-4 grid gap-2.5 lg:grid-cols-3">
         {firstStop.options.map((option) => (
           <Link
             key={option.id}
@@ -41,6 +43,14 @@ export function ExplorationInvite({ pathwayId, slug }: ExplorationInviteProps) {
           </Link>
         ))}
       </div>
+      <button
+        type="button"
+        className="exploration-link mt-3 cursor-pointer"
+        onClick={onSkip}
+      >
+        {t("exploration.skipQuiz")}
+        <ArrowDown size={16} aria-hidden="true" />
+      </button>
     </section>
   );
 }

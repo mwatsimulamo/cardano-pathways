@@ -15,8 +15,8 @@ interface PathwayDiscoveryCardProps {
   stops?: RouteStop[];
   /** Full-width card with its route beside the text on wide screens. */
   wide?: boolean;
-  /** The pathway opens as a hands-on exploration. */
-  interactive?: boolean;
+  /** The pathway includes an optional quiz. */
+  hasQuiz?: boolean;
 }
 
 const MAX_NAMED_STOPS = 3;
@@ -28,7 +28,7 @@ export function PathwayDiscoveryCard({
   prerequisiteLabel,
   stops,
   wide = false,
-  interactive = false,
+  hasQuiz = false,
 }: PathwayDiscoveryCardProps) {
   const { t } = useTranslation();
   const { pathway, stepCount } = entry;
@@ -54,7 +54,7 @@ export function PathwayDiscoveryCard({
               </span>
             ) : null}
             {t("home.stepsLabel", { count: stepCount })}
-            {interactive ? ` · ${t("exploration.badge")}` : null}
+            {hasQuiz ? ` · ${t("exploration.badge")}` : null}
           </p>
         </div>
         <h3 className="pathway-card__title mt-5">{pathway.title}</h3>

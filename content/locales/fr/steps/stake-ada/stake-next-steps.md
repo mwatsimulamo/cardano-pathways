@@ -1,12 +1,18 @@
 ---
 id: stake-next-steps
 title: Après la délégation et la suite du parcours
-whyItMatters: Le staking n'est qu'une facette de la participation à Cardano ; comprendre la suite aide à rester orienté.
-action: Choisissez un autre parcours, une direction ou une ressource vérifiée ci-dessous.
+whyItMatters: Ne rien recevoir pendant les deux premières semaines est normal. Votre délégation est bien enregistrée.
+action: Notez la date de votre délégation et ajoutez un rappel trois semaines plus tard.
 ---
 
-Après la délégation, votre portefeuille reflète le pool choisi. Les récompenses, le cas échéant, suivent le protocole et le comportement du pool dans le temps — Cardano Pathways ne suit pas votre portefeuille et ne prédit pas les rendements. Il est raisonnable de revoir occasionnellement les informations publiques du pool et de vérifier que votre portefeuille affiche toujours la délégation attendue.
+Votre première récompense arrive environ **15 à 20 jours** après la délégation, si le pool produit des blocs. Voici ce qui se passe entre-temps :
 
-Les premières récompenses arrivent en général 15 à 20 jours après la délégation, si le pool produit des blocs. Pour les retirer, vous devez aussi déléguer votre vote : à un représentant (DRep), ou à l'un des choix prévus, l'abstention ou la défiance. En attendant, les récompenses continuent de s'accumuler.
+1. **Époque suivante :** le réseau enregistre qui délègue à quel pool.
+2. **Celle d'après :** votre délégation devient active et compte dans le tirage au sort.
+3. **Puis :** le réseau calcule les récompenses et les verse au début de l'époque suivante.
 
-De là, beaucoup explorent la gouvernance, le développement ou un apprentissage plus large de l'écosystème. Utilisez les suggestions ci-dessous pour continuer avec des parcours et ressources vérifiés, plutôt que de considérer le staking comme une fin en soi.
+Ensuite, les versements peuvent avoir lieu à chaque époque. Les récompenses s'ajoutent d'elles-mêmes à votre délégation, sans rien faire. Notez la date de votre délégation et ajoutez un rappel trois semaines plus tard pour vérifier.
+
+**Pour les retirer, il faut aussi déléguer votre vote.** Vous pouvez choisir un représentant (DRep), l'abstention ou la défiance. En attendant, vos récompenses continuent de s'accumuler.
+
+Regardez votre pool de temps en temps, par exemple tous les deux ou trois mois. S'il est saturé ou ne produit plus de blocs, vous pouvez en changer sans rien perdre : l'ancien continue de vous rapporter jusqu'à ce que le nouveau prenne le relais.

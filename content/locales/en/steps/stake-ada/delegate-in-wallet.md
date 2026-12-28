@@ -1,12 +1,18 @@
 ---
 id: delegate-in-wallet
 title: Delegate from Your Wallet
-whyItMatters: Delegation is the meaningful action that completes this specialization.
-action: Follow your wallet's delegation flow or document the exact step you will take next.
+whyItMatters: Delegating takes one transaction, signed in your wallet. Nobody else needs access to it.
+action: Delegate if you are ready. If not, write down what is missing, such as a wallet, some ADA for fees or a chosen pool.
 ---
 
-Delegation happens inside the wallet you already use. The general pattern is: open the staking or delegation section, review pool details, confirm the delegation transaction, and wait for the wallet to show updated delegation status. Exact screens differ by wallet—always follow the official instructions for your wallet.
+Before you start, you need a wallet whose keys only you hold, a little ADA for fees and the name of your chosen pool. ADA left on an exchange can't be delegated this way.
 
-You should never share your seed phrase, private keys, or recovery words with a pool operator or any third party. Legitimate delegation does not require giving anyone control of your keys.
+Screens differ from one wallet to another, but the steps are similar:
 
-After you delegate, your wallet should show which pool you selected. Changes to delegation typically require another wallet action and may take time to register on-chain. If something looks unexpected, consult your wallet’s support documentation before acting further.
+1. Open the “Staking” or “Delegation” section.
+2. Find your pool and check its ID, because two pools can have similar names.
+3. Read the summary: a small fee and, the first time, a refundable deposit.
+4. Sign the transaction, then wait for it to be confirmed.
+5. Check that your wallet shows the pool you chose.
+
+> Never share your recovery phrase, even with an operator or “support”. Delegating doesn't require it, and never requires sending your ADA to anyone.

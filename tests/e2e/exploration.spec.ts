@@ -1,11 +1,18 @@
 import { expect, test } from "@playwright/test";
 
-test("Stake ADA opens as an exploration and remembers progress", async ({ page }) => {
+test("Stake ADA opens as a text, and its optional quiz remembers progress", async ({
+  page,
+}) => {
   await page.goto("/pathways");
   await page.getByRole("link", { name: /Stake ADA, Explore pathway/i }).click();
-  await expect(page).toHaveURL(/\/pathways\/stake-ada\/explore$/);
+  await expect(page).toHaveURL(/\/pathways\/stake-ada\/delegation-fundamentals$/);
 
-  await page.getByRole("button", { name: /into a locked vault/i }).click();
+  await page.getByRole("button", { name: /skip the quiz/i }).click();
+  await expect(
+    page.getByRole("heading", { name: /before you continue/i }),
+  ).toBeInViewport();
+  await page.getByRole("link", { name: /into a locked vault/i }).click();
+  await expect(page).toHaveURL(/\/pathways\/stake-ada\/explore$/);
   await page.getByRole("button", { name: "Delegate", exact: true }).click();
   await page.getByRole("button", { name: /spend 30 ada/i }).click();
   await page.getByRole("button", { name: /next stop/i }).click();

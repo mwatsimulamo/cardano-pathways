@@ -1,4 +1,4 @@
-﻿id: stake-next-steps
+id: stake-next-steps
 pathwayId: stake-ada
-resourceIds: []
+resourceIds: [cardano-org-delegate-vote]
 nextStepId: null

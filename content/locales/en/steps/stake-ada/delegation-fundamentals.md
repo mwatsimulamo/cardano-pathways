@@ -1,12 +1,18 @@
 ---
 id: delegation-fundamentals
 title: How Staking Works on Cardano
-whyItMatters: Delegation supports network security while you keep custody of your ADA.
-action: Read how delegation works on Cardano and note what stays under your control.
+whyItMatters: Delegating means lending weight, not ADA. Your ADA stays with you and you can spend it at any time.
+action: Explain delegation to a friend in one sentence, without saying “send” or “lock”. If you can, you have the most important part.
 ---
 
-On Cardano, staking means assigning your stake to a stake pool. Your ADA never leaves your wallet and is not sent to the pool operator. You retain full custody and can spend or move ADA according to your wallet’s rules, subject to the usual UTxO model.
+Cardano has no central authority to validate transactions. That work is done by **stake pools**, servers that stay online day and night. For each block, the protocol picks one at random. The more ADA is delegated to a pool, the better its chances.
 
-Delegation helps the network reach consensus. Pools produce blocks when selected by the protocol; delegators participate in that process indirectly by supporting a pool’s stake weight. Rewards, when earned, follow protocol rules and pool performance—they are not guaranteed and can change with network conditions.
+This is where you come in. When you delegate, you add the weight of your ADA to a pool. If it makes blocks, it earns rewards, and you receive a share.
 
-Before choosing a pool, it helps to understand three ideas: your ADA stays in your wallet, delegation is a stake assignment (not a transfer), and you can change delegation later through your wallet. Cardano Pathways explains these mechanics so you can delegate with clearer expectations—not to recommend a specific pool or provide financial advice.
+What changes and what doesn't:
+
+- **Your ADA doesn't move.** The pool operator never receives it and can't spend it.
+- **Nothing is locked.** You can spend, receive or switch pools whenever you like.
+- **Rewards aren't guaranteed.** They depend on the blocks the pool makes and on the protocol's rules.
+
+If you spend some of your ADA, your weight drops by the same amount. If you receive some, it grows. You don't have to do anything again.

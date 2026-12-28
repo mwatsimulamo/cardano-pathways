@@ -2,6 +2,11 @@ import type { ResolvedResource, ResolvedStep } from "../../../content/schemas/co
 import { PathwayCallout } from "@/features/pathways/PathwayCallout";
 import { PathwayResourcesPanel } from "@/shared/ui/PathwayResourcesPanel";
 import {
+  parseStepBody,
+  splitBold,
+  type StepBlock,
+} from "@/features/pathways/step-body";
+import {
   isSecurityParagraph,
   resolveActionCallout,
   resolveInsightCallout,
@@ -13,30 +18,55 @@ interface PathwayStepReadingContentProps {
   skipActionCallout?: boolean;
 }
 
+function RichText({ text }: { text: string }) {
+  return splitBold(text).map((part, index) =>
+    part.bold ? <strong key={index}>{part.text}</strong> : part.text,
+  );
+}
+
+function StepBodyBlock({ block }: { block: StepBlock }) {
+  if ("items" in block) {
+    const List = block.kind === "bullets" ? "ul" : "ol";
+    return (
+      <List className="pathway-step-list type-body">
+        {block.items.map((item) => (
+          <li key={item}>
+            <RichText text={item} />
+          </li>
+        ))}
+      </List>
+    );
+  }
+
+  return (
+    <p className="pathway-step-section__paragraph type-body text-[var(--color-text-primary)]">
+      <RichText text={block.text} />
+    </p>
+  );
+}
+
 export function PathwayStepReadingContent({
   step,
   resources,
   skipActionCallout = false,
 }: PathwayStepReadingContentProps) {
-  const paragraphs = step.body.split("\n\n").filter(Boolean);
-  const securityParagraphs = paragraphs.filter(isSecurityParagraph);
-  const bodyParagraphs = paragraphs.filter(
-    (paragraph) => !isSecurityParagraph(paragraph),
+  const blocks = parseStepBody(step.body);
+  const isWarning = (block: StepBlock) =>
+    block.kind === "warning" ||
+    (block.kind === "paragraph" && isSecurityParagraph(block.text));
+  const bodyBlocks = blocks.filter((block) => !isWarning(block));
+  const warnings = blocks.flatMap((block) =>
+    isWarning(block) && "text" in block ? [block.text] : [],
   );
   const insightCallout = resolveInsightCallout(step);
   const actionCallout = skipActionCallout ? null : resolveActionCallout(step);
 
   return (
     <div className="pathway-step-reading">
-      {bodyParagraphs.length > 0 ? (
+      {bodyBlocks.length > 0 ? (
         <div className="pathway-step-reading__body pathway-reading-prose space-y-5">
-          {bodyParagraphs.map((paragraph) => (
-            <p
-              key={paragraph.slice(0, 48)}
-              className="pathway-step-section__paragraph type-body text-[var(--color-text-primary)]"
-            >
-              {paragraph}
-            </p>
+          {bodyBlocks.map((block, index) => (
+            <StepBodyBlock key={index} block={block} />
           ))}
         </div>
       ) : null}
@@ -49,11 +79,11 @@ export function PathwayStepReadingContent({
         />
       ) : null}
 
-      {securityParagraphs.map((paragraph) => (
+      {warnings.map((text) => (
         <PathwayCallout
-          key={paragraph.slice(0, 48)}
-          labelKey="pathway.reading.beforeYouDelegate"
-          content={paragraph}
+          key={text}
+          labelKey="pathway.reading.staySafe"
+          content={text}
           variant="warning"
         />
       ))}
